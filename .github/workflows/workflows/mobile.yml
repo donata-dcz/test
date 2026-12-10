@@ -1,0 +1,159 @@
+name: Mobile
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile.yml"
+      - ".github/workflows/release.yml"
+  push:
+    branches:
+      - main
+      - dev
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile.yml"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android checks and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.47.4"
+          cache: true
+          pub-cache-key: flutter-pub-:os:-:channel:-:version:-:arch:-${{ hashFiles('mobile/pubspec.lock') }}
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test --reporter expanded
+
+      - name: Build Android APK
+        run: flutter build apk --release
+
+      - name: Name APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/area-mobile-android-demo.apk
+
+      - name: Upload main APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: area-mobile-android-${{ github.sha }}
+          path: mobile/build/area-mobile-android-demo.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  ios:
+    name: iOS simulator build
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.47.4"
+          cache: true
+          pub-cache-key: flutter-pub-:os:-:channel:-:version:-:arch:-${{ hashFiles('mobile/pubspec.lock') }}
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      # Simulator build: no Apple Development Team or code signing needed.
+      - name: Build for iOS simulator
+        run: flutter build ios --simulator --debug
+
+      - name: Launch in simulator and take a screenshot
+        run: |
+          set -e
+          APP=build/ios/iphonesimulator/Runner.app
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          UDID=$(xcrun simctl list devices available | grep -m1 'iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" "$BUNDLE_ID"
+          sleep 8
+          mkdir -p screenshots
+          xcrun simctl io "$UDID" screenshot screenshots/login.png
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-screenshot-${{ github.sha }}
+          path: mobile/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14
+
+  dependency-scan-pr:
+    name: Scan mobile dependencies (PR)
+    if: github.event_name == 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@v2.7.1
+    with:
+      scan-args: |-
+        --recursive
+        mobile/
+      upload-sarif: false
+      fail-on-vuln: true
+
+  dependency-scan:
+    name: Scan mobile dependencies
+    if: github.event_name != 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+    with:
+      scan-args: |-
+        --recursive
+        mobile/
+      upload-sarif: false
+      fail-on-vuln: true
