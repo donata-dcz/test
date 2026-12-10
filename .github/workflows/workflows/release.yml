@@ -1,122 +1,96 @@
-name: Mobile Release
+name: Mobile release
 
 on:
   push:
     branches:
       - main
-    paths:
-      - "mobile/**"
-      - ".github/workflows/release.yml"
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Release tag to create, e.g. mobile-v1.0.0 (default: mobile-v0.1.<run number>)"
-        required: false
-        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: mobile-release-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  RELEASE_TAG: ${{ inputs.version || format('mobile-v0.1.{0}', github.run_number) }}
-
 jobs:
-  dependency-scan:
-    name: Scan mobile dependencies
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
-    with:
-      scan-args: |-
-        --recursive
-        mobile/
-      upload-sarif: false
-      fail-on-vuln: true
+  build:
+    name: Build mobile applications
+    uses: ./.github/workflows/mobile.yml
 
-  android:
-    name: Build Android APK
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: mobile
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: "3.47.4"
-          cache: true
-          pub-cache-key: flutter-pub-:os:-:channel:-:version:-:arch:-${{ hashFiles('mobile/pubspec.lock') }}
-
-      - name: Install dependencies
-        run: flutter pub get --enforce-lockfile
-
-      - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Test
-        run: flutter test --reporter expanded
-
-      - name: Build release APK
-        run: flutter build apk --release
-
-      - name: Name release APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk build/area-mobile-android-demo.apk
-
-      - name: Upload Android release artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: area-mobile-android-release
-          path: mobile/build/area-mobile-android-demo.apk
-          if-no-files-found: error
-          retention-days: 1
-
-  publish:
+  release:
     name: Publish GitHub release
     needs:
-      - dependency-scan
-      - android
+      - build
+
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     permissions:
       contents: write
+      actions: read
+
     steps:
-      - name: Download release artifacts
+      - name: Download Android and iOS artifacts
         uses: actions/download-artifact@v4
         with:
           pattern: area-mobile-*-release
-          path: release-assets
+          path: release
           merge-multiple: true
 
-      - name: Create demo release
+      - name: Verify release assets
+        run: |
+          set -e
+
+          echo "Release assets:"
+          ls -lh release/
+
+          test -f release/area-mobile-android-demo.apk
+          test -f release/area-mobile-ios-simulator.zip
+
+      - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          name: AREA Mobile ${{ env.RELEASE_TAG }}
-          tag_name: ${{ env.RELEASE_TAG }}
-          target_commitish: ${{ github.sha }}
+          tag_name: v${{ github.run_number }}
+          name: AREA Mobile v${{ github.run_number }}
+          generate_release_notes: true
           prerelease: true
           fail_on_unmatched_files: true
-          body: |
-            Automated demo build for `${{ env.RELEASE_TAG }}` (commit `${{ github.sha }}`).
 
-            - `area-mobile-android-demo.apk` is a release-mode APK signed with the project's current debug signing configuration. It is for testing, not Play Store distribution.
-          files: release-assets/*
+          body: |
+            # AREA Mobile
+
+            Automated release of the AREA mobile application.
+
+            **Version:** v${{ github.run_number }}
+
+            ## Downloads
+
+            | Platform | File | Type |
+            |----------|------|------|
+            | Android | `area-mobile-android-demo.apk` | APK |
+            | iOS | `area-mobile-ios-simulator.zip` | Simulator app |
+
+            ## Android installation
+
+            1. Download `area-mobile-android-demo.apk`.
+            2. Transfer the file to your Android device.
+            3. Open the APK.
+            4. Allow installation from unknown sources if requested.
+            5. Install and launch AREA Mobile.
+
+            ## iOS simulator installation
+
+            1. Download `area-mobile-ios-simulator.zip`.
+            2. Extract the archive.
+            3. Open the `.app` bundle using an iOS simulator.
+
+            **Important:** The iOS artifact is built for the iOS Simulator. It is not an IPA and cannot be installed directly on a physical iPhone.
+
+            ## Build information
+
+            - Framework: Flutter
+            - Android: Release APK
+            - iOS: Debug Simulator Build
+            - Source branch: `main`
+
+          files: release/*
