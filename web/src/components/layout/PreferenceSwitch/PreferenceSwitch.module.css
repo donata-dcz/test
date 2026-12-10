@@ -1,0 +1,15 @@
+.capsule {
+  display: inline-flex;
+  gap: 0.1875rem;
+  align-items: center;
+  padding: 0.1875rem;
+  background: var(--bg-page);
+  border: var(--border-width) solid var(--border-card);
+  border-radius: var(--radius-full);
+}
+
+.divider {
+  width: var(--border-width);
+  height: 1.125rem;
+  background: var(--border-divider);
+}

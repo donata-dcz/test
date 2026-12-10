@@ -1,0 +1,651 @@
+{
+  "app": {
+    "name": "AREA",
+    "documentTitle": "{{page}}, AREA",
+    "skipToContent": "Skip to content"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading…",
+    "required": "Fields marked with an asterisk (*) are required.",
+    "followedBy": "then",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "back": "Back",
+    "or": "or",
+    "loadError": "This data could not be loaded. Check your connection and try again.",
+    "genericError": "Something went wrong. Try again in a moment.",
+    "networkError": "The server is not responding. Check your connection and try again.",
+    "rateLimited": "Too many attempts. Try again in {{count}} s.",
+    "rateLimitedNow": "You can try again.",
+    "breadcrumb": "Breadcrumb",
+    "moreActions": "More actions for {{name}}",
+    "showPassword": "Show the password"
+  },
+  "language": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "workflows": "My workflows",
+    "workflowsShort": "Workflows",
+    "services": "Services",
+    "history": "History",
+    "settings": "Settings",
+    "settingsShort": "Settings",
+    "createWorkflow": "Create a workflow",
+    "home": "Area, go to my workflows",
+    "account": "{{initials}}, account of {{name}}",
+    "display": "Display"
+  },
+  "legal": {
+    "label": "Legal information",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "notice": "Legal notice",
+    "cookies": "Only cookies needed to sign in are used. No advertising trackers.",
+    "project": "AREA project, Epitech 2026",
+    "pending": "This text has not been written yet. The team will publish it before the service goes live.",
+    "backHome": "Back to the home page"
+  },
+  "auth": {
+    "panel": {
+      "login": {
+        "title": "Your services work together.",
+        "text": "An event in one service triggers actions in the others, even when you are offline."
+      },
+      "forgot": {
+        "title": "We will send you a link.",
+        "text": "For your security, the link works only once and expires after 30 minutes."
+      },
+      "reset": {
+        "title": "A fresh start.",
+        "text": "After this change, your other open sessions will be signed out."
+      }
+    },
+    "email": "Email",
+    "password": "Password",
+    "username": "Username",
+    "confirmPassword": "Confirm the password",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Get back to your workflows and their history.",
+      "remember": "Keep me signed in",
+      "forgot": "Forgot your password?",
+      "submit": "Sign in",
+      "google": "Continue with Google",
+      "noAccount": "No account yet?",
+      "createAccount": "Create an account",
+      "invalid": "Incorrect email or password.",
+      "unconfirmed": "Confirm your email address first: the link is in your mailbox.",
+      "oidcFailed": "Signing in with Google did not succeed. Try again or use your password.",
+      "emailExample": "you@example.com",
+      "passwordExample": "Your password"
+    },
+    "register": {
+      "title": "Create an account",
+      "subtitle": "A confirmation email will be sent to you.",
+      "gdpr": "Your username and email are only used to manage your account and your workflows. They are kept as long as the account exists and deleted with it.",
+      "gdprLink": "Read the privacy policy",
+      "terms": "I accept the terms of use",
+      "submit": "Create my account",
+      "google": "Sign up with Google",
+      "hasAccount": "Already registered?",
+      "login": "Sign in",
+      "taken": "This username or email is already used.",
+      "usernameHelp": "Shown in the app and in your notifications.",
+      "emailHelp": "A confirmation link will be sent to it."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address, for example name@domain.com.",
+      "passwordWeak": "The password needs at least 12 characters, including a digit and a special character.",
+      "mismatch": "The two passwords do not match.",
+      "terms": "Accept the terms of use to create an account."
+    },
+    "verify": {
+      "title": "Check your mailbox",
+      "text": "A confirmation link was sent to {{email}}. It stays valid for 24 hours, and your account will be active as soon as you open it.",
+      "textNoEmail": "A confirmation link was sent to you. It stays valid for 24 hours, and your account will be active as soon as you open it.",
+      "resend": "Resend the email",
+      "change": "Change the address",
+      "wait": "New sending possible in {{count}} seconds.",
+      "sent": "Email sent again.",
+      "spam": "Nothing received? Check your spam folder.",
+      "checking": "Checking the link…",
+      "invalidTitle": "Invalid or expired link",
+      "invalidText": "This confirmation link no longer works. Sign in to receive a new one.",
+      "toLogin": "Go to sign in"
+    },
+    "forgot": {
+      "title": "Forgot your password",
+      "text": "Enter the email of your account. If it exists, you will receive a link to choose a new password.",
+      "submit": "Send the link",
+      "sent": "If an account matches this address, an email has just been sent. Remember to check your spam folder.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "New password",
+      "for": "For the account {{email}}",
+      "newPassword": "New password",
+      "submit": "Save and sign in",
+      "expires": "This link expires at {{time}}.",
+      "invalidTitle": "Invalid or expired link",
+      "invalidText": "This link no longer works. Ask for a new one.",
+      "askNew": "Ask for a new link",
+      "sameAsOld": "Choose a password different from the old one."
+    },
+    "expired": {
+      "title": "Your session has expired",
+      "text": "For security, you were signed out after a long period of inactivity. Sign in again to pick up where you left off.",
+      "action": "Sign in again"
+    },
+    "checkingSession": "Checking the session…",
+    "criteria": {
+      "label": "Password criteria",
+      "length": "At least 12 characters",
+      "digit": "At least one digit",
+      "different": "Different from the old password",
+      "met": "met",
+      "unmet": "not met",
+      "pending": "checked when saving",
+      "special": "At least one special character (#, @, !…)"
+    },
+    "leave": {
+      "title": "Leave this page?",
+      "text": "What you typed will be lost.",
+      "stay": "Stay",
+      "confirm": "Leave"
+    },
+    "backToLogin": "Area, back to sign in"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The link may be old, or the workflow was deleted. Check the address or go back to your workflows.",
+    "toWorkflows": "Back to my workflows",
+    "toHistory": "See the history",
+    "toLogin": "Go to sign in",
+    "documentTitle": "Page not found"
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "status": {
+    "success": "Succeeded",
+    "failed": "Failed",
+    "skipped": "Skipped",
+    "running": "Running",
+    "inactive": "Inactive"
+  },
+  "workflows": {
+    "title": "My workflows",
+    "summary": "{{total}} workflows, {{active}} of them active",
+    "summaryMobile": "{{active}} active out of {{total}}, {{failures}} failure in 24 h",
+    "search": "Search for a workflow",
+    "searchPlaceholder": "Search by name or by service",
+    "searchPlaceholderMobile": "Search for a workflow",
+    "all": "All workflows",
+    "healthOk": "Hooks active, last check {{time}}",
+    "healthDegraded": "Hook checks disrupted, last success {{time}}",
+    "columns": {
+      "name": "Name",
+      "services": "Services",
+      "lastRun": "Last run",
+      "enabled": "Active",
+      "actions": "Actions"
+    },
+    "never": "Never run",
+    "disabledOn": "Disabled on {{date}}",
+    "lastRunWithError": "{{time}}, {{error}}",
+    "enable": "Enable {{name}}",
+    "sortedBy": "Sorted by last run",
+    "fullHistory": "See the full history",
+    "noResult": "No workflow matches “{{query}}”.",
+    "clearSearch": "Clear the search",
+    "toggleError": "The change was not saved. Try again.",
+    "toggledOn": "{{name}} is enabled.",
+    "toggledOff": "{{name}} is disabled.",
+    "menu": {
+      "edit": "Edit",
+      "history": "See the history",
+      "delete": "Delete"
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "text": "The workflow and its settings will be deleted. This cannot be undone.",
+      "confirm": "Delete the workflow",
+      "done": "{{name}} was deleted.",
+      "error": "The deletion did not succeed. Try again."
+    },
+    "empty": {
+      "summary": "No workflow yet.",
+      "title": "Create your first workflow",
+      "text": "A workflow links an event to one or more actions. For example: when an invoice arrives in Gmail, save it in Drive and then tell the team on Discord.",
+      "connect": "Connect a service",
+      "steps": "Getting started",
+      "step1": "Connect a service",
+      "step1Text": "Gmail, GitHub, Discord and the others are connected from the Services page.",
+      "step2": "Choose a trigger",
+      "step2Text": "The event that will start the workflow, for example a new email.",
+      "step3": "Add reactions",
+      "step3Text": "What should happen next, in the order you want.",
+      "done": "Done"
+    },
+    "runsThisWeek_one": "run this week",
+    "runsThisWeek_other": "runs this week",
+    "failures24h_one": "failure in 24 h",
+    "failures24h_other": "failures in 24 h"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Connect the accounts your workflows can use. AREA receives limited access through OAuth2, never sees your passwords, and encrypts the tokens it keeps. You can remove an access at any time.",
+    "introShort": "Connect the accounts your workflows can use.",
+    "summary": "{{active}} active accounts, {{expired}} to reconnect.",
+    "summaryShort": "{{active}} active, {{expired}} to reconnect",
+    "connected": "Connected accounts",
+    "others": "Other services",
+    "noAccount": "No account is connected. Your workflows cannot trigger anything until a service is linked.",
+    "status": {
+      "connected": "Connected",
+      "expired": "Access expired",
+      "notConnected": "Not connected",
+      "noAccount": "No account needed"
+    },
+    "account": "Account {{account}}",
+    "usedBy_one": "Used by {{count}} workflow",
+    "usedBy_other": "Used by {{count}} workflows",
+    "usedByNone": "Used by no workflow",
+    "expiredText_one": "The authorization expired on {{date}}. The workflow that uses it is paused until you reconnect.",
+    "expiredText_other": "The authorization expired on {{date}}. The {{count}} workflows that use it are paused until you reconnect.",
+    "seeAccess": "See the access",
+    "seeAccessOf": "See the access of {{service}}",
+    "manage": "Manage",
+    "manageOf": "Manage {{service}}",
+    "disconnect": "Disconnect",
+    "disconnectOf": "Disconnect {{service}}",
+    "reconnect": "Reconnect",
+    "reconnectOf": "Reconnect {{service}}",
+    "connect": "Connect {{service}}",
+    "connectShort": "Connect",
+    "connectWith": "Connect with {{provider}}",
+    "seeActions": "See the actions",
+    "seeActionsShort": "See",
+    "seeActionsOf": "See the actions of {{service}}",
+    "connectError": "The connection to {{service}} could not start. Try again.",
+    "connectedDone": "{{service}} is connected.",
+    "access": {
+      "title": "Access given to {{service}}",
+      "subtitle": "Account {{account}}, authorized on {{date}}",
+      "can": "AREA can",
+      "cannot": "AREA cannot",
+      "usedBy": "Used by",
+      "token": "Encrypted token, renewed automatically. Last renewal {{time}}.",
+      "tokenNever": "Encrypted token, renewed automatically.",
+      "manageAt": "Manage on {{provider}}",
+      "newTab": "(new tab)"
+    },
+    "disconnectDialog": {
+      "title": "Disconnect {{service}}?",
+      "text": "The access of AREA to your account {{account}} will be revoked at {{service}}.",
+      "paused": "These workflows will be paused:",
+      "willPause": "Will be paused",
+      "noWorkflow": "No workflow uses this account.",
+      "after": "You can reconnect {{service}} at any time, the workflows will then resume.",
+      "done": "{{service}} is disconnected.",
+      "error": "The disconnection did not succeed. Try again."
+    },
+    "actionsDialog": {
+      "triggers": "Triggers",
+      "reactions": "Reactions",
+      "none": "None",
+      "create": "Create a workflow"
+    },
+    "summaryAllActive": "{{active}} active accounts.",
+    "summaryShortAllActive": "{{active}} active"
+  },
+  "oauth": {
+    "title": "Connecting to {{service}}",
+    "text": "{{service}} accepted the request. We are saving the access securely, then you go back to the Services page.",
+    "progress": "Connection progress",
+    "step2": "Checking the state of the request",
+    "stepOf": "{{step}} of {{total}}",
+    "keepOpen": "Do not close this tab.",
+    "deniedTitle": "Access to {{service}} denied",
+    "deniedText": "You cancelled the authorization on {{service}}. AREA received no access, and the workflows that use {{service}} stay paused.",
+    "providerAnswer": "Answer from {{service}}:",
+    "failedTitle": "Cannot connect to {{service}}",
+    "failedText": "The request could not be checked: it may have expired or been used already. No access was saved.",
+    "backToServices": "Back to services"
+  },
+  "builder": {
+    "newTitle": "New workflow",
+    "crumbNew": "New",
+    "crumbEdit": "Edit",
+    "draft": "Draft, not saved",
+    "unsaved": "Unsaved changes",
+    "savedAt": "Saved at {{time}}",
+    "save": "Save",
+    "saved": "Workflow saved.",
+    "saveError": "The workflow could not be saved. Try again.",
+    "invalid": "The workflow cannot be saved: fix the flagged steps.",
+    "invalidServer": "The server refused the workflow: fix the flagged steps.",
+    "needTrigger": "Choose a trigger.",
+    "needReaction": "Add at least one reaction.",
+    "notFound": "This workflow does not exist or was deleted.",
+    "stepper": {
+      "label": "Building steps",
+      "trigger": "Trigger",
+      "reactions": "Reactions",
+      "condition": "Condition, optional",
+      "current": "(current step)"
+    },
+    "catalog": {
+      "chooseTrigger": "Choose a trigger",
+      "chooseTriggerText": "The event that starts the workflow. Only connected services are offered.",
+      "filterTriggers": "Filter the triggers",
+      "addStep": "Add a step",
+      "filterActions": "Filter the actions",
+      "reactions": "Reactions",
+      "logic": "Logic",
+      "condition": "Split into two branches",
+      "conditionService": "Condition",
+      "addTo": {
+        "main": "Added after the reactions",
+        "if_true": "Added to the “If true” branch",
+        "if_false": "Added to the “If false” branch"
+      },
+      "noResult": "No action matches “{{query}}”.",
+      "empty": "No connected service offers this step.",
+      "connectMore": "Connect other services",
+      "loaded": "Catalogue loaded from /about.json: {{services}} services, {{items}} actions and reactions."
+    },
+    "chain": {
+      "label": "Workflow steps",
+      "condition": "Condition",
+      "chooseTitle": "Choose a trigger",
+      "chooseText": "Select an event in the list on the left. It will show here, then you can add reactions below it.",
+      "reactionsHere": "Reactions will be added here",
+      "ifTrue": "If true",
+      "ifFalse": "If false",
+      "addHere": "Add a reaction here",
+      "addHereSelected": "Reactions are added here",
+      "branchEnd": "End of the branch",
+      "editPrefix": "Edit the step",
+      "errors": "has errors",
+      "kind": {
+        "trigger": "Trigger",
+        "reaction": "Reaction",
+        "condition": "Condition"
+      }
+    },
+    "operators": {
+      "equals": "equals",
+      "not_equals": "is not",
+      "contains": "contains",
+      "not_contains": "does not contain"
+    },
+    "inspector": {
+      "label": "Step settings",
+      "close": "Close the step settings",
+      "triggerOf": "{{service}}, trigger",
+      "reactionOf": "{{service}}, reaction",
+      "keys": "Keys available at this step",
+      "keysNone": "No key: the trigger is the first step.",
+      "insert": "Insert",
+      "keysHelp": "A key puts in the field the value published by an earlier step.",
+      "publishes": "This step publishes {{keys}}.",
+      "onMissing": "If a value is missing at run time",
+      "onMissingOptions": {
+        "fail": "Stop the run and mark it as failed",
+        "skip": "Skip this step and go on",
+        "empty": "Replace it with an empty text"
+      },
+      "delete": "Delete this step",
+      "changeTrigger": "Change the trigger",
+      "required": "This field is required.",
+      "unknownKey": "{{key}} is not published by any earlier step. The workflow cannot be saved while it stays in this field.",
+      "conditionTitle": "Split into two branches",
+      "conditionLeft": "Compared value",
+      "conditionLeftPlaceholder": "Choose a key",
+      "conditionOperator": "Comparison",
+      "conditionRight": "Expected value",
+      "conditionHelp": "The reactions of the “If true” branch run when the comparison is true, those of “If false” otherwise. Both branches end the workflow.",
+      "deleteCondition": "Delete the condition",
+      "deleteConditionTitle": "Delete the condition?",
+      "deleteConditionText_one": "The reaction placed in its branches will be deleted too.",
+      "deleteConditionText_other": "The {{count}} reactions placed in its branches will be deleted too.",
+      "fromTrigger": "Trigger {{service}}"
+    },
+    "info": {
+      "title": "Details",
+      "name": "Workflow name",
+      "nameHelp": "Shown in My workflows and in the history.",
+      "description": "Description, optional",
+      "descriptionPlaceholder": "Add a sentence for your colleagues",
+      "howTitle": "How a workflow is built",
+      "how1": "A single trigger, always first.",
+      "how2": "As many reactions as needed, run in order.",
+      "how3": "At most one condition, with two branches that end the workflow."
+    },
+    "readOnly": {
+      "back": "My workflows",
+      "active": "Active workflow",
+      "lastRun": "Last run {{time}}",
+      "lastRunFailed": "Last run {{time}}, failed",
+      "editTitle": "Editing on a computer",
+      "editText": "The steps and the data passed between them are edited on a wider screen. Here, you can enable the workflow and follow its runs.",
+      "createTitle": "Creating on a computer",
+      "createText": "A workflow is built on a screen at least 1024 pixels wide. Come back on a computer to create it.",
+      "steps": "Steps, read only",
+      "trigger": "Trigger",
+      "reaction": "Reaction",
+      "condition": "Condition",
+      "history": "See the history of this workflow"
+    },
+    "infoButton": "Name and description",
+    "leave": {
+      "title": "Leave without saving?",
+      "text": "Some changes are not saved. They will be lost if you leave the builder.",
+      "stay": "Stay",
+      "confirm": "Leave without saving"
+    }
+  },
+  "history": {
+    "title": "History",
+    "intro": "Every run of your workflows, kept 30 days.",
+    "introShort": "Runs kept 30 days.",
+    "search": "Search for a workflow or a run number",
+    "searchShort": "Workflow or run number",
+    "status": "Status",
+    "statusOptions": {
+      "all": "All statuses",
+      "failed": "Failures",
+      "success": "Succeeded"
+    },
+    "statusChips": {
+      "all": "All",
+      "failed": "Failures"
+    },
+    "period": "Period",
+    "periodOptions": {
+      "24h": "Last 24 hours",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days"
+    },
+    "filters": "Filters",
+    "workflowFilter": "Workflow: {{name}}",
+    "removeWorkflowFilter": "Remove the filter on {{name}}",
+    "caption": "Runs",
+    "columns": {
+      "run": "Run",
+      "workflow": "Workflow",
+      "event": "Event",
+      "start": "Start",
+      "duration": "Duration",
+      "status": "Status"
+    },
+    "runNumber": "#{{number}}",
+    "range": "Runs {{from}} to {{to}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "History pages",
+    "noMatch": "No run matches these filters.",
+    "resetFilters": "Reset the filters",
+    "empty": {
+      "title": "No run yet",
+      "text": "As soon as a workflow is triggered, each run shows here with its steps, their data and their result.",
+      "action": "See my workflows"
+    },
+    "openRunPrefix": "See run"
+  },
+  "run": {
+    "title": "Run #{{number}}",
+    "back": "History",
+    "subtitle": "{{workflow}}, triggered by: {{event}}.",
+    "openWorkflow": "Open the workflow",
+    "figures": "Run summary",
+    "start": "Start",
+    "end": "End",
+    "duration": "Duration",
+    "date": "Date",
+    "steps": "Steps run",
+    "stepsShort": "Steps",
+    "stepsCount": "{{done}} of {{total}}",
+    "inProgress": "Running",
+    "stepsTitle": "Run steps",
+    "kind": {
+      "trigger": "Trigger, {{service}}",
+      "reaction": "Reaction, {{service}}",
+      "condition": "Condition"
+    },
+    "branchTrue_one": "If true branch, {{count}} reaction",
+    "branchTrue_other": "If true branch, {{count}} reactions",
+    "branchFalse_one": "If false branch, {{count}} reaction",
+    "branchFalse_other": "If false branch, {{count}} reactions",
+    "notRun": "Not run",
+    "notRunBranch": "Not run",
+    "notEvaluated": "Not evaluated",
+    "stepStatus": {
+      "success": "Succeeded",
+      "failed": "Failed",
+      "not_run": "Not run"
+    },
+    "published": "Published values",
+    "input": "Input after substitution",
+    "dataOf": "{{what}}, {{step}}",
+    "explanation": "What happened",
+    "origin": "Origin event",
+    "source": "Source",
+    "identifier": "Identifier",
+    "receivedAt": "Received on",
+    "notFound": "This run does not exist or is no longer kept."
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "Your account, the interface language and security.",
+    "sections": "Settings sections",
+    "back": "Settings",
+    "saved": "Changes saved.",
+    "saveError": "Saving failed. Try again in a moment.",
+    "profile": {
+      "title": "Profile",
+      "text": "This information shows in your notifications.",
+      "save": "Save changes",
+      "confirmedOn": "Confirmed on {{date}}.",
+      "notConfirmed": "Address not confirmed yet.",
+      "emailChange": "A confirmation link will be sent to the new address.",
+      "nothingChanged": "Nothing to save.",
+      "taken": "This value is already used by another account."
+    },
+    "display": {
+      "title": "Language and display",
+      "language": "Language",
+      "languageHelp": "Applies to the web and mobile apps.",
+      "theme": "Theme",
+      "themeHelp": "Follows your device setting in System mode.",
+      "themes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      }
+    },
+    "security": {
+      "title": "Security",
+      "password": "Password",
+      "changedAgo": "Changed {{when}}",
+      "noPassword": "No password, sign-in with Google only",
+      "changePassword": "Change the password",
+      "setPassword": "Set a password",
+      "google": "Sign-in with Google",
+      "linked": "Linked",
+      "notLinked": "Not linked",
+      "unlink": "Unlink",
+      "unlinkTitle": "Unlink your Google account?",
+      "unlinkText": "You will no longer sign in with Google. Confirm with your password, which stays your only way to sign in.",
+      "unlinkNeedsPassword": "Set a password first: without it, you could no longer sign in.",
+      "unlinked": "Google account unlinked.",
+      "unlinkError": "Unlinking failed. Try again in a moment.",
+      "unlinkPassword": "Your password"
+    },
+    "data": {
+      "title": "Personal data",
+      "text": "Your rights of access, portability and erasure (GDPR, articles 15, 17 and 20).",
+      "kept": "What we keep",
+      "keptText": "Account (username, email), workflows, run history over 30 days, access tokens of the connected services.",
+      "register": "See the detailed register",
+      "export": "Export my data",
+      "exportText": "A machine-readable JSON file.",
+      "exportButton": "Export as JSON",
+      "exportDone": "The file {{file}} was downloaded.",
+      "exportError": "The export failed. Try again in a moment.",
+      "delete": "Delete my account",
+      "deleteText": "Erases your workflows and your history, and revokes the access given to the connected services. Cannot be undone."
+    },
+    "delete": {
+      "title": "Delete your account?",
+      "intro": "This cannot be undone. Here is what will be erased:",
+      "workflows_one": "Your workflow and its settings",
+      "workflows_other": "Your {{count}} workflows and their settings",
+      "runs_one": "The run of your history",
+      "runs_other": "The {{count}} runs of your history",
+      "profile": "Your profile information (username, email)",
+      "services_one": "The access given to {{list}}, revoked with the service",
+      "services_other": "The access given to {{count}} services ({{list}}), revoked with each of them",
+      "copy": "Need a copy?",
+      "copyLink": "Export my data first",
+      "confirmLabel": "To confirm, type {{word}}",
+      "word": "DELETE",
+      "mismatch": "Type {{word}} in capitals to confirm.",
+      "confirm": "Delete permanently",
+      "error": "Deleting failed. Your account is intact, try again in a moment.",
+      "done": "Your account and all its data were deleted.",
+      "step": "Step {{step}} of {{total}}",
+      "continue": "Continue",
+      "confirmTitle": "Confirm the deletion",
+      "irreversible": "Last step. Once confirmed, nothing can be recovered."
+    },
+    "session": {
+      "title": "Session",
+      "current": "Session active in this browser",
+      "since": "{{agent}}, since {{date}}",
+      "logout": "Sign out",
+      "version": "App version: {{version}}"
+    },
+    "summaryValues": {
+      "json": "JSON"
+    },
+    "password": {
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm the new password",
+      "save": "Save the password",
+      "forgot": "Forgot your password? Get a link by email",
+      "linkSent": "A link to choose a new password was sent to {{email}}.",
+      "wrongCurrent": "Wrong password.",
+      "changed": "Password changed. Your other sessions were closed."
+    }
+  }
+}

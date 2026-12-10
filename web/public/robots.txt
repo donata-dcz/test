@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /workflows
+Disallow: /services
+Disallow: /history
+Disallow: /settings
+Disallow: /oauth/
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /session-expired

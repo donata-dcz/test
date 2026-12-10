@@ -1,0 +1,5 @@
+:root { font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; line-height: 1.5; }
+body { margin: 0; padding: 1rem; max-width: 40rem; margin-inline: auto; }
+label, select { display: block; margin-top: .75rem; }
+select { font: inherit; padding: .35rem; }
+:focus-visible { outline: 3px solid #b35900; outline-offset: 2px; }

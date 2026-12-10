@@ -1,0 +1,57 @@
+@import '@/styles/breakpoints.css';
+
+.switch {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+}
+
+@media (--desktop) {
+  .switch {
+    min-width: 2.5rem;
+    min-height: 1.375rem;
+  }
+}
+
+.switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 1.375rem;
+  background: var(--surface-track);
+  border: 1.5px solid var(--border-field);
+  border-radius: var(--radius-full);
+  transition: background-color 150ms ease;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--border-field);
+  border-radius: var(--radius-full);
+  transform: translateY(-50%);
+  transition: transform 150ms ease;
+}
+
+.on .track {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+}
+
+.on .knob {
+  background: var(--text-on-primary);
+  transform: translate(1.125rem, -50%);
+}

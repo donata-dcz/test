@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "react/forbid-dom-props": ["error", { "forbid": ["style"] }],
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "tags": ["section"], "roles": ["region"] }]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/ui/Icon/Icon.tsx"],
+      "rules": { "react/forbid-dom-props": "off" }
+    }
+  ]
+}

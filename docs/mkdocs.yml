@@ -1,0 +1,66 @@
+site_name: Area Documentation
+site_description: Documentation of the Area project
+site_url: https://donata-dcz.github.io/Area/
+docs_dir: .
+site_dir: ../site
+exclude_docs: |
+  requirements.txt
+  mkdocs.yml
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Introduction: index.md
+  - Architecture:
+    - Project:
+      - Introduction: project/Introduction.md
+      - Features and services: project/FeaturesAndServices.md
+      - Plan: project/Plan.md
+      - Technical choices: project/TechnicalChoices.md
+      - Technical decisions:
+        - Web client: project/technical-choices/Web.md
+        - Application server: project/technical-choices/Server.md
+        - Android client: project/technical-choices/Android.md
+        - Database: project/technical-choices/Database.md
+    - Developer:
+      - Introduction: developer/Introduction.md
+      - Proof of Concept: developer/ProofOfConcept.md
+      - Web accessibility audit: developer/WebAccessibilityAudit.md
+    - Decision records:
+      - "0001: Web client stack": adr/0001-web-client-stack.md
+      - "0002: Workflow builder form": adr/0002-workflow-builder-form.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true

@@ -1,0 +1,17 @@
+{
+  "title": "AREA: create an automation (PoC)",
+  "language": "Language",
+  "when": "When this happens (Action)",
+  "then": "Do this (REAction)",
+  "choose": "Choose…",
+  "result": "Automation: when \"{action}\", then \"{reaction}\".",
+  "loading": "Loading the catalogue…",
+  "names": {
+    "github.issue_assigned": "an issue is assigned to me (GitHub)",
+    "google.email_received": "an email is received (Google)",
+    "timer.deadline_approaching": "a deadline approaches (Timer)",
+    "notion.create_task": "create a task (Notion)",
+    "discord.send_message": "send a message (Discord)",
+    "google.send_email": "send an email (Google)"
+  }
+}

@@ -1,0 +1,27 @@
+.logo {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.panel {
+  color: var(--text-on-panel);
+}
+
+.mark {
+  flex-shrink: 0;
+}
+
+.dot {
+  fill: var(--accent-graphic);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-logo);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}

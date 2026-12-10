@@ -1,0 +1,164 @@
+@import '@/styles/breakpoints.css';
+
+.container {
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-card);
+  border-radius: var(--radius-card);
+}
+
+.table {
+  display: none;
+}
+
+.cards {
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-sm) var(--space-md);
+  animation: rise var(--duration-slow) var(--ease-out) backwards;
+  border-bottom: var(--border-width) solid var(--border-hairline);
+}
+
+.card:last-child {
+  border-bottom: 0;
+}
+
+.separate {
+  background: none;
+  border: 0;
+}
+
+.separate .cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.separate .card {
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-card);
+  border-radius: var(--radius-card);
+}
+
+@media (--tablet) {
+  .separate {
+    background: var(--surface-card);
+    border: var(--border-width) solid var(--border-card);
+  }
+}
+
+@media (--tablet) {
+  .table {
+    display: table;
+    width: 100%;
+  }
+
+  .cards,
+  .separate .cards {
+    display: none;
+  }
+}
+
+.headerCell {
+  padding: 0.625rem var(--space-lg);
+  border-bottom: var(--border-width) solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cell {
+  padding: 0.75rem var(--space-lg);
+  border-bottom: var(--border-width) solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@media (--desktop) {
+  .desktopOnly {
+    display: table-cell;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem var(--space-lg);
+  border-top: var(--border-width) solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+@media (--tablet) {
+  .footer {
+    border-top: 0;
+  }
+}
+
+.row {
+  animation: rise var(--duration-slow) var(--ease-out) backwards;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.row:hover {
+  background: var(--surface-code);
+}
+
+.row:last-child .cell {
+  border-bottom: 0;
+}
+
+.row:nth-child(2),
+.card:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.row:nth-child(3),
+.card:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.row:nth-child(4),
+.card:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+.row:nth-child(5),
+.card:nth-child(5) {
+  animation-delay: 120ms;
+}
+
+.row:nth-child(6),
+.card:nth-child(6) {
+  animation-delay: 150ms;
+}
+
+.row:nth-child(7),
+.card:nth-child(7) {
+  animation-delay: 180ms;
+}
+
+.row:nth-child(8),
+.card:nth-child(8) {
+  animation-delay: 210ms;
+}
+
+.row:nth-child(9),
+.card:nth-child(9) {
+  animation-delay: 240ms;
+}
+
+.row:nth-child(n + 10),
+.card:nth-child(n + 10) {
+  animation-delay: 270ms;
+}

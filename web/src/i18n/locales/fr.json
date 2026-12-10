@@ -1,0 +1,651 @@
+{
+  "app": {
+    "name": "AREA",
+    "documentTitle": "{{page}}, AREA",
+    "skipToContent": "Aller au contenu"
+  },
+  "common": {
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "required": "Les champs marqués d'un astérisque (*) sont obligatoires.",
+    "followedBy": "puis",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "or": "ou",
+    "loadError": "Impossible de charger ces données. Vérifiez votre connexion puis réessayez.",
+    "genericError": "Une erreur est survenue. Réessayez dans un instant.",
+    "networkError": "Le serveur ne répond pas. Vérifiez votre connexion puis réessayez.",
+    "rateLimited": "Trop de tentatives. Réessayez dans {{count}} s.",
+    "rateLimitedNow": "Vous pouvez réessayer.",
+    "breadcrumb": "Fil d'Ariane",
+    "moreActions": "Plus d'actions pour {{name}}",
+    "showPassword": "Afficher le mot de passe"
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "workflows": "Mes workflows",
+    "workflowsShort": "Workflows",
+    "services": "Services",
+    "history": "Historique",
+    "settings": "Paramètres",
+    "settingsShort": "Réglages",
+    "createWorkflow": "Créer un workflow",
+    "home": "Area, aller à mes workflows",
+    "account": "{{initials}}, compte de {{name}}",
+    "display": "Affichage"
+  },
+  "legal": {
+    "label": "Informations légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "notice": "Mentions légales",
+    "cookies": "Seuls des cookies nécessaires à la connexion sont utilisés. Aucun traceur publicitaire.",
+    "project": "Projet AREA, Epitech 2026",
+    "pending": "Ce texte n'est pas encore rédigé. Il sera publié par l'équipe avant la mise en service.",
+    "backHome": "Retour à l'accueil"
+  },
+  "auth": {
+    "panel": {
+      "login": {
+        "title": "Vos services travaillent ensemble.",
+        "text": "Un évènement dans un service déclenche des actions dans les autres, même quand vous n'êtes pas connecté."
+      },
+      "forgot": {
+        "title": "On vous renvoie un lien.",
+        "text": "Pour votre sécurité, le lien ne fonctionne qu'une fois et expire au bout de 30 minutes."
+      },
+      "reset": {
+        "title": "Un nouveau départ.",
+        "text": "Après ce changement, vos autres sessions ouvertes seront déconnectées."
+      }
+    },
+    "email": "Email",
+    "password": "Mot de passe",
+    "username": "Nom d'utilisateur",
+    "confirmPassword": "Confirmer le mot de passe",
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Retrouvez vos workflows et leur historique.",
+      "remember": "Rester connecté",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "google": "Continuer avec Google",
+      "noAccount": "Pas encore de compte ?",
+      "createAccount": "Créer un compte",
+      "invalid": "Email ou mot de passe incorrect.",
+      "unconfirmed": "Confirmez d'abord votre adresse email : le lien est dans votre boîte mail.",
+      "oidcFailed": "La connexion avec Google n'a pas abouti. Réessayez ou utilisez votre mot de passe.",
+      "emailExample": "vous@example.com",
+      "passwordExample": "Votre mot de passe"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "subtitle": "Un email de confirmation vous sera envoyé.",
+      "gdpr": "Votre nom d'utilisateur et votre email servent uniquement à gérer votre compte et vos workflows. Ils sont conservés tant que le compte existe et supprimés avec lui.",
+      "gdprLink": "Lire la politique de confidentialité",
+      "terms": "J'accepte les conditions d'utilisation",
+      "submit": "Créer mon compte",
+      "google": "S'inscrire avec Google",
+      "hasAccount": "Déjà inscrit ?",
+      "login": "Se connecter",
+      "taken": "Ce nom d'utilisateur ou cet email est déjà utilisé.",
+      "usernameHelp": "Affiché dans l'application et dans vos notifications.",
+      "emailHelp": "Un lien de confirmation y sera envoyé."
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse email valide, par exemple nom@domaine.fr.",
+      "passwordWeak": "Le mot de passe doit contenir au moins 12 caractères, dont un chiffre et un caractère spécial.",
+      "mismatch": "Les deux mots de passe ne correspondent pas.",
+      "terms": "Acceptez les conditions d'utilisation pour créer un compte."
+    },
+    "verify": {
+      "title": "Vérifiez votre boîte mail",
+      "text": "Un lien de confirmation a été envoyé à {{email}}. Il reste valable 24 heures, et votre compte sera actif dès que vous l'aurez ouvert.",
+      "textNoEmail": "Un lien de confirmation vous a été envoyé. Il reste valable 24 heures, et votre compte sera actif dès que vous l'aurez ouvert.",
+      "resend": "Renvoyer l'email",
+      "change": "Modifier l'adresse",
+      "wait": "Nouvel envoi possible dans {{count}} secondes.",
+      "sent": "Email renvoyé.",
+      "spam": "Rien reçu ? Vérifiez vos courriers indésirables.",
+      "checking": "Vérification du lien…",
+      "invalidTitle": "Lien invalide ou expiré",
+      "invalidText": "Ce lien de confirmation ne fonctionne plus. Connectez-vous pour en recevoir un nouveau.",
+      "toLogin": "Aller à la connexion"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "text": "Indiquez l'email de votre compte. S'il existe, vous recevrez un lien pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte correspond à cette adresse, un email vient d'être envoyé. Pensez à vérifier vos courriers indésirables.",
+      "back": "Retour à la connexion"
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "for": "Pour le compte {{email}}",
+      "newPassword": "Nouveau mot de passe",
+      "submit": "Enregistrer et se connecter",
+      "expires": "Ce lien expire à {{time}}.",
+      "invalidTitle": "Lien invalide ou expiré",
+      "invalidText": "Ce lien ne fonctionne plus. Demandez-en un nouveau.",
+      "askNew": "Demander un nouveau lien",
+      "sameAsOld": "Choisissez un mot de passe différent de l'ancien."
+    },
+    "expired": {
+      "title": "Votre session a expiré",
+      "text": "Par sécurité, vous avez été déconnecté après une longue inactivité. Reconnectez-vous pour reprendre là où vous en étiez.",
+      "action": "Se reconnecter"
+    },
+    "checkingSession": "Vérification de la session…",
+    "criteria": {
+      "label": "Critères du mot de passe",
+      "length": "Au moins 12 caractères",
+      "digit": "Au moins un chiffre",
+      "different": "Différent de l'ancien mot de passe",
+      "met": "respecté",
+      "unmet": "non respecté",
+      "pending": "vérifié à l'enregistrement",
+      "special": "Au moins un caractère spécial (#, @, !…)"
+    },
+    "leave": {
+      "title": "Quitter cette page ?",
+      "text": "Ce que vous avez saisi sera perdu.",
+      "stay": "Rester",
+      "confirm": "Quitter"
+    },
+    "backToLogin": "Area, revenir à la connexion"
+  },
+  "notFound": {
+    "title": "Cette page n'existe pas",
+    "text": "Le lien est peut-être ancien, ou le workflow a été supprimé. Vérifiez l'adresse ou revenez à vos workflows.",
+    "toWorkflows": "Retour à mes workflows",
+    "toHistory": "Voir l'historique",
+    "toLogin": "Aller à la connexion",
+    "documentTitle": "Page introuvable"
+  },
+  "time": {
+    "today": "Aujourd'hui",
+    "yesterday": "Hier"
+  },
+  "status": {
+    "success": "Réussi",
+    "failed": "Échec",
+    "skipped": "Ignoré",
+    "running": "En cours",
+    "inactive": "Inactif"
+  },
+  "workflows": {
+    "title": "Mes workflows",
+    "summary": "{{total}} workflows, dont {{active}} actifs",
+    "summaryMobile": "{{active}} actifs sur {{total}}, {{failures}} échec sur 24 h",
+    "search": "Rechercher un workflow",
+    "searchPlaceholder": "Rechercher par nom ou par service",
+    "searchPlaceholderMobile": "Rechercher un workflow",
+    "all": "Tous les workflows",
+    "healthOk": "Hooks actifs, dernière vérification {{time}}",
+    "healthDegraded": "Vérification des hooks perturbée, dernière réussie {{time}}",
+    "columns": {
+      "name": "Nom",
+      "services": "Services",
+      "lastRun": "Dernière exécution",
+      "enabled": "Actif",
+      "actions": "Actions"
+    },
+    "never": "Jamais exécuté",
+    "disabledOn": "Désactivé le {{date}}",
+    "lastRunWithError": "{{time}}, {{error}}",
+    "enable": "Activer {{name}}",
+    "sortedBy": "Trié par dernière exécution",
+    "fullHistory": "Voir l'historique complet",
+    "noResult": "Aucun workflow ne correspond à « {{query}} ».",
+    "clearSearch": "Effacer la recherche",
+    "toggleError": "Le changement n'a pas été enregistré. Réessayez.",
+    "toggledOn": "{{name}} est activé.",
+    "toggledOff": "{{name}} est désactivé.",
+    "menu": {
+      "edit": "Modifier",
+      "history": "Voir l'historique",
+      "delete": "Supprimer"
+    },
+    "delete": {
+      "title": "Supprimer « {{name}} » ?",
+      "text": "Le workflow et ses réglages seront supprimés. Cette action est définitive.",
+      "confirm": "Supprimer le workflow",
+      "done": "{{name}} a été supprimé.",
+      "error": "La suppression n'a pas abouti. Réessayez."
+    },
+    "empty": {
+      "summary": "Aucun workflow pour l'instant.",
+      "title": "Créez votre premier workflow",
+      "text": "Un workflow relie un évènement à une ou plusieurs actions. Par exemple : quand une facture arrive dans Gmail, l'enregistrer dans Drive puis prévenir l'équipe sur Discord.",
+      "connect": "Connecter un service",
+      "steps": "Pour commencer",
+      "step1": "Connectez un service",
+      "step1Text": "Gmail, GitHub, Discord et les autres se connectent depuis la page Services.",
+      "step2": "Choisissez un déclencheur",
+      "step2Text": "L'évènement qui lancera le workflow, par exemple un nouvel email.",
+      "step3": "Ajoutez des réactions",
+      "step3Text": "Ce qui doit se passer ensuite, dans l'ordre que vous voulez.",
+      "done": "Fait"
+    },
+    "runsThisWeek_one": "exécution cette semaine",
+    "runsThisWeek_other": "exécutions cette semaine",
+    "failures24h_one": "échec sur 24 h",
+    "failures24h_other": "échecs sur 24 h"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Connectez les comptes que vos workflows peuvent utiliser. AREA reçoit un accès limité via OAuth2, ne voit jamais vos mots de passe, et chiffre les jetons qu'il conserve. Vous pouvez retirer un accès à tout moment.",
+    "introShort": "Connectez les comptes que vos workflows peuvent utiliser.",
+    "summary": "{{active}} comptes actifs, {{expired}} à reconnecter.",
+    "summaryShort": "{{active}} actifs, {{expired}} à reconnecter",
+    "connected": "Comptes connectés",
+    "others": "Autres services",
+    "noAccount": "Aucun compte n'est connecté. Vos workflows ne peuvent rien déclencher tant qu'un service n'est pas relié.",
+    "status": {
+      "connected": "Connecté",
+      "expired": "Accès expiré",
+      "notConnected": "Non connecté",
+      "noAccount": "Aucun compte requis"
+    },
+    "account": "Compte {{account}}",
+    "usedBy_one": "Utilisé par {{count}} workflow",
+    "usedBy_other": "Utilisé par {{count}} workflows",
+    "usedByNone": "Utilisé par aucun workflow",
+    "expiredText_one": "L'autorisation a expiré le {{date}}. Le workflow qui l'utilise est en pause jusqu'à reconnexion.",
+    "expiredText_other": "L'autorisation a expiré le {{date}}. Les {{count}} workflows qui l'utilisent sont en pause jusqu'à reconnexion.",
+    "seeAccess": "Voir les accès",
+    "seeAccessOf": "Voir les accès de {{service}}",
+    "manage": "Gérer",
+    "manageOf": "Gérer {{service}}",
+    "disconnect": "Déconnecter",
+    "disconnectOf": "Déconnecter {{service}}",
+    "reconnect": "Reconnecter",
+    "reconnectOf": "Reconnecter {{service}}",
+    "connect": "Connecter {{service}}",
+    "connectShort": "Connecter",
+    "connectWith": "Connecter avec {{provider}}",
+    "seeActions": "Voir les actions",
+    "seeActionsShort": "Voir",
+    "seeActionsOf": "Voir les actions de {{service}}",
+    "connectError": "La connexion à {{service}} n'a pas pu démarrer. Réessayez.",
+    "connectedDone": "{{service}} est connecté.",
+    "access": {
+      "title": "Accès donnés à {{service}}",
+      "subtitle": "Compte {{account}}, autorisé le {{date}}",
+      "can": "AREA peut",
+      "cannot": "AREA ne peut pas",
+      "usedBy": "Utilisé par",
+      "token": "Jeton chiffré, renouvelé automatiquement. Dernier renouvellement {{time}}.",
+      "tokenNever": "Jeton chiffré, renouvelé automatiquement.",
+      "manageAt": "Gérer sur {{provider}}",
+      "newTab": "(nouvel onglet)"
+    },
+    "disconnectDialog": {
+      "title": "Déconnecter {{service}} ?",
+      "text": "L'accès de AREA à votre compte {{account}} sera révoqué auprès de {{service}}.",
+      "paused": "Ces workflows seront mis en pause :",
+      "willPause": "Sera en pause",
+      "noWorkflow": "Aucun workflow n'utilise ce compte.",
+      "after": "Vous pourrez reconnecter {{service}} à tout moment, les workflows reprendront alors.",
+      "done": "{{service}} est déconnecté.",
+      "error": "La déconnexion n'a pas abouti. Réessayez."
+    },
+    "actionsDialog": {
+      "triggers": "Déclencheurs",
+      "reactions": "Réactions",
+      "none": "Aucune",
+      "create": "Créer un workflow"
+    },
+    "summaryAllActive": "{{active}} comptes actifs.",
+    "summaryShortAllActive": "{{active}} actifs"
+  },
+  "oauth": {
+    "title": "Connexion à {{service}}",
+    "text": "{{service}} a accepté la demande. Nous enregistrons l'accès de façon sécurisée, puis vous revenez sur la page Services.",
+    "progress": "Progression de la connexion",
+    "step2": "Vérification de l'état de la requête",
+    "stepOf": "{{step}} sur {{total}}",
+    "keepOpen": "Ne fermez pas cet onglet.",
+    "deniedTitle": "Accès à {{service}} refusé",
+    "deniedText": "Vous avez annulé l'autorisation sur {{service}}. AREA n'a reçu aucun accès, et les workflows qui utilisent {{service}} restent en pause.",
+    "providerAnswer": "Réponse de {{service}} :",
+    "failedTitle": "Connexion à {{service}} impossible",
+    "failedText": "La demande n'a pas pu être vérifiée : elle a peut-être expiré ou déjà servi. Aucun accès n'a été enregistré.",
+    "backToServices": "Retour aux services"
+  },
+  "builder": {
+    "newTitle": "Nouveau workflow",
+    "crumbNew": "Nouveau",
+    "crumbEdit": "Modifier",
+    "draft": "Brouillon, non enregistré",
+    "unsaved": "Modifications non enregistrées",
+    "savedAt": "Enregistré à {{time}}",
+    "save": "Enregistrer",
+    "saved": "Workflow enregistré.",
+    "saveError": "L'enregistrement n'a pas abouti. Réessayez.",
+    "invalid": "Le workflow ne peut pas être enregistré : corrigez les étapes signalées.",
+    "invalidServer": "Le serveur a refusé le workflow : corrigez les étapes signalées.",
+    "needTrigger": "Choisissez un déclencheur.",
+    "needReaction": "Ajoutez au moins une réaction.",
+    "notFound": "Ce workflow n'existe pas ou a été supprimé.",
+    "stepper": {
+      "label": "Étapes de construction",
+      "trigger": "Déclencheur",
+      "reactions": "Réactions",
+      "condition": "Condition, facultative",
+      "current": "(étape en cours)"
+    },
+    "catalog": {
+      "chooseTrigger": "Choisir un déclencheur",
+      "chooseTriggerText": "L'évènement qui lance le workflow. Seuls les services connectés sont proposés.",
+      "filterTriggers": "Filtrer les déclencheurs",
+      "addStep": "Ajouter une étape",
+      "filterActions": "Filtrer les actions",
+      "reactions": "Réactions",
+      "logic": "Logique",
+      "condition": "Séparer en deux branches",
+      "conditionService": "Condition",
+      "addTo": {
+        "main": "Ajout à la suite des réactions",
+        "if_true": "Ajout dans la branche « Si vrai »",
+        "if_false": "Ajout dans la branche « Si faux »"
+      },
+      "noResult": "Aucune action ne correspond à « {{query}} ».",
+      "empty": "Aucun service connecté ne propose cette étape.",
+      "connectMore": "Connecter d'autres services",
+      "loaded": "Catalogue chargé depuis /about.json : {{services}} services, {{items}} actions et réactions."
+    },
+    "chain": {
+      "label": "Étapes du workflow",
+      "condition": "Condition",
+      "chooseTitle": "Choisissez un déclencheur",
+      "chooseText": "Sélectionnez un évènement dans la liste de gauche. Il apparaîtra ici, puis vous pourrez ajouter des réactions en dessous.",
+      "reactionsHere": "Les réactions s'ajouteront ici",
+      "ifTrue": "Si vrai",
+      "ifFalse": "Si faux",
+      "addHere": "Ajouter une réaction ici",
+      "addHereSelected": "Les réactions s'ajoutent ici",
+      "branchEnd": "Fin de la branche",
+      "editPrefix": "Modifier l'étape",
+      "errors": "contient des erreurs",
+      "kind": {
+        "trigger": "Déclencheur",
+        "reaction": "Réaction",
+        "condition": "Condition"
+      }
+    },
+    "operators": {
+      "equals": "est égal à",
+      "not_equals": "est différent de",
+      "contains": "contient",
+      "not_contains": "ne contient pas"
+    },
+    "inspector": {
+      "label": "Réglages de l'étape",
+      "close": "Fermer les réglages de l'étape",
+      "triggerOf": "{{service}}, déclencheur",
+      "reactionOf": "{{service}}, réaction",
+      "keys": "Clés disponibles à cette étape",
+      "keysNone": "Aucune clé : le déclencheur est la première étape.",
+      "insert": "Insérer",
+      "keysHelp": "Une clé insère dans le champ la valeur publiée par une étape précédente.",
+      "publishes": "Cette étape publie {{keys}}.",
+      "onMissing": "Si une valeur manque à l'exécution",
+      "onMissingOptions": {
+        "fail": "Arrêter le run et le marquer en échec",
+        "skip": "Ignorer cette étape et continuer",
+        "empty": "Remplacer par un texte vide"
+      },
+      "delete": "Supprimer cette étape",
+      "changeTrigger": "Changer de déclencheur",
+      "required": "Ce champ est obligatoire.",
+      "unknownKey": "{{key}} n'est publiée par aucune étape précédente. Le workflow ne peut pas être enregistré tant qu'elle reste dans ce champ.",
+      "conditionTitle": "Séparer en deux branches",
+      "conditionLeft": "Valeur comparée",
+      "conditionLeftPlaceholder": "Choisir une clé",
+      "conditionOperator": "Comparaison",
+      "conditionRight": "Valeur attendue",
+      "conditionHelp": "Les réactions de la branche « Si vrai » s'exécutent quand la comparaison est vraie, celles de « Si faux » sinon. Les deux branches terminent le workflow.",
+      "deleteCondition": "Supprimer la condition",
+      "deleteConditionTitle": "Supprimer la condition ?",
+      "deleteConditionText_one": "La réaction placée dans ses branches sera aussi supprimée.",
+      "deleteConditionText_other": "Les {{count}} réactions placées dans ses branches seront aussi supprimées.",
+      "fromTrigger": "Déclencheur {{service}}"
+    },
+    "info": {
+      "title": "Informations",
+      "name": "Nom du workflow",
+      "nameHelp": "Visible dans Mes workflows et dans l'historique.",
+      "description": "Description, facultative",
+      "descriptionPlaceholder": "Ajoutez une phrase pour vos collègues",
+      "howTitle": "Comment se construit un workflow",
+      "how1": "Un seul déclencheur, toujours en premier.",
+      "how2": "Autant de réactions que nécessaire, exécutées dans l'ordre.",
+      "how3": "Au plus une condition, avec deux branches qui terminent le workflow."
+    },
+    "readOnly": {
+      "back": "Mes workflows",
+      "active": "Workflow actif",
+      "lastRun": "Dernière exécution {{time}}",
+      "lastRunFailed": "Dernière exécution {{time}}, en échec",
+      "editTitle": "Modification sur ordinateur",
+      "editText": "Les étapes et les données qui circulent entre elles se modifient sur un écran plus large. Ici, vous pouvez activer le workflow et suivre ses exécutions.",
+      "createTitle": "Création sur ordinateur",
+      "createText": "Un workflow se construit sur un écran d'au moins 1024 pixels de large. Revenez sur un ordinateur pour le créer.",
+      "steps": "Étapes, lecture seule",
+      "trigger": "Déclencheur",
+      "reaction": "Réaction",
+      "condition": "Condition",
+      "history": "Voir l'historique de ce workflow"
+    },
+    "infoButton": "Nom et description",
+    "leave": {
+      "title": "Quitter sans enregistrer ?",
+      "text": "Des modifications ne sont pas enregistrées. Elles seront perdues si vous quittez le builder.",
+      "stay": "Rester",
+      "confirm": "Quitter sans enregistrer"
+    }
+  },
+  "history": {
+    "title": "Historique",
+    "intro": "Chaque exécution de vos workflows, conservée 30 jours.",
+    "introShort": "Exécutions conservées 30 jours.",
+    "search": "Rechercher un workflow ou un numéro de run",
+    "searchShort": "Workflow ou numéro de run",
+    "status": "Statut",
+    "statusOptions": {
+      "all": "Tous les statuts",
+      "failed": "Échecs",
+      "success": "Réussis"
+    },
+    "statusChips": {
+      "all": "Tous",
+      "failed": "Échecs"
+    },
+    "period": "Période",
+    "periodOptions": {
+      "24h": "24 dernières heures",
+      "7d": "7 derniers jours",
+      "30d": "30 derniers jours"
+    },
+    "filters": "Filtres",
+    "workflowFilter": "Workflow : {{name}}",
+    "removeWorkflowFilter": "Retirer le filtre sur {{name}}",
+    "caption": "Exécutions",
+    "columns": {
+      "run": "Run",
+      "workflow": "Workflow",
+      "event": "Évènement",
+      "start": "Début",
+      "duration": "Durée",
+      "status": "Statut"
+    },
+    "runNumber": "#{{number}}",
+    "range": "Runs {{from}} à {{to}} sur {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pagination": "Pages de l'historique",
+    "noMatch": "Aucune exécution ne correspond à ces filtres.",
+    "resetFilters": "Réinitialiser les filtres",
+    "empty": {
+      "title": "Aucune exécution pour l'instant",
+      "text": "Dès qu'un workflow se déclenche, chaque exécution apparaît ici avec ses étapes, leurs données et leur résultat.",
+      "action": "Voir mes workflows"
+    },
+    "openRunPrefix": "Voir le run"
+  },
+  "run": {
+    "title": "Run #{{number}}",
+    "back": "Historique",
+    "subtitle": "{{workflow}}, déclenché par : {{event}}.",
+    "openWorkflow": "Ouvrir le workflow",
+    "figures": "Résumé du run",
+    "start": "Début",
+    "end": "Fin",
+    "duration": "Durée",
+    "date": "Date",
+    "steps": "Étapes exécutées",
+    "stepsShort": "Étapes",
+    "stepsCount": "{{done}} sur {{total}}",
+    "inProgress": "En cours",
+    "stepsTitle": "Étapes du run",
+    "kind": {
+      "trigger": "Déclencheur, {{service}}",
+      "reaction": "Réaction, {{service}}",
+      "condition": "Condition"
+    },
+    "branchTrue_one": "Branche si vrai, {{count}} réaction",
+    "branchTrue_other": "Branche si vrai, {{count}} réactions",
+    "branchFalse_one": "Branche si faux, {{count}} réaction",
+    "branchFalse_other": "Branche si faux, {{count}} réactions",
+    "notRun": "Non exécutée",
+    "notRunBranch": "Non exécutées",
+    "notEvaluated": "Non évaluée",
+    "stepStatus": {
+      "success": "Réussie",
+      "failed": "En échec",
+      "not_run": "Non exécutée"
+    },
+    "published": "Valeurs publiées",
+    "input": "Entrée après substitution",
+    "dataOf": "{{what}}, {{step}}",
+    "explanation": "Ce qui s'est passé",
+    "origin": "Évènement d'origine",
+    "source": "Source",
+    "identifier": "Identifiant",
+    "receivedAt": "Reçu le",
+    "notFound": "Ce run n'existe pas ou n'est plus conservé."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "intro": "Votre compte, la langue de l'interface et la sécurité.",
+    "sections": "Sections des paramètres",
+    "back": "Paramètres",
+    "saved": "Modifications enregistrées.",
+    "saveError": "L'enregistrement a échoué. Réessayez dans un instant.",
+    "profile": {
+      "title": "Profil",
+      "text": "Ces informations apparaissent dans vos notifications.",
+      "save": "Enregistrer les modifications",
+      "confirmedOn": "Confirmé le {{date}}.",
+      "notConfirmed": "Adresse pas encore confirmée.",
+      "emailChange": "Un lien de confirmation sera envoyé à la nouvelle adresse.",
+      "nothingChanged": "Aucune modification à enregistrer.",
+      "taken": "Cette valeur est déjà utilisée par un autre compte."
+    },
+    "display": {
+      "title": "Langue et affichage",
+      "language": "Langue",
+      "languageHelp": "S'applique au web et au mobile.",
+      "theme": "Thème",
+      "themeHelp": "Suit le réglage de votre appareil en mode Système.",
+      "themes": {
+        "light": "Clair",
+        "dark": "Sombre",
+        "system": "Système"
+      }
+    },
+    "security": {
+      "title": "Sécurité",
+      "password": "Mot de passe",
+      "changedAgo": "Modifié {{when}}",
+      "noPassword": "Aucun mot de passe, connexion avec Google uniquement",
+      "changePassword": "Changer le mot de passe",
+      "setPassword": "Définir un mot de passe",
+      "google": "Connexion avec Google",
+      "linked": "Liée",
+      "notLinked": "Non liée",
+      "unlink": "Dissocier",
+      "unlinkTitle": "Dissocier votre compte Google ?",
+      "unlinkText": "Vous ne pourrez plus vous connecter avec Google. Confirmez avec votre mot de passe, qui restera votre seul moyen de connexion.",
+      "unlinkNeedsPassword": "Définissez d'abord un mot de passe : sans lui, vous ne pourriez plus vous connecter.",
+      "unlinked": "Compte Google dissocié.",
+      "unlinkError": "La dissociation a échoué. Réessayez dans un instant.",
+      "unlinkPassword": "Votre mot de passe"
+    },
+    "data": {
+      "title": "Données personnelles",
+      "text": "Vos droits d'accès, de portabilité et d'effacement (RGPD, articles 15, 17 et 20).",
+      "kept": "Ce que nous conservons",
+      "keptText": "Compte (nom d'utilisateur, email), workflows, historique des exécutions sur 30 jours, jetons d'accès des services connectés.",
+      "register": "Voir le registre détaillé",
+      "export": "Exporter mes données",
+      "exportText": "Un fichier JSON lisible par une machine.",
+      "exportButton": "Exporter en JSON",
+      "exportDone": "Le fichier {{file}} a été téléchargé.",
+      "exportError": "L'export a échoué. Réessayez dans un instant.",
+      "delete": "Supprimer mon compte",
+      "deleteText": "Efface vos workflows et votre historique, et révoque les accès donnés aux services connectés. Action définitive."
+    },
+    "delete": {
+      "title": "Supprimer votre compte ?",
+      "intro": "Cette action est définitive. Voici ce qui sera effacé :",
+      "workflows_one": "Votre workflow et ses réglages",
+      "workflows_other": "Vos {{count}} workflows et leurs réglages",
+      "runs_one": "L'exécution de votre historique",
+      "runs_other": "Les {{count}} exécutions de votre historique",
+      "profile": "Vos informations de profil (nom d'utilisateur, email)",
+      "services_one": "L'accès donné à {{list}}, révoqué auprès du service",
+      "services_other": "Les accès donnés à {{count}} services ({{list}}), révoqués auprès de chacun",
+      "copy": "Besoin d'une copie ?",
+      "copyLink": "Exporter mes données d'abord",
+      "confirmLabel": "Pour confirmer, tapez {{word}}",
+      "word": "SUPPRIMER",
+      "mismatch": "Tapez {{word}} en majuscules pour confirmer.",
+      "confirm": "Supprimer définitivement",
+      "error": "La suppression a échoué. Votre compte est intact, réessayez dans un instant.",
+      "done": "Votre compte et toutes ses données ont été supprimés.",
+      "step": "Étape {{step}} sur {{total}}",
+      "continue": "Continuer",
+      "confirmTitle": "Confirmer la suppression",
+      "irreversible": "Dernière étape. Après validation, rien ne pourra être récupéré."
+    },
+    "session": {
+      "title": "Session",
+      "current": "Session active sur ce navigateur",
+      "since": "{{agent}}, depuis le {{date}}",
+      "logout": "Se déconnecter",
+      "version": "Version de l'application : {{version}}"
+    },
+    "summaryValues": {
+      "json": "JSON"
+    },
+    "password": {
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "save": "Enregistrer le mot de passe",
+      "forgot": "Mot de passe oublié ? Recevoir un lien par email",
+      "linkSent": "Un lien pour choisir un nouveau mot de passe a été envoyé à {{email}}.",
+      "wrongCurrent": "Mot de passe incorrect.",
+      "changed": "Mot de passe modifié. Vos autres sessions ont été fermées."
+    }
+  }
+}
