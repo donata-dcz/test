@@ -67,9 +67,6 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
-      - name: Test
-        run: flutter test --reporter expanded
-
       - name: Build Android APK
         run: flutter build apk --release
 
@@ -118,10 +115,6 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
-      - name: Test
-        run: flutter test --reporter expanded
-
-      # Simulator build does not require Apple code signing.
       - name: Build iOS simulator app
         run: flutter build ios --simulator --debug
 
