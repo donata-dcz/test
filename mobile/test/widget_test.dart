@@ -1,10 +1,3 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,6 +25,7 @@ void main() {
 
   testWidgets('registration leads to email confirmation', (tester) async {
     await tester.pumpWidget(const AreaApp());
+
     await tester.tap(find.byKey(const ValueKey('create-account-link')));
     await tester.pumpAndSettle();
 
@@ -56,6 +50,7 @@ void main() {
 
   Future<void> signIn(WidgetTester tester) async {
     await tester.pumpWidget(const AreaApp());
+
     await tester.enterText(
       find.byKey(const ValueKey('email-input')),
       'demo@area.test',
@@ -89,13 +84,30 @@ void main() {
 
     await tester.tap(find.text('Paramètres'));
     await tester.pumpAndSettle();
+
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
-    expect(find.text('Sign out'), findsOneWidget);
+
+    expect(find.text('Settings'), findsWidgets);
+    expect(find.text('Theme'), findsOneWidget);
 
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
-    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+
+    final app = tester.widget<MaterialApp>(
+      find.byType(MaterialApp),
+    );
+
     expect(app.themeMode, ThemeMode.dark);
+
+    final signOutFinder = find.text('Sign out');
+
+    await tester.scrollUntilVisible(
+      signOutFinder,
+      300,
+    );
+    await tester.pumpAndSettle();
+
+    expect(signOutFinder, findsOneWidget);
   });
 }
