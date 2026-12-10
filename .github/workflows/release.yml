@@ -1,0 +1,166 @@
+name: Mobile Release
+
+on:
+  push:
+    tags:
+      - "mobile-v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dependency-scan:
+    name: Scan mobile dependencies
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+    with:
+      scan-args: |-
+        --recursive
+        mobile/
+      upload-sarif: false
+      fail-on-vuln: true
+
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag points to main
+        run: |
+          git fetch origin main --quiet
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "Release tags must point to a commit on main."
+            exit 1
+          }
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.47.4"
+          cache: true
+          pub-cache-key: flutter-pub-:os:-:channel:-:version:-:arch:-${{ hashFiles('mobile/pubspec.lock') }}
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test --reporter expanded
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Name release APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/area-mobile-android-demo.apk
+
+      - name: Upload Android release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: area-mobile-android-release
+          path: mobile/build/area-mobile-android-demo.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  ios:
+    name: Build unsigned iOS app
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag points to main
+        run: |
+          git fetch origin main --quiet
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "Release tags must point to a commit on main."
+            exit 1
+          }
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.47.4"
+          cache: true
+          pub-cache-key: flutter-pub-:os:-:channel:-:version:-:arch:-${{ hashFiles('mobile/pubspec.lock') }}
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build unsigned iOS app
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned iOS app
+        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/area-mobile-ios-unsigned.zip
+
+      - name: Upload iOS release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: area-mobile-ios-unsigned-release
+          path: mobile/build/area-mobile-ios-unsigned.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish GitHub release
+    needs:
+      - dependency-scan
+      - android
+      - ios
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: area-mobile-*-release
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create demo release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AREA Mobile ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          prerelease: true
+          fail_on_unmatched_files: true
+          body: |
+            Automated demo build for `${{ github.ref_name }}`.
+
+            - `area-mobile-android-demo.apk` is a release-mode APK signed with the project's current debug signing configuration. It is for testing, not Play Store distribution.
+            - `area-mobile-ios-unsigned.zip` contains an iOS release build without Apple code signing. It validates the iOS build but cannot be installed on a device as-is.
+          files: release-assets/*
