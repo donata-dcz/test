@@ -377,8 +377,7 @@ ThemeData _areaTheme(Brightness brightness) {
             : Colors.transparent,
       ),
       trackOutlineColor: WidgetStateProperty.resolveWith(
-        (states) =>
-            states.contains(WidgetState.selected) ? c.action : c.muted,
+        (states) => states.contains(WidgetState.selected) ? c.action : c.muted,
       ),
       trackOutlineWidth: const WidgetStatePropertyAll(1),
     ),
@@ -711,9 +710,8 @@ class _LoginPageState extends State<LoginPage> {
         return;
       }
 
-      final user = await AreaApiClient(
-        widget.serverAddress,
-      ).login(email: email, password: password);
+      final user = await AreaApiClient(widget.serverAddress)
+          .login(email: email, password: password);
       widget.onAuthenticated(user);
     } on AreaApiException catch (error) {
       if (!mounted) return;
@@ -739,9 +737,8 @@ class _LoginPageState extends State<LoginPage> {
           'Sign-in failed. Check the server address.',
         ),
       };
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -795,7 +792,11 @@ class _LoginPageState extends State<LoginPage> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       decoration: InputDecoration(
-                        hintText: _tr(en, 'vous@example.com', 'you@example.com'),
+                        hintText: _tr(
+                          en,
+                          'vous@example.com',
+                          'you@example.com',
+                        ),
                       ),
                       validator: (value) => value != null && value.contains('@')
                           ? null
@@ -815,7 +816,11 @@ class _LoginPageState extends State<LoginPage> {
                       onFieldSubmitted: (_) => _submitLogin(),
                       autofillHints: const [AutofillHints.password],
                       decoration: InputDecoration(
-                        hintText: _tr(en, 'Votre mot de passe', 'Your password'),
+                        hintText: _tr(
+                          en,
+                          'Votre mot de passe',
+                          'Your password',
+                        ),
                         suffixIcon: IconButton(
                           tooltip: _showPassword
                               ? _tr(
@@ -968,9 +973,8 @@ class _RegisterPageState extends State<RegisterPage> {
               'Inscription impossible. Vérifiez l’adresse du serveur.',
               'Registration failed. Check the server address.',
             );
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1002,7 +1006,9 @@ class _RegisterPageState extends State<RegisterPage> {
             children: [
               const _Brand(),
               const SizedBox(height: 32),
-              _PageHeader(title: _tr(en, 'Créer un compte', 'Create an account')),
+              _PageHeader(
+                title: _tr(en, 'Créer un compte', 'Create an account'),
+              ),
               const SizedBox(height: 24),
               Form(
                 key: _formKey,
@@ -1034,7 +1040,11 @@ class _RegisterPageState extends State<RegisterPage> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       decoration: InputDecoration(
-                        hintText: _tr(en, 'vous@example.com', 'you@example.com'),
+                        hintText: _tr(
+                          en,
+                          'vous@example.com',
+                          'you@example.com',
+                        ),
                       ),
                       validator: (value) => value != null && value.contains('@')
                           ? null
@@ -1249,7 +1259,11 @@ void _openServerEditor(
 ) {
   _pushPage(
     context,
-    ServerAddressPage(english: english, initialAddress: address, onSave: onSave),
+    ServerAddressPage(
+      english: english,
+      initialAddress: address,
+      onSave: onSave,
+    ),
   );
 }
 
@@ -1299,7 +1313,10 @@ class Workflow {
 List<Workflow> _demoWorkflows() => [
   Workflow(
     id: 'gmail-drive',
-    title: const AreaString('Factures Gmail vers Drive', 'Gmail invoices to Drive'),
+    title: const AreaString(
+      'Factures Gmail vers Drive',
+      'Gmail invoices to Drive',
+    ),
     description: const AreaString(
       'Quand un email avec pièce jointe arrive dans le libellé Factures',
       'When an email with an attachment arrives in the Invoices label',
@@ -1311,7 +1328,10 @@ List<Workflow> _demoWorkflows() => [
   ),
   Workflow(
     id: 'github-critical',
-    title: const AreaString('Issues GitHub critiques', 'Critical GitHub issues'),
+    title: const AreaString(
+      'Issues GitHub critiques',
+      'Critical GitHub issues',
+    ),
     description: const AreaString(
       'Quand une issue reçoit le label critical',
       'When an issue gets the critical label',
@@ -1345,12 +1365,18 @@ List<Workflow> _demoWorkflows() => [
     ),
     services: ['Google', 'Discord'],
     lastStatus: AreaStatus.inactive,
-    lastRun: const AreaString('Désactivé le 4 déc. 2026', 'Disabled Dec 4, 2026'),
+    lastRun: const AreaString(
+      'Désactivé le 4 déc. 2026',
+      'Disabled Dec 4, 2026',
+    ),
     enabled: false,
   ),
   Workflow(
     id: 'weekly-summary',
-    title: const AreaString('Résumé des nouvelles issues', 'New issues summary'),
+    title: const AreaString(
+      'Résumé des nouvelles issues',
+      'New issues summary',
+    ),
     description: const AreaString(
       'Chaque lundi, un récapitulatif des issues assignées',
       'Every Monday, a summary of assigned issues',
@@ -1384,8 +1410,14 @@ class Execution {
   final AreaString? error;
 }
 
-const _gmailTitle = AreaString('Factures Gmail vers Drive', 'Gmail invoices to Drive');
-const _githubTitle = AreaString('Issues GitHub critiques', 'Critical GitHub issues');
+const _gmailTitle = AreaString(
+  'Factures Gmail vers Drive',
+  'Gmail invoices to Drive',
+);
+const _githubTitle = AreaString(
+  'Issues GitHub critiques',
+  'Critical GitHub issues',
+);
 const _rssTitle = AreaString('Veille RSS hebdomadaire', 'Weekly RSS watch');
 const _gmailEvent = AreaString(
   'Email avec pièce jointe reçu dans Factures',
@@ -1409,7 +1441,10 @@ const _demoExecutions = [
     time: AreaString('Aujourd’hui, 12:50:53', 'Today, 12:50:53'),
     duration: AreaString('3,4 s', '3.4 s'),
     status: AreaStatus.failure,
-    event: AreaString('Issue #214 étiquetée critical', 'Issue #214 labelled critical'),
+    event: AreaString(
+      'Issue #214 étiquetée critical',
+      'Issue #214 labelled critical',
+    ),
     error: AreaString('Discord a répondu 429', 'Discord replied 429'),
   ),
   Execution(
@@ -1440,7 +1475,10 @@ const _demoExecutions = [
     time: AreaString('Hier, 14:50:53', 'Yesterday, 14:50:53'),
     duration: AreaString('2,9 s', '2.9 s'),
     status: AreaStatus.success,
-    event: AreaString('Issue #210 étiquetée critical', 'Issue #210 labelled critical'),
+    event: AreaString(
+      'Issue #210 étiquetée critical',
+      'Issue #210 labelled critical',
+    ),
   ),
 ];
 
@@ -1638,9 +1676,8 @@ class _NavItem extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: selected ? c.text : c.muted,
-                ),
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: selected ? c.text : c.muted),
               ),
             ),
           ],
@@ -2014,13 +2051,21 @@ class ExecutionDetailPage extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Expanded(child: _SectionLabel(_tr(en, 'Résultat', 'Result'))),
+                    Expanded(
+                      child: _SectionLabel(_tr(en, 'Résultat', 'Result')),
+                    ),
                     _StatusTag(execution.status, english: en),
                   ],
                 ),
                 const SizedBox(height: 8),
-                _InfoLine(_tr(en, 'Évènement :', 'Event:'), execution.event.of(en)),
-                _InfoLine(_tr(en, 'Début :', 'Started:'), execution.time.of(en)),
+                _InfoLine(
+                  _tr(en, 'Évènement :', 'Event:'),
+                  execution.event.of(en),
+                ),
+                _InfoLine(
+                  _tr(en, 'Début :', 'Started:'),
+                  execution.time.of(en),
+                ),
                 _InfoLine(
                   _tr(en, 'Durée :', 'Duration:'),
                   execution.duration.of(en),
@@ -2036,10 +2081,7 @@ class ExecutionDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _SectionLabel(
-                    _tr(en, 'Erreur', 'Error'),
-                    color: c.danger.fg,
-                  ),
+                  _SectionLabel(_tr(en, 'Erreur', 'Error'), color: c.danger.fg),
                   const SizedBox(height: 4),
                   Text(
                     error.of(en),
@@ -2121,10 +2163,7 @@ class _StepRow extends StatelessWidget {
                 border: Border.all(color: c.accentLine),
                 borderRadius: BorderRadius.circular(_radiusControl),
               ),
-              child: Text(
-                index,
-                style: _mono(context, color: c.accentText),
-              ),
+              child: Text(index, style: _mono(context, color: c.accentText)),
             ),
           ),
           const SizedBox(width: 12),
@@ -2300,11 +2339,7 @@ class _ConnectedServiceRow extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                header,
-                const SizedBox(height: 2),
-                detailText,
-              ],
+              children: [header, const SizedBox(height: 2), detailText],
             ),
           ),
           const SizedBox(width: 8),
@@ -2691,10 +2726,8 @@ class _BackLink extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   label,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    fontSize: 14,
-                    color: c.accentText,
-                  ),
+                  style: Theme.of(context).textTheme.labelMedium
+                      ?.copyWith(fontSize: 14, color: c.accentText),
                 ),
               ],
             ),
@@ -2889,9 +2922,8 @@ class _ServiceTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: Text(
         name,
-        style: Theme.of(
-          context,
-        ).textTheme.labelSmall?.copyWith(color: context.area.text),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: context.area.text),
       ),
     ),
   );
@@ -2932,9 +2964,8 @@ class _StatusTag extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         child: Text(
           _statusLabel(status, english),
-          style: Theme.of(
-            context,
-          ).textTheme.labelSmall?.copyWith(color: tone.fg),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: tone.fg),
         ),
       ),
     );
