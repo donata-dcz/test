@@ -94,18 +94,13 @@ void main() {
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
 
-    final app = tester.widget<MaterialApp>(
-      find.byType(MaterialApp),
-    );
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
 
     expect(app.themeMode, ThemeMode.dark);
 
     final signOutFinder = find.text('Sign out');
 
-    await tester.scrollUntilVisible(
-      signOutFinder,
-      300,
-    );
+    await tester.scrollUntilVisible(signOutFinder, 300);
     await tester.pumpAndSettle();
 
     expect(signOutFinder, findsOneWidget);
