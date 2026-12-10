@@ -1,0 +1,98 @@
+name: Mobile release
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build mobile applications
+    uses: ./.github/workflows/mobile.yml
+
+  release:
+    name: Publish GitHub release
+    needs:
+      - build
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Download Android and iOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: area-mobile-*-release
+          path: release
+          merge-multiple: true
+
+      - name: Verify release assets
+        run: |
+          set -e
+
+          echo "Release assets:"
+          ls -lh release/
+
+          test -f release/area-mobile-android-demo.apk
+          test -f release/area-mobile-ios-simulator.zip
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: AREA Mobile v${{ github.run_number }}
+          generate_release_notes: true
+          prerelease: true
+          fail_on_unmatched_files: true
+
+          body: |
+            # AREA Mobile
+
+            Automated release of the AREA mobile application.
+
+            **Version:** v${{ github.run_number }}
+
+            ## Downloads
+
+            | Platform | File | Type |
+            |----------|------|------|
+            | Android | `area-mobile-android-demo.apk` | APK |
+            | iOS | `area-mobile-ios-simulator.zip` | Simulator app |
+
+            ## Android installation
+
+            1. Download `area-mobile-android-demo.apk`.
+            2. Transfer the file to your Android device.
+            3. Open the APK.
+            4. Allow installation from unknown sources if requested.
+            5. Install and launch AREA Mobile.
+
+            ## iOS simulator installation
+
+            1. Download `area-mobile-ios-simulator.zip`.
+            2. Extract the archive.
+            3. Open the `.app` bundle using an iOS simulator.
+
+            **Important:** The iOS artifact is built for the iOS Simulator. It is not an IPA and cannot be installed directly on a physical iPhone.
+
+            ## Build information
+
+            - Framework: Flutter
+            - Android: Release APK
+            - iOS: Debug Simulator Build
+            - Source branch: `main`
+
+          files: release/*
