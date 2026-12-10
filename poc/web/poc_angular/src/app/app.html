@@ -1,0 +1,35 @@
+<main>
+  <h1>{{ 'title' | translate }}</h1>
+
+  <label for="lang">{{ 'language' | translate }}</label>
+  <select id="lang" [(ngModel)]="lang" (change)="changeLanguage()">
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+  </select>
+
+  @if (!catalogue()) {
+    <p>{{ 'loading' | translate }}</p>
+  } @else {
+    <label for="action">{{ 'when' | translate }}</label>
+    <select id="action" [(ngModel)]="action">
+      <option value="">{{ 'choose' | translate }}</option>
+      @for (id of catalogue()!.actions; track id) {
+        <option [value]="id">{{ name(id) | translate }}</option>
+      }
+    </select>
+
+    <label for="reaction">{{ 'then' | translate }}</label>
+    <select id="reaction" [(ngModel)]="reaction">
+      <option value="">{{ 'choose' | translate }}</option>
+      @for (id of catalogue()!.reactions; track id) {
+        <option [value]="id">{{ name(id) | translate }}</option>
+      }
+    </select>
+
+    @if (action && reaction) {
+      <p role="status">
+        {{ 'result' | translate: { action: (name(action) | translate), reaction: (name(reaction) | translate) } }}
+      </p>
+    }
+  }
+</main>

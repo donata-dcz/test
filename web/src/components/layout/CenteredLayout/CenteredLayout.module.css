@@ -1,0 +1,62 @@
+@import '@/styles/breakpoints.css';
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--page-margin);
+}
+
+@media (--tablet) {
+  .top {
+    min-height: var(--nav-height);
+    border-bottom: var(--border-width) solid var(--border-nav);
+  }
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-xl) var(--page-margin);
+  outline: none;
+}
+
+@media (--tablet) {
+  .main {
+    align-items: center;
+    padding-block: var(--space-4xl);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+@media (--tablet) {
+  .card {
+    max-width: 32.5rem;
+    padding: var(--space-3xl) 2.5rem 2.5rem;
+    background: var(--surface-card);
+    border: var(--border-width) solid var(--border-card);
+    border-radius: var(--radius-card-lg);
+  }
+}
+
+.footer {
+  padding: var(--space-lg) var(--page-margin) var(--space-xl);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}

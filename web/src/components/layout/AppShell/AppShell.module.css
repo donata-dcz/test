@@ -1,0 +1,60 @@
+@import '@/styles/breakpoints.css';
+
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding: var(--space-xs) var(--page-margin) 0;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(var(--page-max-width) + 2 * var(--page-margin));
+  margin: 0 auto;
+  padding: var(--space-xs) var(--page-margin)
+    calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-xl));
+  outline: none;
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--block-gap);
+  min-width: 0;
+  animation: rise var(--duration-slow) var(--ease-out);
+}
+
+@media (--tablet) {
+  .main {
+    padding: var(--space-2xl) var(--page-margin) var(--space-4xl);
+  }
+}
+
+@media (--desktop) {
+  .main {
+    padding-top: var(--space-3xl);
+  }
+}
+
+@media (--desktop) {
+  .fullBleed {
+    max-width: none;
+    padding: 0;
+  }
+}

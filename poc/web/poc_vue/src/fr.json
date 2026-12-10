@@ -1,0 +1,17 @@
+{
+  "title": "AREA : créer une automatisation (PoC)",
+  "language": "Langue",
+  "when": "Quand ceci arrive (Action)",
+  "then": "Faire ceci (REAction)",
+  "choose": "Choisir…",
+  "result": "Automatisation : quand « {action} », alors « {reaction} ».",
+  "loading": "Chargement du catalogue…",
+  "names": {
+    "github.issue_assigned": "une issue m'est assignée (GitHub)",
+    "google.email_received": "un e-mail est reçu (Google)",
+    "timer.deadline_approaching": "une échéance approche (Minuteur)",
+    "notion.create_task": "créer une tâche (Notion)",
+    "discord.send_message": "envoyer un message (Discord)",
+    "google.send_email": "envoyer un e-mail (Google)"
+  }
+}

@@ -1,0 +1,48 @@
+@import '@/styles/breakpoints.css';
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-4xl) var(--space-lg);
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-card);
+  border-radius: var(--radius-card-lg);
+  text-align: center;
+}
+
+@media (--tablet) {
+  .empty {
+    padding: 4.5rem var(--space-4xl);
+  }
+}
+
+.iconCircle {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  background: var(--surface-avatar);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+}
+
+.title {
+  color: var(--text-primary);
+  font-size: var(--font-size-dialog-title);
+}
+
+.description {
+  max-width: 35rem;
+  color: var(--text-soft);
+  font-size: var(--font-size-lg);
+  line-height: 1.5625;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}

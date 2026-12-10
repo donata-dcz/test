@@ -1,0 +1,4 @@
+{
+  "actions": ["github.issue_assigned", "google.email_received", "timer.deadline_approaching"],
+  "reactions": ["notion.create_task", "discord.send_message", "google.send_email"]
+}
