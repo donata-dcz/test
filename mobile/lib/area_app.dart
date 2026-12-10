@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -2599,17 +2600,17 @@ class _PageHeader extends StatelessWidget {
 class _Card extends StatelessWidget {
   const _Card({
     required this.child,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     this.background,
     this.borderColor,
     this.onTap,
   });
 
   final Widget child;
-  final EdgeInsetsGeometry padding;
   final Color? background;
   final Color? borderColor;
   final VoidCallback? onTap;
+
+  static const _padding = EdgeInsets.symmetric(horizontal: 16, vertical: 14);
 
   @override
   Widget build(BuildContext context) {
@@ -2625,7 +2626,7 @@ class _Card extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: padding,
+          padding: _padding,
           child: SizedBox(width: double.infinity, child: child),
         ),
       ),
