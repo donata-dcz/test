@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build mobile applications
+    name: Build Android application
     uses: ./.github/workflows/mobile.yml
 
   release:
@@ -32,12 +32,11 @@ jobs:
       actions: read
 
     steps:
-      - name: Download Android and iOS artifacts
+      - name: Download Android artifact
         uses: actions/download-artifact@v4
         with:
-          pattern: area-mobile-*-release
+          name: area-mobile-android-release
           path: release
-          merge-multiple: true
 
       - name: Verify release assets
         run: |
@@ -46,8 +45,7 @@ jobs:
           echo "Release assets:"
           ls -lh release/
 
-          test -f release/area-mobile-android-demo.apk
-          test -f release/area-mobile-ios-simulator.zip
+          test -f release/area-mobile-android.apk
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
@@ -55,44 +53,33 @@ jobs:
           tag_name: v${{ github.run_number }}
           name: AREA Mobile v${{ github.run_number }}
           generate_release_notes: true
-          prerelease: true
+          prerelease: false
           fail_on_unmatched_files: true
 
           body: |
             # AREA Mobile
 
-            Automated release of the AREA mobile application.
+            Automated Android release of the AREA mobile application.
 
             **Version:** v${{ github.run_number }}
 
             ## Downloads
 
-            | Platform | File | Type |
-            |----------|------|------|
-            | Android | `area-mobile-android-demo.apk` | APK |
-            | iOS | `area-mobile-ios-simulator.zip` | Simulator app |
+            - Android: `area-mobile-android.apk`
 
-            ## Android installation
+            ## Installation
 
-            1. Download `area-mobile-android-demo.apk`.
+            1. Download `area-mobile-android.apk`.
             2. Transfer the file to your Android device.
             3. Open the APK.
             4. Allow installation from unknown sources if requested.
             5. Install and launch AREA Mobile.
 
-            ## iOS simulator installation
-
-            1. Download `area-mobile-ios-simulator.zip`.
-            2. Extract the archive.
-            3. Open the `.app` bundle using an iOS simulator.
-
-            **Important:** The iOS artifact is built for the iOS Simulator. It is not an IPA and cannot be installed directly on a physical iPhone.
-
             ## Build information
 
             - Framework: Flutter
-            - Android: Release APK
-            - iOS: Debug Simulator Build
+            - Platform: Android
+            - Build: Release APK
             - Source branch: `main`
 
-          files: release/*
+          files: release/area-mobile-android.apk

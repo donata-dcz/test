@@ -35,8 +35,8 @@ nav:
     - Project:
       - Introduction: project/Introduction.md
       - Features and services: project/FeaturesAndServices.md
-      - Plan: project/Plan.md
-      - Technical choices: project/TechnicalChoices.md
+      - Project Organization: project/Organization.md
+      - AREAs and workflows: project/Areas.md
       - Technical decisions:
         - Web client: project/technical-choices/Web.md
         - Application server: project/technical-choices/Server.md
@@ -45,6 +45,7 @@ nav:
     - Developer:
       - Introduction: developer/Introduction.md
       - Proof of Concept: developer/ProofOfConcept.md
+      - Workflow model: developer/WorkflowModel.md
       - Web accessibility audit: developer/WebAccessibilityAudit.md
     - Decision records:
       - "0001: Web client stack": adr/0001-web-client-stack.md
