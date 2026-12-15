@@ -1,4 +1,3 @@
-export { servicesApi } from './api'
 export { OAuthCallback } from './components/OAuthCallback'
 export { ServicesView } from './components/ServicesView'
 export { useCatalog } from './hooks/useCatalog'

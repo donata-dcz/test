@@ -55,7 +55,7 @@ request.
 | Need | Place |
 |------|-------|
 | A new screen | `src/pages/` for the route, `src/features/<domain>/components/` for its content |
-| A call to the server | `src/features/<domain>/api.ts`, which uses `src/api/client.ts`; components never call `fetch` |
+| A call to the server | `src/api/<domain>.ts`, which uses `src/api/client.ts`; components never call `fetch` |
 | A simulated answer | `src/mocks/handlers.ts`, following `web/API_CONTRACT.md` |
 | A reusable control | `src/components/ui/<Name>/` with its `.module.css` and its test |
 | A text | `src/i18n/locales/fr.json` and `en.json`, same key in both (a test checks it) |

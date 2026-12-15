@@ -1,4 +1,5 @@
 import { setupWorker } from 'msw/browser'
-import { handlers } from './handlers'
+import { handlers, privateHandlers } from './handlers'
 
-export const worker = setupWorker(...handlers)
+const routes = import.meta.env.VITE_ENABLE_MOCKS === 'hybrid' ? privateHandlers : handlers
+export const worker = setupWorker(...routes)

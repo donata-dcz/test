@@ -1,6 +1,6 @@
-import { apiRequest } from '@/api/client'
+import { apiRequest } from './client'
 import type { User } from '@/features/auth/types'
-import type { DataSummary } from './types'
+import type { DataSummary } from '@/features/settings/types'
 
 export interface ProfileUpdate {
   username?: string

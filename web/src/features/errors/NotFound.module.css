@@ -31,3 +31,56 @@
   gap: var(--space-sm);
   justify-content: center;
 }
+
+.document {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.document h2 {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.document p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.document header,
+.document section,
+.summary {
+  display: grid;
+  gap: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+
+.document section {
+  padding-top: var(--space-lg);
+  border-top: var(--border-width) solid var(--border-hairline);
+  scroll-margin-top: var(--space-md);
+}
+
+.date {
+  font-size: var(--font-size-sm);
+}
+
+.summary {
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--bg-page);
+  border: var(--border-width) solid var(--border-card);
+}
+
+.contents {
+  display: grid;
+  list-style: decimal;
+  padding-left: var(--space-lg);
+  gap: var(--space-sm);
+}
+
+.document section a {
+  justify-self: start;
+}

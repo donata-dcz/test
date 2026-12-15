@@ -118,11 +118,23 @@
 .cardActions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
+  gap: var(--space-xs);
   align-items: center;
   margin-top: auto;
   padding: var(--space-sm) var(--space-lg) var(--space-md);
   border-top: var(--border-width) solid var(--border-hairline);
+}
+
+.cardActions > button,
+.compactActions > button,
+.row > button {
+  padding-inline: var(--space-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: normal;
+}
+
+.cardActions > button {
+  flex: 1 1 auto;
 }
 
 .compactActions {

@@ -1,5 +1,5 @@
-import { API_URL, apiRequest } from '@/api/client'
-import type { LoginInput, RegisterInput, ResetLink, User } from './types'
+import { API_URL, apiRequest } from './client'
+import type { LoginInput, RegisterInput, ResetLink, User } from '@/features/auth/types'
 
 export const authApi = {
   session: (signal?: AbortSignal) => apiRequest<{ user: User | null }>('/auth/session', { signal }),

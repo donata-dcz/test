@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LegalLinks } from '../LegalLinks'
+import { LegalFooter } from '../LegalLinks'
 import { PreferenceSwitch } from '../PreferenceSwitch'
 import { AuthHomeLink } from './AuthHomeLink'
 import { useTypedIn } from './useTypedIn'
@@ -36,10 +36,7 @@ export function AuthLayout({ tagline, taglineText, cookieNotice = false, childre
         <main id="contenu" ref={mainRef} className={styles.main} tabIndex={-1}>
           <div className={styles.form}>{children}</div>
         </main>
-        <footer className={styles.footer}>
-          {cookieNotice && <p>{t('legal.cookies')}</p>}
-          <LegalLinks />
-        </footer>
+        <LegalFooter cookieNotice={cookieNotice} />
       </div>
     </div>
   )

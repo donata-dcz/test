@@ -66,11 +66,27 @@
 }
 
 .notice {
+  display: grid;
+  grid-template-rows: 0fr;
   padding: 0 var(--space-2xl);
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
 }
 
-.notice:not(:empty) {
-  padding-top: var(--space-md);
+.notice > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.notice > div > * {
+  margin-block: var(--space-md);
+}
+
+.notice[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .columns {

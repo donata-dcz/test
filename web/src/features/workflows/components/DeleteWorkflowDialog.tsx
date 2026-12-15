@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { Notice } from '@/components/ui/Notice'
-import { workflowsApi } from '../api'
+import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '../types'
 
 interface DeleteWorkflowDialogProps {

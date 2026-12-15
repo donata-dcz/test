@@ -14,6 +14,32 @@ const area = (name: string, label: ReturnType<typeof L>, required = true) => ({
   required,
 })
 const out = (name: string) => ({ name })
+const rssFeed = text(
+  'feed_url',
+  L('Adresse du flux', 'Feed address'),
+  true,
+  L('https://exemple.fr/rss', 'https://example.com/rss'),
+)
+const itemId = { name: 'item_id', description: L("Identifiant de l'élément", 'Item id') }
+const rssOutputs = [
+  itemId,
+  { name: 'title', description: L("Titre de l'article", 'Article title') },
+  { name: 'link', description: L("Lien de l'article", 'Article link') },
+  { name: 'summary', description: L('Résumé, en texte brut', 'Summary, plain text') },
+  { name: 'published_at', description: L('Date de publication (ISO 8601, UTC)', 'Publication date (ISO 8601, UTC)') },
+]
+const timerHour = {
+  name: 'hour',
+  label: L('Heure (UTC, 0 à 23)', 'Hour (UTC, 0 to 23)'),
+  type: 'number' as const,
+  required: true,
+  placeholder: L('9', '9'),
+}
+const timerOutputs = [
+  { name: 'date', description: L('Date du déclenchement (AAAA-MM-JJ)', 'Date of the run (YYYY-MM-DD)') },
+  { name: 'time', description: L('Heure du déclenchement (HH:MM, UTC)', 'Time of the run (HH:MM, UTC)') },
+  { name: 'weekday', description: L('Jour de la semaine, en anglais', 'Day of the week') },
+]
 
 export const catalog = [
   {
@@ -142,25 +168,44 @@ export const catalog = [
   },
   {
     name: 'rss',
-    title: L('Flux RSS', 'RSS feed'),
+    title: L('RSS et HTTP', 'RSS and HTTP'),
     description: L(
-      'Surveille un flux public et déclenche un workflow à chaque nouvel article.',
-      'Watches a public feed and triggers a workflow for each new article.',
+      'Surveille un flux RSS ou une API JSON publique et déclenche un workflow à chaque nouvel élément.',
+      'Watches a public RSS feed or JSON API and triggers a workflow for each new item.',
     ),
     auth: 'none',
     actions: [
       {
         name: 'new_item',
         description: L('Nouvel article publié', 'New article published'),
+        fields: [rssFeed],
+        outputs: rssOutputs,
+      },
+      {
+        name: 'new_item_matching',
+        description: L('Nouvel article contenant un mot-clé', 'New article containing a keyword'),
+        fields: [rssFeed, text('keyword', L('Mot-clé', 'Keyword'), true, L('sécurité', 'security'))],
+        outputs: rssOutputs,
+      },
+      {
+        name: 'new_json_item',
+        description: L('Nouvel élément dans une API JSON', 'New item in a JSON API'),
         fields: [
           text(
-            'feed',
-            L('Adresse du flux', 'Feed address'),
+            'url',
+            L("Adresse de l'API", 'API address'),
             true,
-            L('https://exemple.fr/rss', 'https://example.com/rss'),
+            L('https://api.exemple.fr/articles', 'https://api.example.com/articles'),
           ),
+          text(
+            'items_path',
+            L('Chemin de la liste (vide : la réponse entière)', 'List path (empty: the whole response)'),
+            false,
+            L('data.items', 'data.items'),
+          ),
+          text('id_field', L('Champ identifiant', 'Id field'), true, L('id', 'id')),
         ],
-        outputs: ['title', 'link', 'published_at'].map(out),
+        outputs: [itemId, { name: 'item', description: L("L'élément, en JSON", 'The item, as JSON') }],
       },
     ],
     reactions: [],
@@ -168,15 +213,18 @@ export const catalog = [
   {
     name: 'timer',
     title: L('Minuteur', 'Timer'),
-    description: L(
-      'Déclenche un workflow à intervalle régulier ou à une date donnée.',
-      'Triggers a workflow at a regular interval or on a given date.',
-    ),
+    description: L('Déclenche un workflow à heure fixe', 'Starts a workflow at a fixed time'),
     auth: 'none',
     actions: [
       {
+        name: 'daily',
+        description: L('Chaque jour à une heure donnée', 'Every day at a given hour'),
+        fields: [timerHour],
+        outputs: timerOutputs,
+      },
+      {
         name: 'weekly',
-        description: L('Chaque semaine', 'Every week'),
+        description: L('Chaque semaine, un jour et une heure donnés', 'Every week on a given day and hour'),
         fields: [
           {
             name: 'day',
@@ -184,13 +232,18 @@ export const catalog = [
             type: 'select',
             required: true,
             options: [
-              { value: 'monday', label: L('Lundi', 'Monday') },
-              { value: 'friday', label: L('Vendredi', 'Friday') },
-            ],
+              ['monday', 'Lundi', 'Monday'],
+              ['tuesday', 'Mardi', 'Tuesday'],
+              ['wednesday', 'Mercredi', 'Wednesday'],
+              ['thursday', 'Jeudi', 'Thursday'],
+              ['friday', 'Vendredi', 'Friday'],
+              ['saturday', 'Samedi', 'Saturday'],
+              ['sunday', 'Dimanche', 'Sunday'],
+            ].map(([value, fr, en]) => ({ value, label: L(fr, en) })),
           },
-          text('time', L('Heure', 'Time'), true, L('08:00', '08:00')),
+          timerHour,
         ],
-        outputs: ['date'].map(out),
+        outputs: timerOutputs,
       },
     ],
     reactions: [],

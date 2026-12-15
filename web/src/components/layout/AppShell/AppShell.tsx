@@ -5,6 +5,7 @@ import { Logo } from '@/components/ui/Logo'
 import { useMediaQuery, MEDIA } from '@/hooks/useMediaQuery'
 import { cx } from '@/utils/cx'
 import { AccountAvatar, AppNavBar, type AccountMenuProps } from '../AppNavBar'
+import { LegalFooter } from '../LegalLinks'
 import { MobileTabBar } from '../MobileTabBar'
 import styles from './AppShell.module.css'
 
@@ -35,6 +36,7 @@ export function AppShell({ account, fullBleed = false, children }: AppShellProps
           {children}
         </div>
       </main>
+      <LegalFooter cookieNotice />
       {!isTablet && <MobileTabBar />}
     </div>
   )

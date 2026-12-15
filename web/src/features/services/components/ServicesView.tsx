@@ -3,12 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { SectionHeader } from '@/components/layout/SectionHeader'
+import { Button } from '@/components/ui/Button'
 import { LoadError } from '@/components/ui/LoadError'
 import { Notice } from '@/components/ui/Notice'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useApiQuery } from '@/hooks/useApiQuery'
 import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
-import { servicesApi } from '../api'
+import { servicesApi } from '@/api/services'
 import { useCatalog } from '../hooks/useCatalog'
 import { useConnectService } from '../hooks/useConnectService'
 import type { CatalogService, Connection } from '../types'
@@ -61,6 +62,16 @@ export function ServicesView() {
     )
 
   const services = catalog.state.data
+  if (services.length === 0)
+    return (
+      <>
+        {header()}
+        <Notice tone="neutral">{t('services.emptyCatalog')}</Notice>
+        <Button variant="secondary" onClick={catalog.reload}>
+          {t('common.retry')}
+        </Button>
+      </>
+    )
   const linked = connections.state.data
   const connectionOf = (name: string) => linked.find((item) => item.service === name)
   const find = (name: string | undefined) => services.find((service) => service.name === name)

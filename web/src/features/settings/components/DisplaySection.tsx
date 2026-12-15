@@ -6,7 +6,7 @@ import { useAuth } from '@/features/auth'
 import { useTheme } from '@/hooks/useTheme'
 import { LANGUAGES, type Language } from '@/i18n'
 import type { ThemePreference } from '@/theme/theme'
-import { settingsApi } from '../api'
+import { settingsApi } from '@/api/settings'
 import { SettingRow, SettingsCard } from './SettingsCard'
 
 const THEMES: ThemePreference[] = ['light', 'dark', 'system']

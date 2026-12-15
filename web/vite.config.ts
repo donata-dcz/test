@@ -49,7 +49,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
-    env: { VITE_API_URL: 'http://api.test' },
+    env: { VITE_API_URL: 'http://api.test', VITE_ENABLE_MOCKS: 'true' },
     css: { include: [/\.module\.css$/] },
   },
 })

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'area_app.dart';
+import 'app/area_app.dart';
 
-void main() => runApp(const AreaApp());
+void main() {
+  runApp(const AreaApp());
+}

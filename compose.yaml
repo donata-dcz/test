@@ -1,10 +1,13 @@
+# docker compose up --build works without any configuration.
+# Every variable is documented in .env.example.
 services:
   db:
     image: postgres:16.4-alpine
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-area}
       POSTGRES_USER: ${POSTGRES_USER:-area}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      # Local default: the database is not published outside of Compose.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-area}
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -16,12 +19,45 @@ services:
   server:
     build: ./server
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-area}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-area}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-area}:${POSTGRES_PASSWORD:-area}@db:5432/${POSTGRES_DB:-area}
+      WEB_URL: ${WEB_URL:-http://localhost:8081}
+      # No value: passed on only when set, otherwise app/config.py decides.
+      SECRET_KEY:
+      CORS_ORIGINS:
+      SMTP_HOST:
+      SMTP_PORT:
+      SMTP_USER:
+      SMTP_PASSWORD:
+      POLL_INTERVALS:
     ports:
       - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
 
+  client_web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+    volumes:
+      # http://localhost:8081/download/area.apk
+      - apk:/usr/share/nginx/html/download:ro
+    ports:
+      - "8081:8080"
+    depends_on:
+      - server
+
+  # Builds the Android APK, copies it into the apk volume, then exits (code 0).
+  client_mobile:
+    build:
+      context: ./mobile
+      args:
+        MOBILE_BUILD_MODE: ${MOBILE_BUILD_MODE:-debug}
+        MOBILE_USE_SERVER: ${MOBILE_USE_SERVER:-true}
+    volumes:
+      - apk:/apk
+
 volumes:
   db_data:
+  apk:

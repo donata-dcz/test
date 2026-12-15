@@ -1,6 +1,6 @@
 import type { AccountMenuProps } from '@/components/layout/AppNavBar'
 import { useAuth } from '@/features/auth'
-import { settingsApi } from '@/features/settings'
+import { settingsApi } from '@/api/settings'
 
 export function useShellAccount(): AccountMenuProps {
   const { user, signOut, updateUser } = useAuth()

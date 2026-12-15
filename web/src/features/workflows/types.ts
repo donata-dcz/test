@@ -51,6 +51,6 @@ export interface WorkflowList {
 }
 
 export interface Health {
-  status: 'ok' | 'degraded'
-  checked_at: string
+  status: 'ok' | 'down'
+  checks: Record<string, 'ok' | 'down'>
 }

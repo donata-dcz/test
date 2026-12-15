@@ -1,4 +1,3 @@
-export { authApi } from './api'
 export { AuthProvider } from './AuthProvider'
 export { ForgotPasswordForm } from './components/ForgotPasswordForm'
 export { LoginForm } from './components/LoginForm'

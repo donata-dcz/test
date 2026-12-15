@@ -1,7 +1,10 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
-import { db } from '@/mocks/db'
+import { http, HttpResponse } from 'msw'
+import { settingsApi } from '@/api/settings'
+import { server } from '@/testing/server'
+import { describe, expect, it, vi } from 'vitest'
+import { closeSession, db } from '@/mocks/db'
 import { expectNoAxeViolations } from '@/testing/axe'
 import { renderApp } from '@/testing/renderApp'
 
@@ -26,8 +29,13 @@ describe('Account journey', () => {
 
     await act(() => router.navigate('/login'))
     await signIn('camille@exemple.fr', 'Automatise-2026!')
+    await act(() => vi.dynamicImportSettled())
     expect(await screen.findByRole('heading', { level: 1, name: 'Mes workflows' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/workflows')
+    expect(await screen.findByText('Créez votre premier workflow')).toBeInTheDocument()
+    expect(await settingsApi.summary()).toMatchObject({ workflows: 0, runs: 0, services: [] })
+    expect(await settingsApi.exportData()).toMatchObject({ workflows: [], runs: [] })
+    expect(db.accounts.u1.workflows).toHaveLength(5)
 
     await userEvent.click(screen.getByRole('button', { name: 'CA, compte de camille' }))
     await userEvent.click(screen.getByRole('button', { name: 'Se déconnecter' }))
@@ -75,5 +83,51 @@ describe('Account journey', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
     const main = screen.getByRole('main')
     expect(within(main).queryByText('deniz.test@epitech.eu')).toBeNull()
+  })
+
+  it('keeps the original private destination through sign-in', async () => {
+    const { router } = renderApp('/settings/session?tab=account#details')
+    await signIn('deniz.test@epitech.eu', 'motdepasse2026')
+    await screen.findByRole('heading', { level: 1, name: 'Paramètres' })
+    expect(router.state.location).toMatchObject({
+      pathname: '/settings/session',
+      search: '?tab=account',
+      hash: '#details',
+    })
+  })
+
+  it('keeps the expiry message visible and returns to the requested page after login', async () => {
+    const { router } = renderApp('/settings', { signedIn: true })
+    await screen.findByRole('heading', { level: 1, name: 'Paramètres' })
+    closeSession()
+    await act(() => router.navigate('/services'))
+    await screen.findByRole('heading', { name: 'Votre session a expiré' })
+    expect(router.state.location.pathname).toBe('/session-expired')
+    await userEvent.click(screen.getByRole('link', { name: 'Se reconnecter' }))
+    await signIn('deniz.test@epitech.eu', 'motdepasse2026')
+    await screen.findByRole('region', { name: 'Comptes connectés' })
+    expect(router.state.location.pathname).toBe('/services')
+  })
+
+  it('sends one logout request on double-click and allows retry after network failure', async () => {
+    let calls = 0
+    server.use(
+      http.post('http://api.test/auth/logout', () => {
+        calls++
+        return HttpResponse.error()
+      }),
+    )
+    const { router } = renderApp('/settings', { signedIn: true })
+    await userEvent.click(await screen.findByRole('button', { name: 'DT, compte de deniz.test' }))
+    await userEvent.dblClick(screen.getAllByRole('button', { name: 'Se déconnecter' })[0])
+    await screen.findByRole('heading', { name: 'Déconnexion non confirmée' })
+    expect(calls).toBe(1)
+    expect(router.state.location.pathname).toBe('/settings')
+    expect(screen.queryByText('deniz.test@epitech.eu')).toBeNull()
+    server.resetHandlers()
+    await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+    await screen.findByRole('heading', { name: 'Connexion' })
+    expect(sessionStorage.getItem('area.mock.session')).toBeNull()
+    expect(router.state.location.state).toBeNull()
   })
 })

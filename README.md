@@ -81,15 +81,88 @@ cd G-YEP-500-PAR-5-1-area-17
 docker compose up --build
 ```
 
+This needs no configuration. The first build takes several minutes and
+downloads several gigabytes, mostly the Android tools; the next ones reuse
+the Docker cache.
+
+| What | Where |
+|------|-------|
+| Web client | <http://localhost:8081> |
+| Server | <http://localhost:8080> (API documentation on `/docs`) |
+| Android APK | <http://localhost:8081/download/area.apk>, or `docker compose cp client_mobile:/apk/area.apk .` |
+
+`client_mobile` builds the APK, copies it into the `apk` volume and stops: its
+`exited with code 0` is expected.
+
+**Emails.** The confirmation email is sent through Gmail when `SMTP_USER` and
+`SMTP_PASSWORD` (a Google app password) are set in `.env`. Without them, open
+the confirmation link printed by `docker compose logs server`.
+
+**Settings.** Every variable is optional and described in `.env.example`. To
+change one, `cp .env.example .env`, edit it and run the command again. Set at
+least `SECRET_KEY` and `POSTGRES_PASSWORD` outside of local use.
+
+**Install the APK.** On an emulator, the app already points to the server of
+the computer (`http://10.0.2.2:8080`). On a phone on the same network, download
+`http://<computer address>:8081/download/area.apk`, then set the server address
+to `http://<computer address>:8080` in the app. If Android refuses the update
+because the signature changed, uninstall the previous version first.
+
 ### Server
+
+The server is in `server/` (FastAPI, Python 3.12, PostgreSQL). It manages
+accounts, service connections, workflow validation and execution, and serves
+the API and the service catalogue.
+
+```sh
+cd server
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cp .env.example .env
+.venv/bin/alembic upgrade head          # create the tables (to verify)
+.venv/bin/uvicorn app.main:app --reload --port 8080
+```
+
+The database service of `compose.yaml` does not publish a port. To use it
+from the host, add `ports: ["5432:5432"]` to `db`, or point `DATABASE_URL` at
+your own PostgreSQL.
+
+**Configuration.** Every variable is optional for local use and described in
+`.env.example`.
+
+| Variable | Role |
+|----------|------|
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Database name, user and password. The password is only read when the database is created |
+| `DATABASE_URL` | Connection URL used by the server (built from the three variables above in Docker) |
+| `SECRET_KEY` | Signs the sessions. The default is public: generate your own with `openssl rand -hex 32` outside of local use |
+| `WEB_URL` | Public address of the web client, used in the links sent to users |
+| `CORS_ORIGINS` | Web origins allowed to call the API (JSON list) |
+| `SMTP_USER`, `SMTP_PASSWORD` | Gmail account and Google app password used to send the confirmation email. Without them, the link is printed in the server logs |
+
+Letters and digits only in the database values: they are placed in a URL.
+
+**Database migrations.** The schema is managed with Alembic (`alembic.ini`,
+`server/migrations/`). Apply the migrations with `alembic upgrade head`. To
+reset the local database, run `docker compose down -v`: this deletes the data.
+
+**Tests.**
+
+```sh
+cd server
+.venv/bin/pytest                        # to verify
+```
+
+**Check that it runs.** Open <http://localhost:8080/docs>. To read the
+confirmation link when no SMTP account is set, run
+`docker compose logs server`.
 
 ### Web client
 
 The web client is in `web/`. It covers the account, the service
 subscriptions and the workflow builder, in French and English, with a light
-and a dark theme. Until the server publishes its API, it runs on simulated
-data (MSW) that follows the contract proposed in
-`web/API_CONTRACT.md`.
+and a dark theme. In hybrid development mode, FastAPI supplies the Timer and
+RSS catalogue and database health. MSW simulates private routes and the other
+connectors. See `web/API_CONTRACT.md`.
 
 | Sign-in | Workflows |
 |---------|-----------|
@@ -144,11 +217,15 @@ flutter pub get
 flutter run
 ```
 
-Build the installable Android APK:
+`docker compose up --build` also builds the APK, without Flutter on the
+computer (see [Installation](#installation)). It is a debug build, so that it
+can call the local server over `http://`. To build it with Flutter:
 
 ```sh
-flutter build apk --release
+flutter build apk --release --dart-define=AREA_SERVER=true
 ```
+
+Without `AREA_SERVER=true`, the app shows simulated data and calls no server.
 
 On every push to `main` that changes `mobile/`, the release workflow
 (`.github/workflows/release.yml`) runs the checks, builds the APK and

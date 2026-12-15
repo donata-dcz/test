@@ -17,16 +17,14 @@ interface StepChainProps {
 
 const summaryOf = (params: Record<string, string>) => Object.values(params).filter((value) => value.trim())
 
-const numberOf = (id: string) => (id === 'trigger' ? 1 : Number(id.replace(/\D/g, '')) || undefined)
-
 type Kind = 'trigger' | 'reaction' | 'condition'
 
-function KindBadge({ kind, id, service }: { kind: Kind; id: string; service?: string }) {
+function KindBadge({ kind, id, number, service }: { kind: Kind; id: string; number: number; service?: string }) {
   const { t } = useTranslation()
   return (
     <span className={styles.kindRow}>
       <span className={styles.kindBadge} data-kind={kind}>
-        <span className={styles.kindNumber}>{numberOf(id)}</span>
+        <span className={styles.kindNumber}>{number}</span>
         {t(`builder.chain.kind.${kind}`)}
       </span>
       {service && <span className={styles.stepService}>{service}</span>}
@@ -52,8 +50,9 @@ function Summary({ values }: { values: string[] }) {
 export function StepChain({ state, catalog, errors, onSelect, onTarget }: StepChainProps) {
   const { t } = useTranslation()
   const titleOf = (service: string) => catalog.find((entry) => entry.name === service)?.title ?? service
+  const conditionNumber = state.reactions.length + 2
 
-  const card = (step: StepNode) => {
+  const card = (step: StepNode, number: number) => {
     const item = catalogItem(catalog, step)
     const name = item?.description ?? step.name
     const invalid = Boolean(errors[step.id])
@@ -71,6 +70,7 @@ export function StepChain({ state, catalog, errors, onSelect, onTarget }: StepCh
           <KindBadge
             kind={step.id === 'trigger' ? 'trigger' : 'reaction'}
             id={step.id}
+            number={number}
             service={titleOf(step.service)}
           />
           <span className={styles.stepHead}>
@@ -110,7 +110,7 @@ export function StepChain({ state, catalog, errors, onSelect, onTarget }: StepCh
           {key === 'if_true' ? t('builder.chain.ifTrue') : t('builder.chain.ifFalse')}
         </h3>
         <ol className={styles.chain}>
-          {steps.map(card)}
+          {steps.map((step, index) => card(step, conditionNumber + 1 + index))}
           {addHere(key)}
         </ol>
         <p className={styles.branchEnd}>{t('builder.chain.branchEnd')}</p>
@@ -143,8 +143,8 @@ export function StepChain({ state, catalog, errors, onSelect, onTarget }: StepCh
         {t('builder.chain.label')}
       </h2>
       <ol className={styles.chain}>
-        {card(state.trigger)}
-        {state.reactions.map(card)}
+        {card(state.trigger, 1)}
+        {state.reactions.map((step, index) => card(step, index + 2))}
         {condition && addHere('main')}
         {!condition && state.reactions.length === 0 && (
           <li className={styles.chainItem}>
@@ -168,7 +168,7 @@ export function StepChain({ state, catalog, errors, onSelect, onTarget }: StepCh
               data-kind="condition"
             >
               <span className="visuallyHidden">{t('builder.chain.editPrefix')} </span>
-              <KindBadge kind="condition" id={condition.id} />
+              <KindBadge kind="condition" id={condition.id} number={conditionNumber} />
               <span className={styles.stepHead}>
                 <span className={styles.stepIcon}>
                   <Icon name="arrows-split-2" size={20} />

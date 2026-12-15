@@ -1,4 +1,4 @@
-import { servicesApi } from './api'
+import { servicesApi } from '@/api/services'
 import type { Connection } from './types'
 
 const pending = new Map<string, Promise<Connection>>()

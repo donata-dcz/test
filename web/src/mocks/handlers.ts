@@ -1,10 +1,12 @@
 import { delay, http, HttpResponse, type RequestHandler } from 'msw'
 import { API_URL } from '@/api/client'
 import type { RunDetail } from '@/features/history/types'
+import type { Connection } from '@/features/services/types'
 import type { Workflow, WorkflowDefinition } from '@/features/workflows/types'
-import { catalog } from './data/catalog'
+import { catalogFor, simulatedServices } from './hybridCatalog'
 import { langOf, localize, type Lang } from './data/localize'
-import { closeSession, db, openSession, publicUser, sessionUser } from './db'
+import { workflowsUsing, type StoredConnection, type StoredRun, type StoredWorkflow } from './data/seed'
+import { accountData, closeSession, db, openSession, publicUser, sessionData, sessionUser } from './db'
 
 const url = (path: string) => `${API_URL}${path}`
 const PASSWORD_RULE = /^(?=.*\d)(?=.*[^\p{L}\p{N}\s]).{12,}$/u
@@ -15,25 +17,6 @@ const unauthorized = () => json({ detail: 'Not authenticated' }, 401)
 
 async function body<T>(request: Request): Promise<T> {
   return (await request.json()) as T
-}
-
-function catalogFor(lang: Lang) {
-  return localize(catalog, lang) as {
-    name: string
-    title: string
-    actions: {
-      name: string
-      description: string
-      fields: { name: string; required: boolean }[]
-      outputs: { name: string }[]
-    }[]
-    reactions: {
-      name: string
-      description: string
-      fields: { name: string; required: boolean }[]
-      outputs: { name: string }[]
-    }[]
-  }[]
 }
 
 function validate(definition: WorkflowDefinition, lang: Lang) {
@@ -56,6 +39,12 @@ function validate(definition: WorkflowDefinition, lang: Lang) {
     }
     for (const field of item.fields) {
       const value = node.params[field.name] ?? ''
+      if (node.service === 'timer' && field.name === 'hour' && value && (!/^\d+$/.test(value) || Number(value) > 23)) {
+        errors.push({
+          loc: [...loc, 'params', field.name],
+          msg: fr ? 'Indiquez une heure entière de 0 à 23.' : 'Enter a whole hour from 0 to 23.',
+        })
+      }
       if (field.required && !value.trim())
         errors.push({
           loc: [...loc, 'params', field.name],
@@ -88,10 +77,18 @@ function validate(definition: WorkflowDefinition, lang: Lang) {
   return errors
 }
 
-function localizedRun(run: RunDetail, lang: Lang): RunDetail {
+function localizedConnection(connection: StoredConnection, lang: Lang, workflows: StoredWorkflow[]): Connection {
+  const usedBy = workflowsUsing(workflows, connection.service).map(({ id, name }) => ({ id, name }))
+  return localize({ ...connection, workflows: usedBy }, lang) as Connection
+}
+
+const localizedWorkflow = (workflow: StoredWorkflow, lang: Lang) => localize(workflow, lang) as Workflow
+
+function localizedRun(stored: StoredRun, lang: Lang, workflows: StoredWorkflow[]): RunDetail {
+  const run = localize(stored, lang) as RunDetail
   const services = catalogFor(lang)
   const service = (name: string) => services.find((entry) => entry.name === name)
-  const workflow = db.workflows.find((item) => item.id === run.workflow_id)
+  const workflow = workflows.find((item) => item.id === run.workflow_id)
   const nodes = workflow
     ? [
         workflow.trigger,
@@ -119,7 +116,7 @@ function localizedRun(run: RunDetail, lang: Lang): RunDetail {
   }
 }
 
-export const handlers: RequestHandler[] = [
+export const privateHandlers: RequestHandler[] = [
   http.all(url('/*'), async () => {
     if (import.meta.env.MODE !== 'test') await delay(250)
   }),
@@ -250,21 +247,26 @@ export const handlers: RequestHandler[] = [
     const user = sessionUser()
     if (!user) return unauthorized()
     const services = catalogFor(langOf(request))
+    const data = accountData(user.id)
     return json({
-      workflows: db.workflows.length,
-      runs: db.runs.length,
-      services: db.connections.map(
+      workflows: data.workflows.length,
+      runs: data.runs.length,
+      services: data.connections.map(
         (connection) => services.find((service) => service.name === connection.service)?.title ?? connection.service,
       ),
     })
   }),
-  http.get(url('/users/me/export'), () => {
+  http.get(url('/users/me/export'), ({ request }) => {
     const user = sessionUser()
     if (!user) return unauthorized()
+    const data = accountData(user.id)
     return json({
       account: publicUser(user),
-      workflows: db.workflows,
-      runs: db.runs.map(({ steps: _steps, ...run }) => run),
+      workflows: data.workflows.map((workflow) => localizedWorkflow(workflow, langOf(request))),
+      runs: localize(
+        data.runs.map(({ steps: _steps, ...run }) => run),
+        langOf(request),
+      ),
     })
   }),
   http.delete(url('/users/me'), async ({ request }) => {
@@ -273,90 +275,89 @@ export const handlers: RequestHandler[] = [
     const { confirmation } = await body<{ confirmation: string }>(request)
     if (confirmation !== 'SUPPRIMER' && confirmation !== 'DELETE')
       return json({ detail: [{ loc: ['body', 'confirmation'], msg: 'Type SUPPRIMER or DELETE' }] }, 422)
+    delete db.accounts[user.id]
     db.users = db.users.filter((entry) => entry.id !== user.id)
     closeSession()
     return noContent()
   }),
 
-  http.get(url('/about.json'), ({ request }) =>
-    json({
-      client: { host: request.headers.get('Host') ?? 'localhost' },
-      server: { current_time: Math.floor(Date.now() / 1000), services: localize(catalog, langOf(request)) },
-    }),
-  ),
-  http.get(url('/services/connections'), ({ request }) =>
-    sessionUser() ? json(localize(db.connections, langOf(request))) : unauthorized(),
-  ),
+  http.get(url('/services/connections'), ({ request }) => {
+    const data = sessionData()
+    if (!data) return unauthorized()
+    const lang = langOf(request)
+    return json(data.connections.map((connection) => localizedConnection(connection, lang, data.workflows)))
+  }),
   http.post(url('/services/:service/connect'), ({ params }) => {
-    if (!sessionUser()) return unauthorized()
+    const data = sessionData()
+    if (!data) return unauthorized()
     const state = crypto.randomUUID()
-    db.oauthStates[state] = String(params.service)
+    data.oauthStates[state] = String(params.service)
     return json({
       authorization_url: `${window.location.origin}/oauth/${params.service}/callback?code=mock-code&state=${state}`,
     })
   }),
   http.post(url('/services/:service/callback'), async ({ request, params }) => {
-    if (!sessionUser()) return unauthorized()
+    const data = sessionData()
+    if (!data) return unauthorized()
     const { state } = await body<{ code: string; state: string }>(request)
     const service = String(params.service)
-    if (db.oauthStates[state] !== service) return json({ detail: 'Invalid state' }, 400)
-    delete db.oauthStates[state]
-    const existing = db.connections.find((connection) => connection.service === service)
-    if (existing)
-      Object.assign(existing, { status: 'connected', expired_at: null, connected_at: new Date().toISOString() })
-    else
-      db.connections.push({
+    if (data.oauthStates[state] !== service) return json({ detail: 'Invalid state' }, 400)
+    delete data.oauthStates[state]
+    let connection = data.connections.find((entry) => entry.service === service)
+    if (connection)
+      Object.assign(connection, { status: 'connected', expired_at: null, connected_at: new Date().toISOString() })
+    else {
+      connection = {
         service,
         status: 'connected',
         account: 'deniz.test',
         connected_at: new Date().toISOString(),
         expired_at: null,
-        workflows: [],
         scopes: [],
         denied: [],
         token_refreshed_at: null,
         manage_url: null,
-      })
-    return json(
-      localize(
-        db.connections.find((connection) => connection.service === service),
-        langOf(request),
-      ),
-    )
+      }
+      data.connections.push(connection)
+    }
+    return json(localizedConnection(connection, langOf(request), data.workflows))
   }),
   http.delete(url('/services/:service/connection'), ({ params }) => {
-    if (!sessionUser()) return unauthorized()
-    const connection = db.connections.find((entry) => entry.service === params.service)
-    db.connections = db.connections.filter((entry) => entry.service !== params.service)
-    connection?.workflows.forEach(({ id }) => {
-      const workflow = db.workflows.find((item) => item.id === id)
-      if (workflow) Object.assign(workflow, { enabled: false, disabled_at: new Date().toISOString() })
-    })
+    const data = sessionData()
+    if (!data) return unauthorized()
+    data.connections = data.connections.filter((entry) => entry.service !== params.service)
+    workflowsUsing(data.workflows, String(params.service)).forEach((workflow) =>
+      Object.assign(workflow, { enabled: false, disabled_at: new Date().toISOString() }),
+    )
     return noContent()
   }),
 
-  http.get(url('/health'), () => json({ status: 'ok', checked_at: new Date(Date.now() - 30_000).toISOString() })),
-  http.get(url('/workflows'), () => {
-    if (!sessionUser()) return unauthorized()
+  http.get(url('/workflows'), ({ request }) => {
+    const data = sessionData()
+    if (!data) return unauthorized()
     return json({
-      items: db.workflows,
+      items: data.workflows.map((workflow) => localizedWorkflow(workflow, langOf(request))),
       stats: {
-        runs_this_week: 128,
-        failures_24h: db.workflows.filter((item) => item.last_run?.status === 'failed').length,
+        runs_this_week: data.runs.filter((run) => Date.now() - Date.parse(run.started_at) < 7 * 86_400_000).length,
+        failures_24h: data.runs.filter(
+          (run) => run.status === 'failed' && Date.now() - Date.parse(run.started_at) < 86_400_000,
+        ).length,
       },
     })
   }),
-  http.get(url('/workflows/:id'), ({ params }) => {
-    if (!sessionUser()) return unauthorized()
-    const workflow = db.workflows.find((item) => item.id === params.id)
-    return workflow ? json(workflow) : json({ detail: 'Not found' }, 404)
+  http.get(url('/workflows/:id'), ({ params, request }) => {
+    const data = sessionData()
+    if (!data) return unauthorized()
+    const workflow = data.workflows.find((item) => item.id === params.id)
+    return workflow ? json(localizedWorkflow(workflow, langOf(request))) : json({ detail: 'Not found' }, 404)
   }),
   http.post(url('/workflows'), async ({ request }) => {
-    if (!sessionUser()) return unauthorized()
+    const data = sessionData()
+    if (!data) return unauthorized()
     const definition = await body<WorkflowDefinition>(request)
     const errors = validate(definition, langOf(request))
     if (errors.length) return json({ detail: errors }, 422)
-    const workflow: Workflow = {
+    const workflow: StoredWorkflow = {
       ...definition,
       id: `w${(db.nextId += 1)}`,
       enabled: true,
@@ -364,35 +365,39 @@ export const handlers: RequestHandler[] = [
       disabled_at: null,
       last_run: null,
     }
-    db.workflows.unshift(workflow)
-    return json(workflow, 201)
+    data.workflows.unshift(workflow)
+    return json(localizedWorkflow(workflow, langOf(request)), 201)
   }),
   http.put(url('/workflows/:id'), async ({ request, params }) => {
-    if (!sessionUser()) return unauthorized()
-    const workflow = db.workflows.find((item) => item.id === params.id)
+    const data = sessionData()
+    if (!data) return unauthorized()
+    const workflow = data.workflows.find((item) => item.id === params.id)
     if (!workflow) return json({ detail: 'Not found' }, 404)
     const definition = await body<WorkflowDefinition>(request)
     const errors = validate(definition, langOf(request))
     if (errors.length) return json({ detail: errors }, 422)
     Object.assign(workflow, definition, { updated_at: new Date().toISOString() })
-    return json(workflow)
+    return json(localizedWorkflow(workflow, langOf(request)))
   }),
   http.patch(url('/workflows/:id'), async ({ request, params }) => {
-    if (!sessionUser()) return unauthorized()
-    const workflow = db.workflows.find((item) => item.id === params.id)
+    const data = sessionData()
+    if (!data) return unauthorized()
+    const workflow = data.workflows.find((item) => item.id === params.id)
     if (!workflow) return json({ detail: 'Not found' }, 404)
     const { enabled } = await body<{ enabled: boolean }>(request)
     Object.assign(workflow, { enabled, disabled_at: enabled ? null : new Date().toISOString() })
-    return json(workflow)
+    return json(localizedWorkflow(workflow, langOf(request)))
   }),
   http.delete(url('/workflows/:id'), ({ params }) => {
-    if (!sessionUser()) return unauthorized()
-    db.workflows = db.workflows.filter((item) => item.id !== params.id)
+    const data = sessionData()
+    if (!data) return unauthorized()
+    data.workflows = data.workflows.filter((item) => item.id !== params.id)
     return noContent()
   }),
 
   http.get(url('/runs'), ({ request }) => {
-    if (!sessionUser()) return unauthorized()
+    const data = sessionData()
+    if (!data) return unauthorized()
     const query = new URL(request.url).searchParams
     const search = (query.get('q') ?? '').trim().toLowerCase().replace(/^#/, '')
     const status = query.get('status') ?? 'all'
@@ -401,7 +406,7 @@ export const handlers: RequestHandler[] = [
       { '24h': 86_400_000, '7d': 7 * 86_400_000, '30d': 30 * 86_400_000 }[query.get('period') ?? '7d'] ?? 7 * 86_400_000
     const page = Math.max(1, Number(query.get('page') ?? 1))
     const size = Number(query.get('page_size') ?? 8)
-    const items = [...db.runs]
+    const items = [...data.runs]
       .sort((a, b) => Date.parse(b.started_at) - Date.parse(a.started_at))
       .filter(
         (run) =>
@@ -420,8 +425,21 @@ export const handlers: RequestHandler[] = [
     })
   }),
   http.get(url('/runs/:id'), ({ params, request }) => {
-    if (!sessionUser()) return unauthorized()
-    const run = db.runs.find((item) => item.id === params.id)
-    return run ? json(localizedRun(run, langOf(request))) : json({ detail: 'Not found' }, 404)
+    const data = sessionData()
+    if (!data) return unauthorized()
+    const run = data.runs.find((item) => item.id === params.id)
+    return run ? json(localizedRun(run, langOf(request), data.workflows)) : json({ detail: 'Not found' }, 404)
   }),
+]
+
+export const handlers: RequestHandler[] = [
+  ...privateHandlers,
+  http.get(url('/about.json'), ({ request }) =>
+    json({
+      client: { host: request.headers.get('Host') ?? 'localhost' },
+      server: { current_time: Math.floor(Date.now() / 1000), services: simulatedServices(langOf(request)) },
+    }),
+  ),
+  http.get(url('/services'), ({ request }) => json(simulatedServices(langOf(request)))),
+  http.get(url('/healthz'), () => json({ status: 'ok', checks: { database: 'ok' } })),
 ]

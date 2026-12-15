@@ -1,4 +1,4 @@
-import { authApi } from './api'
+import { authApi } from '@/api/auth'
 import type { User } from './types'
 
 const pending = new Map<string, Promise<User>>()

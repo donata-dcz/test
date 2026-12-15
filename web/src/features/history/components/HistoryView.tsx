@@ -16,7 +16,7 @@ import { useApiQuery } from '@/hooks/useApiQuery'
 import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
 import { cx } from '@/utils/cx'
 import { formatDuration, formatRunTime } from '@/utils/format'
-import { historyApi, RUN_PAGE_SIZE } from '../api'
+import { historyApi, RUN_PAGE_SIZE } from '@/api/history'
 import type { RunPeriod, RunStatusFilter, RunSummary } from '../types'
 import styles from './History.module.css'
 

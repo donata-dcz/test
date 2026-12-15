@@ -1,5 +1,5 @@
-import { apiRequest } from '@/api/client'
-import type { RunDetail, RunPage, RunPeriod, RunStatusFilter } from './types'
+import { apiRequest } from './client'
+import type { RunDetail, RunPage, RunPeriod, RunStatusFilter } from '@/features/history/types'
 
 export interface RunQuery {
   search: string

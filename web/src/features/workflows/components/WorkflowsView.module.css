@@ -26,6 +26,7 @@
 }
 
 .healthDot {
+  flex-shrink: 0;
   position: relative;
   width: 0.5rem;
   height: 0.5rem;
@@ -56,11 +57,16 @@
   }
 }
 
+.healthDot[data-status='degraded']::before {
+  animation: none;
+}
+
 .healthDot[data-status='degraded']::after {
   background: var(--status-warning);
 }
 
 .noResult {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -126,4 +132,14 @@
 .stepText {
   color: var(--text-soft);
   font-size: var(--font-size-md);
+}
+
+.settingsForm {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.message:not(:empty) {
+  animation: rise var(--duration-slow) var(--ease-out);
+  overflow-wrap: anywhere;
 }

@@ -48,6 +48,9 @@
 }
 
 .figure {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color var(--duration-base) var(--ease-out);
   display: inline-flex;
   gap: 0.375rem;
   align-items: baseline;
@@ -78,4 +81,9 @@
 .figureLabel {
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
+}
+
+.figure:hover,
+.figure:focus-visible {
+  border-color: var(--accent-graphic);
 }

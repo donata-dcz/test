@@ -1,7 +1,8 @@
 import type { User } from '@/features/auth/types'
 import type { RunDetail, RunStep } from '@/features/history/types'
 import type { Connection } from '@/features/services/types'
-import type { RunStatus, StepNode, Workflow } from '@/features/workflows/types'
+import type { LastRun, RunStatus, StepNode, Workflow } from '@/features/workflows/types'
+import { allSteps } from '@/features/workflows/workflowServices'
 import { L, type Text } from './localize'
 
 const MINUTE = 60_000
@@ -10,6 +11,18 @@ const DAY = 24 * HOUR
 const ago = (ms: number) => new Date(Date.now() - ms).toISOString()
 
 export const DEMO_PASSWORD = 'motdepasse2026'
+
+export type StoredWorkflow = Omit<Workflow, 'last_run'> & {
+  last_run: (Omit<LastRun, 'error'> & { error: Text | null }) | null
+}
+export type StoredRun = Omit<RunDetail, 'steps' | 'explanation'> & {
+  steps: (Omit<RunStep, 'error'> & { error: Text | null })[]
+  explanation: Text[]
+}
+
+export function workflowsUsing(workflows: StoredWorkflow[], service: string): StoredWorkflow[] {
+  return workflows.filter((workflow) => allSteps(workflow).some((step) => step.service === service))
+}
 
 export function seedUsers(): (User & { password: string })[] {
   return [
@@ -35,7 +48,7 @@ const step = (id: string, service: string, name: string, params: Record<string, 
   on_missing: 'fail',
 })
 
-export function seedWorkflows(): Workflow[] {
+export function seedWorkflows(): StoredWorkflow[] {
   const base = { updated_at: ago(2 * DAY), disabled_at: null, condition: null }
   return [
     {
@@ -89,7 +102,12 @@ export function seedWorkflows(): Workflow[] {
           }),
         ],
       },
-      last_run: { id: 'r1839', status: 'failed', started_at: ago(2 * HOUR), error: 'Discord a répondu 429' },
+      last_run: {
+        id: 'r1839',
+        status: 'failed',
+        started_at: ago(2 * HOUR),
+        error: L('Discord a répondu 429', 'Discord returned 429'),
+      },
     },
     {
       ...base,
@@ -97,7 +115,7 @@ export function seedWorkflows(): Workflow[] {
       name: 'Veille RSS hebdomadaire',
       description: 'Chaque nouvel article du blog de l’équipe',
       enabled: true,
-      trigger: step('trigger', 'rss', 'new_item', { feed: 'https://blog.area.dev/rss' }),
+      trigger: step('trigger', 'rss', 'new_item', { feed_url: 'https://blog.area.dev/rss' }),
       reactions: [step('node_2', 'notion', 'create_page', { database: 'Veille', title: '{{ trigger.title }}' })],
       last_run: { id: 'r1841', status: 'skipped', started_at: ago(3 * HOUR), error: null },
     },
@@ -129,23 +147,19 @@ export function seedWorkflows(): Workflow[] {
   ]
 }
 
-type LocalizedConnection = Omit<Connection, 'scopes' | 'denied'> & {
+export type StoredConnection = Omit<Connection, 'scopes' | 'denied' | 'workflows'> & {
   scopes: { scope: string; description: Text }[]
   denied: Text[]
 }
 
-export function seedConnections(): LocalizedConnection[] {
+export function seedConnections(): StoredConnection[] {
   return [
     {
       service: 'discord',
-      status: 'expired',
+      status: 'connected',
       account: 'deniz#2026',
       connected_at: ago(30 * DAY),
-      expired_at: ago(2 * DAY),
-      workflows: [
-        { id: 'w1', name: 'Factures Gmail vers Drive' },
-        { id: 'w2', name: 'Issues GitHub critiques' },
-      ],
+      expired_at: null,
       scopes: [
         {
           scope: 'messages.write',
@@ -162,10 +176,6 @@ export function seedConnections(): LocalizedConnection[] {
       account: 'deniz.test@gmail.com',
       connected_at: ago(11 * DAY),
       expired_at: null,
-      workflows: [
-        { id: 'w1', name: 'Factures Gmail vers Drive' },
-        { id: 'w5', name: 'Rappel des échéances' },
-      ],
       scopes: [
         {
           scope: 'gmail.readonly',
@@ -184,14 +194,10 @@ export function seedConnections(): LocalizedConnection[] {
     },
     {
       service: 'github',
-      status: 'connected',
+      status: 'expired',
       account: 'deniz-test',
       connected_at: ago(20 * DAY),
-      expired_at: null,
-      workflows: [
-        { id: 'w2', name: 'Issues GitHub critiques' },
-        { id: 'w4', name: 'Nouvelles étoiles du dépôt' },
-      ],
+      expired_at: ago(HOUR),
       scopes: [
         {
           scope: 'repo:status',
@@ -215,10 +221,6 @@ export function seedConnections(): LocalizedConnection[] {
       account: 'Espace AREA',
       connected_at: ago(15 * DAY),
       expired_at: null,
-      workflows: [
-        { id: 'w2', name: 'Issues GitHub critiques' },
-        { id: 'w3', name: 'Veille RSS hebdomadaire' },
-      ],
       scopes: [
         {
           scope: 'insert_content',
@@ -243,8 +245,8 @@ const RUN_PLAN: [string, RunStatus, string, number, number][] = [
   ['w3', 'success', '4 nouveaux articles', 2 * DAY, 5700],
 ]
 
-export function seedRuns(workflows: Workflow[]): RunDetail[] {
-  const runs: RunDetail[] = []
+export function seedRuns(workflows: StoredWorkflow[]): StoredRun[] {
+  const runs: StoredRun[] = []
   for (let index = 0; index < 40; index += 1) {
     const [workflowId, status, event, age, duration] = RUN_PLAN[index % RUN_PLAN.length]
     const workflow = workflows.find((item) => item.id === workflowId)!
@@ -262,16 +264,16 @@ export function seedRuns(workflows: Workflow[]): RunDetail[] {
 }
 
 function runDetail(
-  workflow: Workflow,
+  workflow: StoredWorkflow,
   number: number,
   status: RunStatus,
   event: string,
   started: number,
   duration: number,
-): RunDetail {
+): StoredRun {
   const failedAt = status === 'failed' ? 'node_2' : null
   let stopped = status === 'skipped'
-  const steps: RunStep[] = []
+  const steps: StoredRun['steps'] = []
   const all = [workflow.trigger, ...workflow.reactions]
   for (const node of all) {
     const failed = node.id === failedAt
@@ -293,7 +295,10 @@ function runDetail(
             ]
           : Object.entries(node.params).map(([key, value]) => ({ key, value: JSON.stringify(value) })),
       error: failed
-        ? 'Discord a répondu 429 Too Many Requests. Le nœud est configuré pour arrêter le run quand il échoue.'
+        ? L(
+            'Discord a répondu 429 Too Many Requests. Le nœud est configuré pour arrêter le run quand il échoue.',
+            'Discord returned 429 Too Many Requests. The node is set to stop the run when it fails.',
+          )
         : null,
     })
     if (failed || node.id === 'trigger') stopped = stopped || failed
@@ -349,12 +354,23 @@ function runDetail(
     explanation:
       status === 'failed'
         ? [
-            "Le message Discord a été refusé pour cause de limite de débit, et le run s'est arrêté à node_2 comme prévu par la configuration de ce nœud.",
-            "Les étapes suivantes n'ont pas été exécutées. Aucun message n'a été envoyé deux fois.",
+            L(
+              "Le message Discord a été refusé pour cause de limite de débit, et le run s'est arrêté à node_2 comme prévu par la configuration de ce nœud.",
+              'Discord refused the message because of its rate limit, and the run stopped at node_2 as this node is configured to.',
+            ),
+            L(
+              "Les étapes suivantes n'ont pas été exécutées. Aucun message n'a été envoyé deux fois.",
+              'The following steps did not run. No message was sent twice.',
+            ),
           ]
         : status === 'skipped'
-          ? ["Le déclencheur n'a rien trouvé de nouveau : aucune réaction n'a été exécutée."]
-          : ['Toutes les étapes se sont exécutées sans erreur.'],
+          ? [
+              L(
+                "Le déclencheur n'a rien trouvé de nouveau : aucune réaction n'a été exécutée.",
+                'The trigger found nothing new: no reaction ran.',
+              ),
+            ]
+          : [L('Toutes les étapes se sont exécutées sans erreur.', 'Every step ran without error.')],
     origin: {
       source: `Webhook ${workflow.trigger.service}`,
       identifier: `${workflow.trigger.name}:${number}`,

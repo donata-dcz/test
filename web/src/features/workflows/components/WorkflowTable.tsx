@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable'
+import { Icon } from '@/components/ui/Icon'
 import { Menu } from '@/components/ui/Menu'
 import { ServiceChain } from '@/components/ui/ServicePill'
 import { Switch } from '@/components/ui/Switch'
@@ -13,10 +14,10 @@ interface WorkflowTableProps {
   serviceTitles: (workflow: Workflow) => string[]
   pendingIds: Set<string>
   onToggle: (workflow: Workflow, enabled: boolean) => void
-  onDelete: (workflow: Workflow) => void
+  onSettings: (workflow: Workflow) => void
 }
 
-export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, onDelete }: WorkflowTableProps) {
+export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, onSettings }: WorkflowTableProps) {
   const { t } = useTranslation()
 
   const toggle = (workflow: Workflow) => (
@@ -31,11 +32,18 @@ export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, 
     <Menu
       label={t('common.moreActions', { name: workflow.name })}
       items={[
-        { label: t('workflows.menu.edit'), icon: 'settings', to: `/workflows/${workflow.id}/edit` },
-        { label: t('workflows.menu.history'), icon: 'history', to: `/history?workflow=${workflow.id}` },
-        { label: t('workflows.menu.delete'), icon: 'trash', danger: true, onSelect: () => onDelete(workflow) },
+        { label: t('workflows.menu.settings'), icon: 'settings', onSelect: () => onSettings(workflow) },
+        { label: t('workflows.menu.edit'), icon: 'git-branch', to: `/workflows/${workflow.id}/edit` },
       ]}
     />
+  )
+
+  const history = (workflow: Workflow, compact = false) => (
+    <Link className={styles.historyLink} to={`/history?workflow=${encodeURIComponent(workflow.id)}`}>
+      <span className="visuallyHidden">{t('workflows.historyOf', { name: workflow.name })} </span>
+      <LastRun workflow={workflow} compact={compact} />
+      <Icon name="chevron-right" size={16} />
+    </Link>
   )
 
   const columns: DataTableColumn<Workflow>[] = [
@@ -59,7 +67,7 @@ export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, 
       hideOnTablet: true,
       render: (workflow) => <ServiceChain services={serviceTitles(workflow)} />,
     },
-    { key: 'lastRun', header: t('workflows.columns.lastRun'), render: (workflow) => <LastRun workflow={workflow} /> },
+    { key: 'lastRun', header: t('workflows.columns.lastRun'), render: (workflow) => history(workflow) },
     { key: 'enabled', header: t('workflows.columns.enabled'), render: toggle },
     {
       key: 'menu',
@@ -89,7 +97,7 @@ export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, 
             {toggle(workflow)}
           </div>
           <div className={styles.cardBottom}>
-            <LastRun workflow={workflow} compact />
+            {history(workflow, true)}
             {menu(workflow)}
           </div>
         </div>
@@ -97,7 +105,11 @@ export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, 
       footer={
         <>
           <span>{t('workflows.sortedBy')}</span>
-          <Link to="/history">{t('workflows.fullHistory')}</Link>
+          <Link to="/history" className={styles.fullHistory}>
+            <Icon name="history" size={18} />
+            {t('workflows.fullHistory')}
+            <Icon name="arrow-right" size={16} />
+          </Link>
         </>
       }
     />

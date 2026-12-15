@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/Icon'
 import { Notice } from '@/components/ui/Notice'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import type { CatalogService } from '@/features/services/types'
-import { workflowsApi } from '@/features/workflows/api'
+import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '@/features/workflows/types'
 import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
 import { cx } from '@/utils/cx'
@@ -33,10 +33,9 @@ interface BuilderEditorProps {
   workflow?: Workflow
   catalog: CatalogService[]
   usable: CatalogService[]
-  savedAt?: string
 }
 
-export function BuilderEditor({ workflow, catalog, usable, savedAt: initialSavedAt }: BuilderEditorProps) {
+export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const wide = useMediaQuery(MEDIA.wide)
@@ -44,7 +43,7 @@ export function BuilderEditor({ workflow, catalog, usable, savedAt: initialSaved
   const [errors, setErrors] = useState<BuilderErrors>({})
   const [notice, setNotice] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null)
   const [saving, setSaving] = useState(false)
-  const [savedAt, setSavedAt] = useState(initialSavedAt ?? null)
+  const [savedAt, setSavedAt] = useState<string | null>(null)
   const [infoOpen, setInfoOpen] = useState(false)
 
   const justSaved = useRef(false)
@@ -99,12 +98,14 @@ export function BuilderEditor({ workflow, catalog, usable, savedAt: initialSaved
       const saved = workflow
         ? await workflowsApi.update(workflow.id, definition)
         : await workflowsApi.create(definition)
-      const time = new Date().toISOString()
       justSaved.current = true
+      if (!workflow) {
+        void navigate('/workflows', { replace: true, state: { created: saved.name } })
+        return
+      }
       dispatch({ type: 'saved' })
-      setSavedAt(time)
+      setSavedAt(new Date().toISOString())
       setNotice({ tone: 'success', text: t('builder.saved') })
-      if (!workflow) navigate(`/workflows/${saved.id}/edit`, { replace: true, state: { savedAt: time } })
     } catch (error) {
       const details = validationErrors(error)
       if (details.length) {
@@ -225,8 +226,8 @@ export function BuilderEditor({ workflow, catalog, usable, savedAt: initialSaved
           </Button>
         </div>
       </header>
-      <div className={styles.notice} aria-live="assertive">
-        {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
+      <div className={styles.notice} data-open={Boolean(notice)} aria-live="assertive">
+        <div>{notice && <Notice tone={notice.tone}>{notice.text}</Notice>}</div>
       </div>
       <div className={styles.columns}>
         <StepCatalog
@@ -236,13 +237,14 @@ export function BuilderEditor({ workflow, catalog, usable, savedAt: initialSaved
           canAddCondition={!state.condition}
           hasCondition={Boolean(state.condition)}
           target={state.target}
-          onPick={(service, item) =>
+          onPick={(service, item) => {
+            setNotice(null)
             dispatch(
               state.trigger
                 ? { type: 'addReaction', service: service.name, item: item.name }
                 : { type: 'setTrigger', service: service.name, item: item.name },
             )
-          }
+          }}
           onAddCondition={() => dispatch({ type: 'addCondition' })}
         />
         <div className={styles.center}>

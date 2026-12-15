@@ -7,7 +7,7 @@ import { Icon } from '@/components/ui/Icon'
 import { Notice } from '@/components/ui/Notice'
 import { TextField } from '@/components/ui/TextField'
 import { useCountdown } from '@/hooks/useCountdown'
-import { authApi } from '../api'
+import { authApi } from '@/api/auth'
 import { focusFirstInvalid, isEmail } from '../validation'
 import styles from './AuthForm.module.css'
 

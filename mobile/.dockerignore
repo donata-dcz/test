@@ -1,0 +1,23 @@
+# Build outputs and local settings
+build
+coverage
+.dart_tool
+.flutter-plugins-dependencies
+.idea
+android/.gradle
+android/.kotlin
+android/local.properties
+android/key.properties
+**/*.jks
+**/*.keystore
+
+# Not needed for the Android build
+ios
+linux
+macos
+web
+windows
+test
+README.md
+Dockerfile
+.dockerignore

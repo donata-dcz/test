@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { useLocation } from 'react-router'
 import { CenteredMessage } from '@/components/layout/CenteredLayout'
 import { ButtonLink } from '@/components/ui/Button'
 import { LoadError } from '@/components/ui/LoadError'
 import { Notice } from '@/components/ui/Notice'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { servicesApi, useCatalog } from '@/features/services'
-import { workflowsApi } from '@/features/workflows/api'
+import { servicesApi } from '@/api/services'
+import { useCatalog } from '@/features/services'
+import { workflowsApi } from '@/api/workflows'
 import { ApiError } from '@/api/client'
 import { useApiQuery } from '@/hooks/useApiQuery'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
@@ -17,7 +17,6 @@ import styles from './Builder.module.css'
 
 export function BuilderView({ workflowId }: { workflowId?: string }) {
   const { t } = useTranslation()
-  const location = useLocation()
   const desktop = useMediaQuery(MEDIA.desktop)
   const catalog = useCatalog()
   const connections = useApiQuery((signal) => servicesApi.connections(signal), [])
@@ -45,7 +44,7 @@ export function BuilderView({ workflowId }: { workflowId?: string }) {
   const states = [catalog.state, connections.state, workflow.state]
   const failure = states.find((state) => state.status === 'error')
   if (failure?.status === 'error') {
-    if (failure.error instanceof ApiError && failure.error.status === 404)
+    if (workflow.state.error instanceof ApiError && workflow.state.error.status === 404)
       return (
         <CenteredMessage
           icon="alert-triangle"
@@ -78,13 +77,5 @@ export function BuilderView({ workflowId }: { workflowId?: string }) {
     connections.state.data.filter((item) => item.status === 'connected').map((item) => item.service),
   )
   const usable = services.filter((service) => service.auth === 'none' || connected.has(service.name))
-  return (
-    <BuilderEditor
-      key={loaded?.id ?? 'new'}
-      workflow={loaded}
-      catalog={services}
-      usable={usable}
-      savedAt={(location.state as { savedAt?: string } | null)?.savedAt}
-    />
-  )
+  return <BuilderEditor key={loaded?.id ?? 'new'} workflow={loaded} catalog={services} usable={usable} />
 }

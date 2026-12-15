@@ -60,7 +60,7 @@ describe('HistoryView', () => {
   })
 
   it('says when nothing has run yet', async () => {
-    db.runs = []
+    db.accounts.u1.runs = []
     renderAt()
     expect(await screen.findByRole('heading', { name: "Aucune exécution pour l'instant" })).toBeInTheDocument()
   })
@@ -68,7 +68,7 @@ describe('HistoryView', () => {
 
 describe('RunDetailView', () => {
   it('shows the steps, the data they received and why the run failed', async () => {
-    const failed = db.runs.find((run) => run.status === 'failed')!
+    const failed = db.accounts.u1.runs.find((run) => run.status === 'failed')!
     setViewport(1440)
     openSession('u1')
     const { container } = render(

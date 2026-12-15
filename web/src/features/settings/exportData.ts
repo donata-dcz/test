@@ -1,4 +1,4 @@
-import { settingsApi } from './api'
+import { settingsApi } from '@/api/settings'
 
 export async function downloadExport(now = new Date()): Promise<string> {
   const data = await settingsApi.exportData()

@@ -56,7 +56,9 @@ export function ServiceCard({
           {t('services.seeAccess')}
         </Button>
         <Button
-          variant="ghost"
+          variant="secondary"
+          danger
+          icon="logout"
           onClick={onDisconnect}
           aria-label={t('services.disconnectOf', { service: service.title })}
         >
@@ -84,7 +86,9 @@ export function ServiceCard({
           {t('services.reconnect')}
         </Button>
         <Button
-          variant="ghost"
+          variant="secondary"
+          danger
+          icon="logout"
           onClick={onDisconnect}
           aria-label={t('services.disconnectOf', { service: service.title })}
         >
@@ -100,8 +104,9 @@ export function ServiceCard({
     body = compact ? null : <p>{service.description}</p>
     actions = noAccount ? (
       <Button
-        variant="ghost"
-        fullWidth={compact}
+        variant="secondary"
+        icon="bolt"
+        fullWidth
         onClick={onShowActions}
         aria-label={t('services.seeActionsOf', { service: service.title })}
       >

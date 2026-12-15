@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { useAuth } from '@/features/auth'
@@ -9,7 +8,6 @@ import styles from './Settings.module.css'
 export function SessionSection() {
   const { t, i18n } = useTranslation()
   const { user, signOut } = useAuth()
-  const [pending, setPending] = useState(false)
   if (!user) return null
   return (
     <SettingsCard section="session" title={t('settings.session.title')} icon="logout">
@@ -20,14 +18,7 @@ export function SessionSection() {
           date: formatDate(user.session.started_at, i18n.language),
         })}
         control={
-          <Button
-            icon="logout"
-            loading={pending}
-            onClick={() => {
-              setPending(true)
-              void signOut()
-            }}
-          >
+          <Button icon="logout" onClick={() => void signOut()}>
             {t('settings.session.logout')}
           </Button>
         }

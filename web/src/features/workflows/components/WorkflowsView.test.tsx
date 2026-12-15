@@ -22,9 +22,24 @@ describe('WorkflowsView', () => {
   it('lists the workflows with their last run, without accessibility violation', async () => {
     const { container } = renderView()
     expect(await screen.findByRole('link', { name: 'Factures Gmail vers Drive' })).toBeInTheDocument()
-    expect(screen.getByText('4 actifs sur 5, 1 échec sur 24 h')).toBeInTheDocument()
-    expect(within(table()).getByText('Discord a répondu 429')).toBeInTheDocument()
+    expect(screen.getByText('2 actifs sur 5, 1 échec sur 24 h')).toBeInTheDocument()
+    expect(within(table()).getAllByText('Inactif')).toHaveLength(3)
     await expectNoAxeViolations(container)
+  })
+
+  it('links the last run to filtered history and keeps only settings and edit in the menu', async () => {
+    renderView()
+    const history = await screen.findByRole('link', { name: /Historique de Factures Gmail vers Drive/ })
+    expect(history).toHaveAttribute('href', '/history?workflow=w1')
+    await userEvent.click(screen.getByRole('button', { name: /Plus d.actions pour Factures/ }))
+    expect(screen.getAllByRole('menuitem')).toHaveLength(2)
+    expect(screen.getByRole('menuitem', { name: 'Modifier' })).toHaveAttribute('href', '/workflows/w1/edit')
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Paramètres' }))
+    const name = screen.getByRole('textbox', { name: 'Nom du workflow' })
+    await userEvent.clear(name)
+    await userEvent.type(name, 'Factures QA')
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    expect(await screen.findByRole('link', { name: 'Factures QA' })).toBeInTheDocument()
   })
 
   it('disables a workflow and says so', async () => {
@@ -33,24 +48,26 @@ describe('WorkflowsView', () => {
     await userEvent.click(toggle)
     expect(await screen.findByText('Factures Gmail vers Drive est désactivé.')).toBeInTheDocument()
     expect(toggle).not.toBeChecked()
-    expect(db.workflows.find((item) => item.id === 'w1')?.enabled).toBe(false)
+    expect(db.accounts.u1.workflows.find((item) => item.id === 'w1')?.enabled).toBe(false)
   })
 
   it('deletes a workflow only after confirmation', async () => {
     renderView()
     await screen.findByRole('link', { name: 'Veille RSS hebdomadaire' })
     await userEvent.click(screen.getByRole('button', { name: /Veille RSS hebdomadaire/ }))
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Supprimer' }))
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Paramètres' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Supprimer le workflow' }))
     const dialog = screen.getByRole('dialog', { name: /^Supprimer «\sVeille RSS hebdomadaire\s»\s\?$/ })
     await userEvent.click(within(dialog).getByRole('button', { name: 'Annuler' }))
-    expect(db.workflows).toHaveLength(5)
+    expect(db.accounts.u1.workflows).toHaveLength(5)
 
     await userEvent.click(screen.getByRole('button', { name: /Veille RSS hebdomadaire/ }))
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Supprimer' }))
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Paramètres' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Supprimer le workflow' }))
     await userEvent.click(screen.getByRole('button', { name: 'Supprimer le workflow' }))
     expect(await screen.findByText('Veille RSS hebdomadaire a été supprimé.')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Veille RSS hebdomadaire' })).toBeNull()
-    expect(db.workflows).toHaveLength(4)
+    expect(db.accounts.u1.workflows).toHaveLength(4)
   })
 
   it('filters by name or service and offers to clear a search without result', async () => {
@@ -67,7 +84,7 @@ describe('WorkflowsView', () => {
   })
 
   it('shows the first steps when there is no workflow', async () => {
-    db.workflows = []
+    db.accounts.u1.workflows = []
     renderView()
     expect(await screen.findByRole('heading', { name: 'Créez votre premier workflow' })).toBeInTheDocument()
     expect(await screen.findByText('Fait')).toBeInTheDocument()

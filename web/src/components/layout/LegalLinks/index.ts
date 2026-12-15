@@ -1,1 +1,1 @@
-export { LegalLinks } from './LegalLinks'
+export { LegalFooter, LegalLinks } from './LegalLinks'

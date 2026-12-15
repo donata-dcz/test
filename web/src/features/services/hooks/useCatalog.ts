@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useApiQuery } from '@/hooks/useApiQuery'
-import { servicesApi } from '../api'
+import { servicesApi } from '@/api/services'
 
 export function useCatalog() {
   const { i18n } = useTranslation()

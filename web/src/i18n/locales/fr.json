@@ -45,10 +45,161 @@
     "privacy": "Confidentialité",
     "terms": "Conditions d'utilisation",
     "notice": "Mentions légales",
-    "cookies": "Seuls des cookies nécessaires à la connexion sont utilisés. Aucun traceur publicitaire.",
+    "cookies": "AREA utilise le stockage du navigateur pour la session et vos préférences de langue et d’affichage.",
     "project": "Projet AREA, Epitech 2026",
-    "pending": "Ce texte n'est pas encore rédigé. Il sera publié par l'équipe avant la mise en service.",
-    "backHome": "Retour à l'accueil"
+    "documents": {
+      "privacy": {
+        "intro": "Cette politique explique quelles informations AREA utilise pour faire fonctionner vos automatisations, où elles restent enregistrées et comment garder la main sur vos données.",
+        "sections": [
+          {
+            "id": "controller",
+            "title": "Qui est responsable de vos données ?",
+            "paragraphs": [
+              "AREA est un projet pédagogique réalisé à Epitech. La personne ou l’organisme qui décide des finalités et des moyens du traitement doit être identifié pour chaque déploiement. L’établissement n’est pas automatiquement responsable du traitement.",
+              "Pour cette démonstration, l’identité et les coordonnées du responsable ainsi que le contact du délégué à la protection des données, s’il en existe un, restent à confirmer. Adressez vos questions à la personne qui organise votre démonstration."
+            ]
+          },
+          {
+            "id": "purposes",
+            "title": "Quelles données servent à quoi ?",
+            "paragraphs": [
+              "Compte et connexion. Le pseudo, l’adresse email et le mot de passe sont indispensables à l’inscription par email. Sans eux, le formulaire ne peut pas créer le compte. L’identifiant de session permet de retrouver votre espace. La démo compte les échecs de connexion pour limiter les tentatives répétées.",
+              "Automatisations. Vous choisissez les services, les déclencheurs, les conditions, les réactions et leur contenu. Un titre de page ou un destinataire peut identifier une personne. L’historique indique notamment l’heure, le résultat, les erreurs et parfois le contenu des étapes pour aider à comprendre une exécution.",
+              "Personnalisation. Le choix de la langue et du thème est facultatif. Les valeurs par défaut permettent d’utiliser le site sans modifier ces préférences."
+            ]
+          },
+          {
+            "id": "basis",
+            "title": "Sur quelle base juridique ?",
+            "paragraphs": [
+              "Le responsable doit déterminer et documenter une base pour chaque finalité avant d’utiliser des données personnelles réelles. Ces bases ne sont pas encore validées pour cette démo.",
+              "L’exécution d’un contrat ne peut couvrir que les opérations nécessaires au service demandé. La sécurité des accès pourrait relever de l’intérêt légitime après évaluation des risques pour les personnes. Accepter les conditions d’utilisation ne vaut pas consentement à d’autres usages."
+            ]
+          },
+          {
+            "id": "storage",
+            "title": "Cookies, stockage et durées de conservation",
+            "paragraphs": [
+              "Dans les modes simulé et hybride, la session et la base de test restent dans l’onglet (area.mock.session et area.mock.db). Se déconnecter ferme la session mais laisse la base de test disponible. Un marqueur temporaire (area.logoutPending) peut permettre de réessayer une déconnexion interrompue.",
+              "Ces données disparaissent normalement à la fin de la session de l’onglet. Une restauration du navigateur peut les rétablir. Sur un appareil partagé, fermez les onglets AREA puis effacez les données du site dans le navigateur. Cela peut aussi supprimer les autres comptes de test locaux.",
+              "La langue (area.language) et le thème (area.theme) restent sur cet appareil jusqu’à leur modification ou à l’effacement du stockage local. Le thème système retire la préférence de thème. Le client web de démonstration n’intègre pas de traceur publicitaire.",
+              "Le filtre de 30 jours limite l’affichage de l’historique. Il ne garantit pas une suppression à cette échéance. Les durées applicables aux comptes, journaux techniques, sauvegardes et cookies éventuels d’une installation serveur restent à préciser."
+            ]
+          },
+          {
+            "id": "sharing",
+            "title": "Destinataires et transferts hors d’Europe",
+            "paragraphs": [
+              "La démo simule les comptes et les connexions aux services. En mode hybride, le navigateur interroge aussi l’API pour le catalogue et la disponibilité. Le serveur peut alors recevoir des informations techniques comme l’adresse IP, l’heure et la ressource demandée.",
+              "Avec une intégration réelle, le service choisi peut recevoir les champs transmis par votre workflow. Vérifiez les permissions et la destination avant toute activation. Les prestataires, pays d’hébergement, transferts éventuels hors de l’Espace économique européen et garanties associées restent à documenter pour chaque déploiement."
+            ]
+          },
+          {
+            "id": "controls",
+            "title": "Consulter, corriger ou supprimer mes données",
+            "paragraphs": [
+              "Dans Paramètres, ouvrez Profil pour corriger votre pseudo ou votre email. Dans Données personnelles, l’export JSON de la démo contient votre profil, vos workflows et un résumé des exécutions. Il exclut le mot de passe du compte et le détail des étapes d’exécution.",
+              "Vous pouvez aussi y supprimer le compte de test après confirmation. Cette opération retire les données associées de la base simulée active. Les fichiers déjà téléchargés et les copies détenues par des tiers restent à gérer séparément."
+            ]
+          },
+          {
+            "id": "requests",
+            "title": "Exercer mes droits et déposer une réclamation",
+            "paragraphs": [
+              "Le RGPD prévoit des droits d’accès et de rectification. Selon les conditions applicables, vous pouvez demander l’effacement, la limitation ou la portabilité et vous opposer à certains traitements. Vous pouvez retirer un consentement à tout moment pour l’avenir.",
+              "Précisez au responsable le compte concerné et votre demande, sans communiquer de mot de passe. En cas de doute raisonnable, il peut demander les éléments nécessaires pour vérifier votre identité.",
+              "Une réponse est due en principe sous un mois. Une prolongation de deux mois est possible selon la complexité ou le nombre de demandes. Vous devez en être informé avec les motifs dans le premier mois. Vous pouvez saisir une autorité de contrôle, notamment la CNIL en France."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "intro": "AREA permet de relier un événement à une ou plusieurs réactions. Ces conditions encadrent les essais du client web dans le cadre du projet pédagogique.",
+        "sections": [
+          {
+            "id": "access",
+            "title": "Accès à la démonstration",
+            "paragraphs": [
+              "Utilisez des données fictives et un mot de passe réservé aux tests. Ne saisissez ni identifiants professionnels, ni données sensibles, ni informations sur d’autres personnes. Fermez votre session sur les appareils partagés."
+            ]
+          },
+          {
+            "id": "workflows",
+            "title": "Création et exécution des workflows",
+            "paragraphs": [
+              "Un déclencheur démarre le workflow. Une condition peut choisir la branche à suivre. Chaque réaction utilise les champs que vous configurez. Vérifiez le contenu et les destinataires, notamment lorsque vous réutilisez le résultat d’une étape.",
+              "En mode simulé ou hybride, enregistrer un workflow ne planifie aucune action réelle sur le serveur. Un succès dans l’historique de démonstration ne confirme donc pas l’envoi d’un message ou la création d’un document externe."
+            ]
+          },
+          {
+            "id": "services",
+            "title": "Services tiers et autorisations",
+            "paragraphs": [
+              "Connectez uniquement les comptes pour lesquels vous avez une autorisation. Vérifiez les permissions demandées par chaque service. En cas de connexion réelle, contrôlez également les accès depuis le compte du fournisseur.",
+              "Désactiver un workflow ou retirer une autorisation ne rappelle pas les messages déjà envoyés et ne supprime pas les fichiers déjà créés."
+            ]
+          },
+          {
+            "id": "use",
+            "title": "Usages autorisés et sécurité",
+            "paragraphs": [
+              "N’utilisez pas AREA pour envoyer des messages non sollicités, contourner les permissions, collecter des données sans autorisation ou perturber un service. Si vous voyez des données inattendues, interrompez le test et prévenez l’organisateur sans diffuser leur contenu."
+            ]
+          },
+          {
+            "id": "availability",
+            "title": "Disponibilité et fin de l’essai",
+            "paragraphs": [
+              "La démo peut être réinitialisée pendant le développement. Évitez de l’utiliser pour une tâche critique. Exportez les essais que vous souhaitez conserver avant de fermer l’onglet ou de supprimer votre compte. Protégez les fichiers téléchargés."
+            ]
+          }
+        ]
+      },
+      "notice": {
+        "intro": "AREA est un projet pédagogique réalisé à Epitech en 2026. Cette fiche décrit la version de démonstration du client web.",
+        "sections": [
+          {
+            "id": "publisher",
+            "title": "Édition et direction de la publication",
+            "paragraphs": [
+              "Le projet présente un outil de création de workflows. La mention d’Epitech indique le cadre pédagogique. L’identité de l’éditeur, son adresse, ses coordonnées et le nom du directeur de la publication restent à confirmer pour une mise en ligne publique."
+            ]
+          },
+          {
+            "id": "hosting",
+            "title": "Hébergement et infrastructure",
+            "paragraphs": [
+              "En démonstration locale, le client web est servi par la machine de développement. L’API utilisée en mode hybride peut être hébergée séparément. Le nom, l’adresse et le téléphone de l’hébergeur public ainsi que les lieux de traitement restent à renseigner."
+            ]
+          },
+          {
+            "id": "ownership",
+            "title": "Contenus, marques et logiciels",
+            "paragraphs": [
+              "Les noms et logos des services servent à identifier les intégrations. Ils restent associés à leurs titulaires respectifs. Leur présence ne signifie pas que ces services soutiennent le projet. Les bibliothèques utilisées conservent leurs licences propres."
+            ]
+          },
+          {
+            "id": "contact",
+            "title": "Contact et signalement",
+            "paragraphs": [
+              "Pour signaler une anomalie, indiquez à l’organisateur de la démo la page, l’heure approximative et les étapes utiles. Masquez les adresses, les jetons et les contenus personnels dans toute capture. Aucun contact public dédié n’est encore confirmé."
+            ]
+          }
+        ]
+      }
+    },
+    "backHome": "Retour à l'accueil",
+    "updated": "Projet AREA · Mise à jour du 14 décembre 2026",
+    "contents": "Sommaire",
+    "demo": "Démonstration locale",
+    "server": "Version avec serveur",
+    "testWarning": "Démo uniquement. Utilisez une adresse fictive et un mot de passe unique de test. La démo peut conserver ce mot de passe en clair dans l’onglet.",
+    "serverWarning": "Les requêtes sont envoyées à l’API configurée. Les garanties de conservation et les coordonnées de l’exploitant restent à confirmer. Utilisez uniquement des données fictives.",
+    "manage": "Gérer mes données dans les paramètres (connexion requise)",
+    "rights": "Comprendre mes droits avec la CNIL",
+    "complaint": "Adresser une plainte à la CNIL",
+    "trackers": "Consulter les règles de la CNIL sur les traceurs"
   },
   "auth": {
     "panel": {
@@ -87,7 +238,7 @@
     "register": {
       "title": "Créer un compte",
       "subtitle": "Un email de confirmation vous sera envoyé.",
-      "gdpr": "Votre nom d'utilisateur et votre email servent uniquement à gérer votre compte et vos workflows. Ils sont conservés tant que le compte existe et supprimés avec lui.",
+      "gdpr": "Votre pseudo, votre email et votre mot de passe sont nécessaires pour créer et retrouver votre compte. Consultez les modalités de conservation et vos droits avant de continuer.",
       "gdprLink": "Lire la politique de confidentialité",
       "terms": "J'accepte les conditions d'utilisation",
       "submit": "Créer mon compte",
@@ -137,6 +288,8 @@
       "askNew": "Demander un nouveau lien",
       "sameAsOld": "Choisissez un mot de passe différent de l'ancien."
     },
+    "logoutFailed": "Déconnexion non confirmée",
+    "logoutUnconfirmed": "Votre session est peut-être encore active. Vérifiez votre connexion et réessayez.",
     "expired": {
       "title": "Votre session a expiré",
       "text": "Par sécurité, vous avez été déconnecté après une longue inactivité. Reconnectez-vous pour reprendre là où vous en étiez.",
@@ -188,8 +341,8 @@
     "searchPlaceholder": "Rechercher par nom ou par service",
     "searchPlaceholderMobile": "Rechercher un workflow",
     "all": "Tous les workflows",
-    "healthOk": "Hooks actifs, dernière vérification {{time}}",
-    "healthDegraded": "Vérification des hooks perturbée, dernière réussie {{time}}",
+    "healthOk": "Serveur et base de données disponibles",
+    "healthDegraded": "Serveur ou base de données indisponible",
     "columns": {
       "name": "Nom",
       "services": "Services",
@@ -202,6 +355,9 @@
     "lastRunWithError": "{{time}}, {{error}}",
     "enable": "Activer {{name}}",
     "sortedBy": "Trié par dernière exécution",
+    "created": "Le workflow « {{name}} » a été créé.",
+    "settingsTitle": "Paramètres du workflow",
+    "historyOf": "Historique de {{name}}",
     "fullHistory": "Voir l'historique complet",
     "noResult": "Aucun workflow ne correspond à « {{query}} ».",
     "clearSearch": "Effacer la recherche",
@@ -209,9 +365,8 @@
     "toggledOn": "{{name}} est activé.",
     "toggledOff": "{{name}} est désactivé.",
     "menu": {
-      "edit": "Modifier",
-      "history": "Voir l'historique",
-      "delete": "Supprimer"
+      "settings": "Paramètres",
+      "edit": "Modifier"
     },
     "delete": {
       "title": "Supprimer « {{name}} » ?",
@@ -242,6 +397,7 @@
   "services": {
     "title": "Services",
     "intro": "Connectez les comptes que vos workflows peuvent utiliser. AREA reçoit un accès limité via OAuth2, ne voit jamais vos mots de passe, et chiffre les jetons qu'il conserve. Vous pouvez retirer un accès à tout moment.",
+    "emptyCatalog": "Aucun service disponible pour le moment.",
     "introShort": "Connectez les comptes que vos workflows peuvent utiliser.",
     "summary": "{{active}} comptes actifs, {{expired}} à reconnecter.",
     "summaryShort": "{{active}} actifs, {{expired}} à reconnecter",
@@ -272,7 +428,6 @@
     "connectShort": "Connecter",
     "connectWith": "Connecter avec {{provider}}",
     "seeActions": "Voir les actions",
-    "seeActionsShort": "Voir",
     "seeActionsOf": "Voir les actions de {{service}}",
     "connectError": "La connexion à {{service}} n'a pas pu démarrer. Réessayez.",
     "connectedDone": "{{service}} est connecté.",
@@ -388,6 +543,7 @@
       "not_contains": "ne contient pas"
     },
     "inspector": {
+      "timerHour": "Veuillez saisir une valeur entre 0 et 23",
       "label": "Réglages de l'étape",
       "close": "Fermer les réglages de l'étape",
       "triggerOf": "{{service}}, déclencheur",
@@ -455,8 +611,8 @@
   },
   "history": {
     "title": "Historique",
-    "intro": "Chaque exécution de vos workflows, conservée 30 jours.",
-    "introShort": "Exécutions conservées 30 jours.",
+    "intro": "Consultez les exécutions de vos workflows sur les 30 derniers jours.",
+    "introShort": "Jusqu’à 30 jours d’historique.",
     "search": "Rechercher un workflow ou un numéro de run",
     "searchShort": "Workflow ou numéro de run",
     "status": "Statut",
@@ -594,10 +750,10 @@
       "title": "Données personnelles",
       "text": "Vos droits d'accès, de portabilité et d'effacement (RGPD, articles 15, 17 et 20).",
       "kept": "Ce que nous conservons",
-      "keptText": "Compte (nom d'utilisateur, email), workflows, historique des exécutions sur 30 jours, jetons d'accès des services connectés.",
-      "register": "Voir le registre détaillé",
+      "keptText": "Profil, préférences, workflows, connexions aux services et historique disponible.",
+      "register": "Consulter la politique de confidentialité",
       "export": "Exporter mes données",
-      "exportText": "Un fichier JSON lisible par une machine.",
+      "exportText": "La démo inclut le profil, les workflows et le résumé des exécutions au format JSON.",
       "exportButton": "Exporter en JSON",
       "exportDone": "Le fichier {{file}} a été téléchargé.",
       "exportError": "L'export a échoué. Réessayez dans un instant.",

@@ -13,14 +13,21 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   const { status } = useAuth()
   const location = useLocation()
   if (status === 'loading') return <CheckingSession />
-  if (status === 'anonymous')
-    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+  if (status !== 'authenticated') {
+    const from = location.pathname + location.search + location.hash
+    return <Navigate to={status === 'expired' ? '/session-expired' : '/login'} replace state={{ from }} />
+  }
   return children
 }
 
 export function PublicOnly({ children }: { children: ReactNode }) {
   const { status } = useAuth()
+  const { state } = useLocation()
   if (status === 'loading') return <CheckingSession />
-  if (status === 'authenticated') return <Navigate to="/workflows" replace />
+  if (status === 'authenticated') {
+    const from = (state as { from?: string } | null)?.from
+    const internal = typeof from === 'string' && from.startsWith('/') && !from.startsWith('//') && !from.includes('\\')
+    return <Navigate to={internal ? from : '/workflows'} replace />
+  }
   return children
 }

@@ -178,7 +178,8 @@ export function StepInspector({
         const textProps = {
           ...common,
           value: step.params[field.name] ?? '',
-          placeholder: field.placeholder,
+          placeholder:
+            step.service === 'timer' && field.name === 'hour' ? t('builder.inspector.timerHour') : field.placeholder,
           onFocus: () => setLastField(field.name),
         }
         return field.type === 'textarea' ? (

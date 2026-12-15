@@ -1,20 +1,14 @@
 import time
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel
 
-router = APIRouter(tags=["about"])
+from app.i18n import request_language
+from app.registry import Language, Registry
+from app.registry.catalog import CatalogService, build_catalog
+from app.routers.dependencies import get_registry
 
-
-class Component(BaseModel):
-    name: str
-    description: str
-
-
-class Service(BaseModel):
-    name: str
-    actions: list[Component]
-    reactions: list[Component]
+router = APIRouter(tags=["catalogue"])
 
 
 class AboutClient(BaseModel):
@@ -23,7 +17,7 @@ class AboutClient(BaseModel):
 
 class AboutServer(BaseModel):
     current_time: int
-    services: list[Service]
+    services: list[CatalogService]
 
 
 class AboutResponse(BaseModel):
@@ -31,14 +25,19 @@ class AboutResponse(BaseModel):
     server: AboutServer
 
 
-# Filled as connectors are implemented.
-SERVICES: list[Service] = []
-
-
-@router.get("/about.json", response_model=AboutResponse)
-async def about(request: Request) -> AboutResponse:
+@router.get(
+    "/about.json",
+    response_model=AboutResponse,
+    response_model_exclude_none=True,
+    summary="Subject's about.json, generated from the registry",
+)
+async def about(
+    request: Request,
+    registry: Registry = Depends(get_registry),
+    language: Language = Depends(request_language),
+) -> AboutResponse:
     host = request.client.host if request.client else "unknown"
     return AboutResponse(
         client=AboutClient(host=host),
-        server=AboutServer(current_time=int(time.time()), services=SERVICES),
+        server=AboutServer(current_time=int(time.time()), services=build_catalog(registry, language)),
     )

@@ -45,7 +45,7 @@ export function ServiceRow({ service, connection, connecting, onConnect, onManag
         onClick={onShowActions}
         aria-label={t('services.seeActionsOf', { service: service.title })}
       >
-        {t('services.seeActionsShort')}
+        {t('services.seeActions')}
       </Button>
     )
   } else {

@@ -30,12 +30,12 @@ const renderAt = (url: string) => {
 
 describe('OAuthCallback', () => {
   it('sends code and state to the server, cleans the URL and goes back to Services', async () => {
-    db.oauthStates['s-1'] = 'github'
+    db.accounts.u1.oauthStates['s-1'] = 'github'
     renderAt('/oauth/github/callback?code=c-1&state=s-1')
     expect(screen.getByRole('progressbar', { name: 'Progression de la connexion' })).toBeInTheDocument()
     expect(await screen.findByText('services github')).toBeInTheDocument()
     expect(screen.getByTestId('url')).toHaveTextContent(/^\/services$/)
-    expect(db.oauthStates['s-1']).toBeUndefined()
+    expect(db.accounts.u1.oauthStates['s-1']).toBeUndefined()
   })
 
   it('explains a refusal with the code sent by the provider', async () => {

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { cx } from '@/utils/cx'
 import styles from './PageHeader.module.css'
 
@@ -23,11 +24,21 @@ export function PageHeader({ title, description, aside, before, className }: Pag
   )
 }
 
-export function KeyFigure({ value, label, tone }: { value: ReactNode; label: string; tone?: 'danger' }) {
+export function KeyFigure({
+  value,
+  label,
+  tone,
+  to,
+}: {
+  to: string
+  value: ReactNode
+  label: string
+  tone?: 'danger'
+}) {
   return (
-    <p className={cx(styles.figure, tone === 'danger' && styles.dangerFigure)}>
+    <Link to={to} className={cx(styles.figure, tone === 'danger' && styles.dangerFigure)}>
       <span className={cx(styles.figureValue, tone === 'danger' && styles.danger)}>{value}</span>
       <span className={styles.figureLabel}>{label}</span>
-    </p>
+    </Link>
   )
 }

@@ -16,7 +16,6 @@ const renderAt = (url: string, width: number | null = 1440) => {
     [
       { path: '/workflows/new', element: <BuilderView /> },
       { path: '/workflows', element: <h1>Mes workflows</h1> },
-      { path: '/workflows/:id/edit', element: <h1>Workflow enregistré</h1> },
     ],
     { initialEntries: [url] },
   )
@@ -37,10 +36,20 @@ describe('BuilderView', () => {
     await expectNoAxeViolations(container)
 
     await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
-    const created = db.workflows[0]
+    const created = db.accounts.u1.workflows[0]
     expect(created.name).toBe('Veille vers Notion')
     expect(created.reactions[0]).toMatchObject({ id: 'node_2', params: { title: '{{ trigger.title }}' } })
-    expect(await screen.findByRole('heading', { name: 'Workflow enregistré' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Mes workflows' })).toBeInTheDocument()
+  })
+
+  it('explains the Timer range and clears the reaction warning when a step is added', async () => {
+    renderAt('/workflows/new')
+    await userEvent.click(await screen.findByRole('button', { name: /Chaque jour à une heure donnée/ }))
+    expect(screen.getByPlaceholderText('Veuillez saisir une valeur entre 0 et 23')).toHaveValue('')
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    expect(screen.getByText('Ajoutez au moins une réaction.')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /Créer une page/ }))
+    expect(screen.queryByText('Ajoutez au moins une réaction.')).toBeNull()
   })
 
   it('refuses to save a key that no earlier step publishes', async () => {
@@ -56,7 +65,7 @@ describe('BuilderView', () => {
     expect(screen.getByRole('textbox', { name: 'Titre de la page' })).toHaveAccessibleDescription(
       /\{\{ trigger\.author \}\} n'est publiée par aucune étape précédente/,
     )
-    expect(db.workflows).toHaveLength(5)
+    expect(db.accounts.u1.workflows).toHaveLength(5)
   })
 
   it('shows the validation errors sent back by the server on the step', async () => {

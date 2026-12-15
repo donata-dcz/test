@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { KeyFigure, PageHeader } from '@/components/layout/PageHeader'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -6,15 +7,17 @@ import { LoadError } from '@/components/ui/LoadError'
 import { Notice } from '@/components/ui/Notice'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { servicesApi, useCatalog } from '@/features/services'
+import { servicesApi } from '@/api/services'
+import { useCatalog } from '@/features/services'
 import { useApiQuery } from '@/hooks/useApiQuery'
 import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
-import { formatNumber, formatRelative } from '@/utils/format'
-import { workflowsApi } from '../api'
+import { formatNumber } from '@/utils/format'
+import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '../types'
 import { byLastRun, workflowServiceTitles } from '../workflowServices'
 import { DeleteWorkflowDialog } from './DeleteWorkflowDialog'
 import { WorkflowsEmpty } from './WorkflowsEmpty'
+import { WorkflowSettingsDialog } from './WorkflowSettingsDialog'
 import { WorkflowTable } from './WorkflowTable'
 import styles from './WorkflowsView.module.css'
 
@@ -26,7 +29,16 @@ export function WorkflowsView() {
   const health = useApiQuery((signal) => workflowsApi.health(signal), [])
   const [search, setSearch] = useState('')
   const [pendingIds, setPendingIds] = useState<Set<string>>(new Set())
-  const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null)
+  const { state } = useLocation()
+  const navigate = useNavigate()
+  const created = (state as { created?: string } | null)?.created
+  const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(() =>
+    created ? { tone: 'success', text: t('workflows.created', { name: created }) } : null,
+  )
+  useEffect(() => {
+    if (created) void navigate('.', { replace: true, state: null })
+  }, [created, navigate])
+  const [settings, setSettings] = useState<Workflow | null>(null)
   const [toDelete, setToDelete] = useState<Workflow | null>(null)
 
   const services = catalog.state.status === 'success' ? catalog.state.data : []
@@ -79,11 +91,28 @@ export function WorkflowsView() {
       </>
     )
 
+  const healthy = health.state.data?.status === 'ok' && health.state.data.checks?.database === 'ok'
+  const healthLine = health.state.status !== 'loading' && (
+    <span className={styles.health}>
+      <span className={styles.healthDot} data-status={healthy ? 'ok' : 'degraded'} aria-hidden="true" />
+      <output>{t(healthy ? 'workflows.healthOk' : 'workflows.healthDegraded')}</output>
+      {!healthy && (
+        <Button variant="ghost" onClick={health.reload}>
+          {t('common.retry')}
+        </Button>
+      )}
+    </span>
+  )
   const { items, stats } = list.state.data
   if (items.length === 0)
     return (
       <>
-        {header(t('workflows.empty.summary'))}
+        {header(
+          <span className={styles.summary}>
+            {t('workflows.empty.summary')}
+            {healthLine}
+          </span>,
+        )}
         <EmptyWithConnections />
       </>
     )
@@ -99,14 +128,6 @@ export function WorkflowsView() {
     )
     .sort(byLastRun)
 
-  const healthLine = health.state.status === 'success' && (
-    <span className={styles.health}>
-      <span className={styles.healthDot} data-status={health.state.data.status} aria-hidden="true" />
-      {t(health.state.data.status === 'ok' ? 'workflows.healthOk' : 'workflows.healthDegraded', {
-        time: formatRelative(health.state.data.checked_at, i18n.language).toLocaleLowerCase(i18n.language),
-      })}
-    </span>
-  )
   const searchField = (
     <SearchInput
       collapsible
@@ -131,10 +152,12 @@ export function WorkflowsView() {
         isTablet && (
           <>
             <KeyFigure
+              to="/history?period=7d"
               value={formatNumber(stats.runs_this_week, i18n.language)}
               label={t('workflows.runsThisWeek', { count: stats.runs_this_week })}
             />
             <KeyFigure
+              to="/history?status=failed&period=24h"
               value={formatNumber(stats.failures_24h, i18n.language)}
               label={t('workflows.failures24h', { count: stats.failures_24h })}
               tone={stats.failures_24h > 0 ? 'danger' : undefined}
@@ -161,10 +184,28 @@ export function WorkflowsView() {
             serviceTitles={serviceTitles}
             pendingIds={pendingIds}
             onToggle={(workflow, enabled) => void toggle(workflow, enabled)}
-            onDelete={setToDelete}
+            onSettings={setSettings}
           />
         )}
       </section>
+      {settings && (
+        <WorkflowSettingsDialog
+          workflow={settings}
+          onClose={() => setSettings(null)}
+          onDelete={() => {
+            setSettings(null)
+            setToDelete(settings)
+          }}
+          onSaved={(updated) => {
+            list.setData((data) => ({
+              ...data,
+              items: data.items.map((item) => (item.id === updated.id ? updated : item)),
+            }))
+            setSettings(null)
+            setMessage({ tone: 'success', text: t('builder.saved') })
+          }}
+        />
+      )}
       <DeleteWorkflowDialog
         workflow={toDelete}
         onClose={() => setToDelete(null)}

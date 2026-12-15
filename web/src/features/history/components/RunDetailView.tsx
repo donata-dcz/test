@@ -15,7 +15,7 @@ import { useApiQuery } from '@/hooks/useApiQuery'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { cx } from '@/utils/cx'
 import { formatDate, formatDuration } from '@/utils/format'
-import { historyApi } from '../api'
+import { historyApi } from '@/api/history'
 import type { RunStep } from '../types'
 import styles from './RunDetail.module.css'
 

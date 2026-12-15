@@ -193,7 +193,6 @@ function SettingsIndex() {
   const { t, i18n } = useTranslation()
   const { user, signOut } = useAuth()
   const { preference } = useTheme()
-  const [pending, setPending] = useState(false)
   if (!user) return null
   const groups: { title: string; links: { to: string; label: string; value?: string; danger?: boolean }[] }[] = [
     {
@@ -256,16 +255,7 @@ function SettingsIndex() {
           </ul>
         </section>
       ))}
-      <Button
-        variant="secondary"
-        icon="logout"
-        fullWidth
-        loading={pending}
-        onClick={() => {
-          setPending(true)
-          void signOut()
-        }}
-      >
+      <Button variant="secondary" icon="logout" fullWidth onClick={() => void signOut()}>
         {t('settings.session.logout')}
       </Button>
       <p className={styles.version}>{t('settings.session.version', { version: __APP_VERSION__ })}</p>

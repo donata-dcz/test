@@ -60,3 +60,7 @@
   font-size: var(--font-size-sm);
   text-align: center;
 }
+
+.wide {
+  max-width: 48rem;
+}

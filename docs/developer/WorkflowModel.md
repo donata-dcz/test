@@ -249,6 +249,7 @@ example "post on Discord only if the author is in the team".
 | `V-PARAM-REQUIRED` | Every required field is present and not empty after trimming | The step would fail at every run |
 | `V-PARAM-NUMBER` | A `number` field holds a number, or only references | Checked at save time rather than at 3 a.m. during a run |
 | `V-PARAM-SELECT` | A `select` field holds one of its `options`, and no reference | The list of choices is closed |
+| `V-PARAM-URL` | A URL the server fetches for the user (RSS feed, JSON API) is http or https on port 80 or 443, without credentials, and not a private address | The server must not be usable to reach internal services |
 | `V-CONNECTION` | Every step on an `oauth2` service uses a service the owner has connected | The run could never authenticate |
 
 ### References
@@ -483,6 +484,6 @@ reference for clients.
 - **Clients:** the mobile client reads workflows and toggles `enabled`. It
   must handle a `422` response when enabling a workflow if a service
   connection has expired.
-- **Service catalogue:** `/about.json` must expose `fields` and `outputs` for
-  every Action and REAction. These declarations are required for workflow
-  validation.
+- **Server:** `/about.json` and `GET /services` now return `fields` and
+  `outputs` for every Action and REAction, generated from the connector
+  registry ([Connectors](Connectors.md)).

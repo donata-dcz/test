@@ -45,10 +45,161 @@
     "privacy": "Privacy",
     "terms": "Terms of use",
     "notice": "Legal notice",
-    "cookies": "Only cookies needed to sign in are used. No advertising trackers.",
+    "cookies": "AREA uses browser storage for your session, language and display preferences.",
     "project": "AREA project, Epitech 2026",
-    "pending": "This text has not been written yet. The team will publish it before the service goes live.",
-    "backHome": "Back to the home page"
+    "documents": {
+      "privacy": {
+        "intro": "This policy explains how AREA uses information to run your automations, where it is stored and how you can control it.",
+        "sections": [
+          {
+            "id": "controller",
+            "title": "Who controls your data?",
+            "paragraphs": [
+              "AREA is an educational project developed at Epitech. Each deployment must identify who decides why and how data is processed. The school is not automatically the controller.",
+              "The controller’s identity, contact details and any data protection officer’s contact details have yet to be confirmed. Ask the person hosting your demo for assistance."
+            ]
+          },
+          {
+            "id": "purposes",
+            "title": "What data is used and why?",
+            "paragraphs": [
+              "Account and sign-in. Registration by email requires a username, email address and password. Without them the form cannot create an account. A session identifier restores access. The demo counts failed sign-ins to limit repeated attempts.",
+              "Automations. You choose services, triggers, conditions, reactions and their content. A page title or recipient may identify someone. History shows timestamps, outcomes, errors and sometimes step content to help explain a run.",
+              "Personalisation. Language and theme choices are optional. The site works with default settings."
+            ]
+          },
+          {
+            "id": "basis",
+            "title": "What is the legal basis?",
+            "paragraphs": [
+              "The controller must determine and document a basis for each purpose before using real personal data. These bases have not yet been validated for this demo.",
+              "Contract performance can only cover processing necessary for the requested service. Access security may qualify as a legitimate interest after balancing it against individual rights. Accepting the terms does not give consent for other purposes."
+            ]
+          },
+          {
+            "id": "storage",
+            "title": "Cookies, storage and retention",
+            "paragraphs": [
+              "In mock and hybrid modes the tab holds the session and test database (area.mock.session and area.mock.db). Signing out ends the session but leaves the test database available. A temporary marker (area.logoutPending) can allow an interrupted sign-out to be retried.",
+              "This data normally expires when the tab session ends. Browser recovery can restore it. On a shared device, close AREA tabs and clear site data in the browser. This can also erase other local test accounts.",
+              "Language (area.language) and theme (area.theme) remain on the device until changed or local data is cleared. System mode removes the theme preference. The demo web client includes no advertising trackers.",
+              "The 30-day history filter limits what you see. It does not guarantee deletion at that point. Server retention periods for accounts, logs, backups and any cookies remain to be confirmed."
+            ]
+          },
+          {
+            "id": "sharing",
+            "title": "Recipients and transfers outside Europe",
+            "paragraphs": [
+              "The demo simulates accounts and service connections. In hybrid mode the browser also contacts the API for the catalogue and availability. The server may receive technical information such as the IP address, time and requested resource.",
+              "With live integrations the selected service may receive fields sent by your workflow. Check permissions and destinations before activation. Providers, hosting countries, any transfers outside the European Economic Area and related safeguards remain to be documented for each deployment."
+            ]
+          },
+          {
+            "id": "controls",
+            "title": "Access, correct or delete my data",
+            "paragraphs": [
+              "Open Profile in Settings to correct your username or email. Under Personal data, the demo JSON export includes your profile, workflows and run summaries. It excludes the account password and detailed run steps.",
+              "You can also delete the test account after confirmation. This removes associated records from the active simulated database. Downloaded files and copies held by third parties must be handled separately."
+            ]
+          },
+          {
+            "id": "requests",
+            "title": "Exercise my rights and file a complaint",
+            "paragraphs": [
+              "The GDPR provides rights of access and rectification. Depending on the applicable conditions, you can request erasure, restriction or portability and object to certain processing. You can withdraw consent at any time for future processing.",
+              "Tell the controller which account and request are involved, without sending your password. If there is reasonable doubt, the controller may request information needed to verify your identity.",
+              "A response is normally due within one month. Complexity or the number of requests may justify two additional months. You must be told why within the first month. You can complain to a supervisory authority, including the CNIL in France."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "intro": "AREA connects an event to one or more reactions. These terms cover testing the web client as part of the educational project.",
+        "sections": [
+          {
+            "id": "access",
+            "title": "Access to the demo",
+            "paragraphs": [
+              "Use fictional information and a test-only password. Do not enter work credentials, sensitive data or information about others. Sign out on shared devices."
+            ]
+          },
+          {
+            "id": "workflows",
+            "title": "Creating and running workflows",
+            "paragraphs": [
+              "A trigger starts a workflow. A condition can select a branch. Each reaction uses the fields you configure. Check content and recipients, especially when reusing an earlier result.",
+              "In mock or hybrid mode, saving a workflow schedules no live server action. A successful demo run does not confirm delivery of a message or creation of an external document."
+            ]
+          },
+          {
+            "id": "services",
+            "title": "Third-party services and permissions",
+            "paragraphs": [
+              "Only connect accounts you are authorised to use. Check each service’s requested permissions. For live connections, also review access in your provider account.",
+              "Disabling a workflow or revoking a permission does not recall sent messages or remove previously created files."
+            ]
+          },
+          {
+            "id": "use",
+            "title": "Permitted use and security",
+            "paragraphs": [
+              "Do not use AREA for unsolicited messaging, bypassing permissions, collecting data without authorisation or disrupting a service. If unexpected data appears, stop testing and notify the organiser without sharing the content."
+            ]
+          },
+          {
+            "id": "availability",
+            "title": "Availability and end of testing",
+            "paragraphs": [
+              "Development work may reset the demo. Avoid using it for critical tasks. Export tests you want to keep before closing the tab or deleting your account. Protect downloaded files."
+            ]
+          }
+        ]
+      },
+      "notice": {
+        "intro": "AREA is an educational project developed at Epitech in 2026. This notice covers the web client demo.",
+        "sections": [
+          {
+            "id": "publisher",
+            "title": "Publisher and publication director",
+            "paragraphs": [
+              "The project demonstrates a workflow builder. Epitech is named to identify the educational setting. The publisher’s identity, address, contact details and publication director still need confirmation for public release."
+            ]
+          },
+          {
+            "id": "hosting",
+            "title": "Hosting and infrastructure",
+            "paragraphs": [
+              "In a local demo the development machine serves the web client. The hybrid API may run separately. The public host’s name, address and telephone number and the processing locations remain to be provided."
+            ]
+          },
+          {
+            "id": "ownership",
+            "title": "Content, trademarks and software",
+            "paragraphs": [
+              "Service names and logos identify integrations and remain associated with their respective owners. Their presence does not imply endorsement. Software libraries retain their own licences."
+            ]
+          },
+          {
+            "id": "contact",
+            "title": "Contact and reporting",
+            "paragraphs": [
+              "To report a problem, give the demo organiser the page, approximate time and relevant steps. Redact addresses, tokens and personal content from screenshots. No dedicated public contact has been confirmed yet."
+            ]
+          }
+        ]
+      }
+    },
+    "backHome": "Back to the home page",
+    "updated": "AREA project · Updated 14 December 2026",
+    "contents": "Contents",
+    "demo": "Local demo",
+    "server": "Server version",
+    "testWarning": "Demo only. Use a fictional email and a unique test password. The demo can store this password in plain text in this tab.",
+    "serverWarning": "Requests go to the configured API. Retention arrangements and operator details remain unconfirmed. Use fictional data only.",
+    "manage": "Manage my data in settings (sign-in required)",
+    "rights": "Understand my rights with the CNIL (in French)",
+    "complaint": "File a complaint with the CNIL (in French)",
+    "trackers": "Read the CNIL guidance on trackers (in French)"
   },
   "auth": {
     "panel": {
@@ -87,7 +238,7 @@
     "register": {
       "title": "Create an account",
       "subtitle": "A confirmation email will be sent to you.",
-      "gdpr": "Your username and email are only used to manage your account and your workflows. They are kept as long as the account exists and deleted with it.",
+      "gdpr": "Your username, email and password are required to create and access your account. Review retention and your rights before continuing.",
       "gdprLink": "Read the privacy policy",
       "terms": "I accept the terms of use",
       "submit": "Create my account",
@@ -137,6 +288,8 @@
       "askNew": "Ask for a new link",
       "sameAsOld": "Choose a password different from the old one."
     },
+    "logoutFailed": "Sign-out not confirmed",
+    "logoutUnconfirmed": "Your session may still be active. Check your connection and try again.",
     "expired": {
       "title": "Your session has expired",
       "text": "For security, you were signed out after a long period of inactivity. Sign in again to pick up where you left off.",
@@ -188,8 +341,8 @@
     "searchPlaceholder": "Search by name or by service",
     "searchPlaceholderMobile": "Search for a workflow",
     "all": "All workflows",
-    "healthOk": "Hooks active, last check {{time}}",
-    "healthDegraded": "Hook checks disrupted, last success {{time}}",
+    "healthOk": "Server and database available",
+    "healthDegraded": "Server or database unavailable",
     "columns": {
       "name": "Name",
       "services": "Services",
@@ -202,6 +355,9 @@
     "lastRunWithError": "{{time}}, {{error}}",
     "enable": "Enable {{name}}",
     "sortedBy": "Sorted by last run",
+    "created": "Workflow “{{name}}” was created.",
+    "settingsTitle": "Workflow settings",
+    "historyOf": "History for {{name}}",
     "fullHistory": "See the full history",
     "noResult": "No workflow matches “{{query}}”.",
     "clearSearch": "Clear the search",
@@ -209,9 +365,8 @@
     "toggledOn": "{{name}} is enabled.",
     "toggledOff": "{{name}} is disabled.",
     "menu": {
-      "edit": "Edit",
-      "history": "See the history",
-      "delete": "Delete"
+      "settings": "Settings",
+      "edit": "Edit"
     },
     "delete": {
       "title": "Delete “{{name}}”?",
@@ -242,6 +397,7 @@
   "services": {
     "title": "Services",
     "intro": "Connect the accounts your workflows can use. AREA receives limited access through OAuth2, never sees your passwords, and encrypts the tokens it keeps. You can remove an access at any time.",
+    "emptyCatalog": "No services are available yet.",
     "introShort": "Connect the accounts your workflows can use.",
     "summary": "{{active}} active accounts, {{expired}} to reconnect.",
     "summaryShort": "{{active}} active, {{expired}} to reconnect",
@@ -272,7 +428,6 @@
     "connectShort": "Connect",
     "connectWith": "Connect with {{provider}}",
     "seeActions": "See the actions",
-    "seeActionsShort": "See",
     "seeActionsOf": "See the actions of {{service}}",
     "connectError": "The connection to {{service}} could not start. Try again.",
     "connectedDone": "{{service}} is connected.",
@@ -388,6 +543,7 @@
       "not_contains": "does not contain"
     },
     "inspector": {
+      "timerHour": "Enter a value between 0 and 23",
       "label": "Step settings",
       "close": "Close the step settings",
       "triggerOf": "{{service}}, trigger",
@@ -455,8 +611,8 @@
   },
   "history": {
     "title": "History",
-    "intro": "Every run of your workflows, kept 30 days.",
-    "introShort": "Runs kept 30 days.",
+    "intro": "View workflow runs from the past 30 days.",
+    "introShort": "Up to 30 days of history.",
     "search": "Search for a workflow or a run number",
     "searchShort": "Workflow or run number",
     "status": "Status",
@@ -594,10 +750,10 @@
       "title": "Personal data",
       "text": "Your rights of access, portability and erasure (GDPR, articles 15, 17 and 20).",
       "kept": "What we keep",
-      "keptText": "Account (username, email), workflows, run history over 30 days, access tokens of the connected services.",
-      "register": "See the detailed register",
+      "keptText": "Profile, preferences, workflows, service connections and available history.",
+      "register": "Read the privacy policy",
       "export": "Export my data",
-      "exportText": "A machine-readable JSON file.",
+      "exportText": "The demo includes your profile, workflows and run summaries in JSON.",
       "exportButton": "Export as JSON",
       "exportDone": "The file {{file}} was downloaded.",
       "exportError": "The export failed. Try again in a moment.",

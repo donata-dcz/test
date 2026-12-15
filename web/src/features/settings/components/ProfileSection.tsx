@@ -6,7 +6,7 @@ import { Notice } from '@/components/ui/Notice'
 import { TextField } from '@/components/ui/TextField'
 import { focusFirstInvalid, isEmail, useAuth, type User } from '@/features/auth'
 import { formatDate } from '@/utils/format'
-import { settingsApi, type ProfileUpdate } from '../api'
+import { settingsApi, type ProfileUpdate } from '@/api/settings'
 import { SettingsCard } from './SettingsCard'
 import styles from './Settings.module.css'
 

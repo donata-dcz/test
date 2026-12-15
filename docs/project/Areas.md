@@ -24,11 +24,11 @@ Reference for what AREA connects and how a workflow runs.
 | Google | OAuth2 | 2 | 2 |
 | Discord | OAuth2 | 0 | 2 |
 | Notion | OAuth2 | 0 | 2 |
-| RSS/HTTP | None | 2 | 0 |
+| RSS/HTTP | None | 3 | 0 |
 | Timer | None | 2 | 0 |
-| **Total** | | **9** | **7** |
+| **Total** | | **10** | **7** |
 
-Subject targets for a team of 4: services `S = 6 ≥ 5`, with 4 of 6 using OAuth2 (at least half); `A + R = 16 ≥ 10`.
+Subject targets for a team of 4: services `S = 6 ≥ 5`, with 4 of 6 using OAuth2 (at least half); `A + R = 17 ≥ 10`.
 
 ## 3. Actions
 
@@ -44,7 +44,8 @@ The dotted Ids in the tables below are shorthand for the separate `service` and 
 | `google.email_received` | Google | `label`, `has_attachment` (optional) | `message_id`, `from`, `subject`, `snippet`, `attachment_names` |
 | `google.calendar_event_upcoming` | Google | `calendar`, `lead_hours` | `event_id`, `title`, `start`, `location` |
 | `rss.new_item` | RSS/HTTP | `feed_url` | `item_id`, `title`, `link`, `summary`, `published_at` |
-| `http.new_item` | RSS/HTTP | `url`, `items_path`, `id_field` | `item_id`, `item` (the JSON object) |
+| `rss.new_item_matching` | RSS/HTTP | `feed_url`, `keyword` | `item_id`, `title`, `link`, `summary`, `published_at` |
+| `rss.new_json_item` | RSS/HTTP | `url`, `items_path` (optional), `id_field` | `item_id`, `item` (the element, as JSON text) |
 | `timer.interval_elapsed` | Timer | `every_minutes` | `fired_at` |
 | `timer.date_reached` | Timer | `datetime`, `timezone` | `fired_at` |
 
@@ -65,7 +66,7 @@ Parameters accept literal text and references such as `{{ trigger.subject }}` or
 In a workflow definition, each step identifies its service and Action/REAction separately through `service` and `name`; the dotted Ids in these tables are catalogue shorthand.
 
 !!! note "Security"
-    `rss.new_item` and `http.new_item` fetch user-supplied URLs. The server refuses private and loopback addresses, and redirects to them, so a workflow cannot be used to reach internal services. Discord messages are sent with the authorization the user granted to AREA, never with a shared credential.
+    `rss.new_item`, `rss.new_item_matching` and `rss.new_json_item` fetch user-supplied URLs. The server refuses private and loopback addresses, and redirects to them, so a workflow cannot be used to reach internal services. Discord messages are sent with the authorization the user granted to AREA, never with a shared credential.
 
 ## 5. Workflow model
 
@@ -116,11 +117,11 @@ Reference for what AREA connects and how a workflow runs.
 | Google | OAuth2 | 2 | 2 |
 | Discord | OAuth2 | 0 | 2 |
 | Notion | OAuth2 | 0 | 2 |
-| RSS/HTTP | None | 2 | 0 |
+| RSS/HTTP | None | 3 | 0 |
 | Timer | None | 2 | 0 |
-| **Total** | | **9** | **7** |
+| **Total** | | **10** | **7** |
 
-Subject targets for a team of 4: services `S = 6 ≥ 5`, with 4 of 6 using OAuth2 (at least half); `A + R = 16 ≥ 10`.
+Subject targets for a team of 4: services `S = 6 ≥ 5`, with 4 of 6 using OAuth2 (at least half); `A + R = 17 ≥ 10`.
 
 ## 3. Actions
 
@@ -136,7 +137,8 @@ The dotted Ids in the tables below are shorthand for the separate `service` and 
 | `google.email_received` | Google | `label`, `has_attachment` (optional) | `message_id`, `from`, `subject`, `snippet`, `attachment_names` |
 | `google.calendar_event_upcoming` | Google | `calendar`, `lead_hours` | `event_id`, `title`, `start`, `location` |
 | `rss.new_item` | RSS/HTTP | `feed_url` | `item_id`, `title`, `link`, `summary`, `published_at` |
-| `http.new_item` | RSS/HTTP | `url`, `items_path`, `id_field` | `item_id`, `item` (the JSON object) |
+| `rss.new_item_matching` | RSS/HTTP | `feed_url`, `keyword` | `item_id`, `title`, `link`, `summary`, `published_at` |
+| `rss.new_json_item` | RSS/HTTP | `url`, `items_path` (optional), `id_field` | `item_id`, `item` (the element, as JSON text) |
 | `timer.interval_elapsed` | Timer | `every_minutes` | `fired_at` |
 | `timer.date_reached` | Timer | `datetime`, `timezone` | `fired_at` |
 
@@ -157,7 +159,7 @@ Parameters accept literal text and references such as `{{ trigger.subject }}` or
 In a workflow definition, each step identifies its service and Action/REAction separately through `service` and `name`; the dotted Ids in these tables are catalogue shorthand.
 
 !!! note "Security"
-    `rss.new_item` and `http.new_item` fetch user-supplied URLs. The server refuses private and loopback addresses, and redirects to them, so a workflow cannot be used to reach internal services. Discord messages are sent with the authorization the user granted to AREA, never with a shared credential.
+    `rss.new_item`, `rss.new_item_matching` and `rss.new_json_item` fetch user-supplied URLs. The server refuses private and loopback addresses, and redirects to them, so a workflow cannot be used to reach internal services. Discord messages are sent with the authorization the user granted to AREA, never with a shared credential.
 
 ## 5. Workflow model
 

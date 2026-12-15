@@ -1,9 +1,14 @@
 # Contrat d'API utilisé par le client web
 
-> **Statut : proposé par le frontend.** La description OpenAPI du serveur n'existe pas encore.
-> Rien de ce document n'est disponible tant que l'équipe serveur ne l'a pas validé et implémenté.
-> Les mocks de `src/mocks/` suivent ce contrat (développement uniquement, `VITE_ENABLE_MOCKS=true`).
-> Quand l'OpenAPI existera, elle remplacera ce fichier et le client s'alignera dessus.
+> **Disponibilité.** Le [schéma OpenAPI](http://localhost:8080/openapi.json) expose actuellement trois routes publiques. Les autres routes de ce document sont proposées et simulées par MSW en développement.
+
+| Route publique    | Usage dans le client hybride                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `GET /about.json` | Catalogue localisé utilisé par le builder, les services et les workflows.                    |
+| `GET /services`   | Même liste que `server.services` dans `/about.json`. Le client évite une requête redondante. |
+| `GET /healthz`    | État du serveur et de PostgreSQL, indépendant de l’exécution des workflows.                  |
+
+Le mode `VITE_ENABLE_MOCKS=hybrid` laisse ces trois routes joindre FastAPI. Les définitions réelles ont priorité sur les simulations de même nom. Le Minuteur n’a pas de remplacement simulé dans ce mode. Les requêtes de catalogue et de santé disposent d’un délai de dix secondes.
 
 Les types TypeScript correspondants sont dans `src/features/*/types.ts` : ils font foi pour le détail des champs.
 
@@ -69,28 +74,28 @@ S'il ne le fait pas, le texte doit être retiré du client.
 | POST    | `/services/{service}/callback`   | `{ code, state }` | `200 Connection` ; `400` state invalide                               |
 | DELETE  | `/services/{service}/connection` |                   | `204` ; révoque l'accès et met en pause les workflows qui l'utilisent |
 
-Ajouts proposés à `/about.json`, en plus de `name` et `description` du sujet :
+Le catalogue réel inclut les champs suivants en complément de `name` et `description`.
 
 - par service : `title`, `auth` (`oauth2` ou `none`), `provider` ;
 - par action ou réaction :
   - `fields` : `name`, `label`, `type` (`text`, `textarea`, `number` ou `select`), `required`, `placeholder`, `options` ;
   - `outputs` : les clés publiées, par exemple `title`, référencée par `{{ trigger.title }}`.
 
-Le builder génère ses formulaires à partir de ces champs.
+Le builder génère ses formulaires à partir de ces champs. Le service `timer` propose `daily` et `weekly`. Le champ numérique `hour` représente une heure entière UTC de 0 à 23. Le champ `day` de `weekly` accepte les sept jours, de `monday` à `sunday`. Les valeurs des paramètres restent sérialisées comme chaînes. Les sorties sont `date`, `time` et `weekday`.
 
 La redirection OAuth du fournisseur revient sur `/oauth/{service}/callback?code=...&state=...` du client web. Le client retire `code` et `state` de l'adresse dès leur lecture.
 
 ## Workflows
 
-| Méthode | Route             | Corps                | Réponse                                                              |
-| ------- | ----------------- | -------------------- | -------------------------------------------------------------------- |
-| GET     | `/workflows`      |                      | `200 { items: Workflow[], stats: { runs_this_week, failures_24h } }` |
-| GET     | `/workflows/{id}` |                      | `200 Workflow` ; `404`                                               |
-| POST    | `/workflows`      | `WorkflowDefinition` | `201 Workflow` ; `422`                                               |
-| PUT     | `/workflows/{id}` | `WorkflowDefinition` | `200 Workflow` ; `422`                                               |
-| PATCH   | `/workflows/{id}` | `{ enabled }`        | `200 Workflow`                                                       |
-| DELETE  | `/workflows/{id}` |                      | `204`                                                                |
-| GET     | `/health`         |                      | `200 { status: 'ok' \| 'degraded', checked_at }`                     |
+| Méthode | Route             | Corps                | Réponse                                                                  |
+| ------- | ----------------- | -------------------- | ------------------------------------------------------------------------ |
+| GET     | `/workflows`      |                      | `200 { items: Workflow[], stats: { runs_this_week, failures_24h } }`     |
+| GET     | `/workflows/{id}` |                      | `200 Workflow` ; `404`                                                   |
+| POST    | `/workflows`      | `WorkflowDefinition` | `201 Workflow` ; `422`                                                   |
+| PUT     | `/workflows/{id}` | `WorkflowDefinition` | `200 Workflow` ; `422`                                                   |
+| PATCH   | `/workflows/{id}` | `{ enabled }`        | `200 Workflow`                                                           |
+| DELETE  | `/workflows/{id}` |                      | `204`                                                                    |
+| GET     | `/healthz`        |                      | `200 { status: "ok", checks: { database: "ok" } }` ou `503` avec `down`. |
 
 `WorkflowDefinition` : `name`, `description`, `trigger`, `reactions` (nombre libre, exécutées dans l'ordre) et `condition` (au plus une, avec les branches `if_true` et `if_false`).
 

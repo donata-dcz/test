@@ -9,7 +9,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { TextField } from '@/components/ui/TextField'
 import { useAuth } from '@/features/auth'
 import { useApiQuery } from '@/hooks/useApiQuery'
-import { settingsApi } from '../api'
+import { settingsApi } from '@/api/settings'
 import styles from './Settings.module.css'
 
 interface DeleteAccountDialogProps {

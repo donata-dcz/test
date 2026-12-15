@@ -45,9 +45,17 @@ export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
   signal?: AbortSignal
+  timeoutMs?: number
 }
 
-export async function apiRequest<T>(path: string, { method = 'GET', body, signal }: RequestOptions = {}): Promise<T> {
+export async function apiRequest<T>(
+  path: string,
+  { method = 'GET', body, signal, timeoutMs }: RequestOptions = {},
+): Promise<T> {
+  if (timeoutMs) {
+    const timeout = AbortSignal.timeout(timeoutMs)
+    signal = signal ? AbortSignal.any([signal, timeout]) : timeout
+  }
   let response: Response
   try {
     response = await fetch(`${API_URL}${path}`, {

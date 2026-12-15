@@ -1,13 +1,14 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
+import { demoMode } from '@/demo'
 import { ApiError } from '@/api/client'
 import { Button } from '@/components/ui/Button'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { Notice } from '@/components/ui/Notice'
 import { PasswordField, TextField } from '@/components/ui/TextField'
 import { useCountdown } from '@/hooks/useCountdown'
-import { authApi } from '../api'
+import { authApi } from '@/api/auth'
 import { useAuth } from '../hooks/useAuth'
 import { focusFirstInvalid, isEmail } from '../validation'
 import { OidcButton } from './OidcButton'
@@ -18,7 +19,6 @@ type Errors = { email?: string; password?: string }
 export function LoginForm() {
   const { t } = useTranslation()
   const { signIn } = useAuth()
-  const navigate = useNavigate()
   const location = useLocation()
   const notice = (location.state as { notice?: string } | null)?.notice
   const [searchParams] = useSearchParams()
@@ -51,8 +51,6 @@ export function LoginForm() {
     try {
       const user = await authApi.login({ email, password, remember: data.get('remember') === 'on' })
       signIn(user)
-      const from = (location.state as { from?: string } | null)?.from
-      void navigate(from ?? '/workflows', { replace: true })
     } catch (error) {
       setPending(false)
       if (error instanceof ApiError && error.kind === 'rate-limited') {
@@ -70,21 +68,12 @@ export function LoginForm() {
         <h1 className={styles.title}>{t('auth.login.title')}</h1>
         <p className={styles.subtitle}>{t('auth.login.subtitle')}</p>
         <p className={styles.hint}>{t('common.required')}</p>
+        {demoMode && <p className={styles.hint}>{t('legal.testWarning')}</p>}
       </div>
 
       {notice && !failure && (
         <Notice tone="success" icon="circle-check" live="polite">
           {notice}
-        </Notice>
-      )}
-      {failure && (
-        <Notice tone="danger" live="assertive">
-          {failure}
-        </Notice>
-      )}
-      {retryUntil !== null && (
-        <Notice tone={secondsLeft > 0 ? 'danger' : 'neutral'} icon="clock" live="polite">
-          {secondsLeft > 0 ? t('common.rateLimited', { count: secondsLeft }) : t('common.rateLimitedNow')}
         </Notice>
       )}
 
@@ -118,6 +107,16 @@ export function LoginForm() {
       <Button type="submit" fullWidth loading={pending} disabled={secondsLeft > 0}>
         {t('auth.login.submit')}
       </Button>
+      {failure && (
+        <Notice tone="danger" live="assertive">
+          {failure}
+        </Notice>
+      )}
+      {retryUntil !== null && (
+        <Notice tone={secondsLeft > 0 ? 'danger' : 'neutral'} icon="clock" live="polite">
+          {secondsLeft > 0 ? t('common.rateLimited', { count: secondsLeft }) : t('common.rateLimitedNow')}
+        </Notice>
+      )}
       <p className={styles.divider}>{t('common.or')}</p>
       <OidcButton label={t('auth.login.google')} />
       <p className={styles.switchLine}>

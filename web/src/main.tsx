@@ -8,10 +8,11 @@ import '@/styles/reset.css'
 import '@/styles/global.css'
 import { AuthProvider } from '@/features/auth'
 import { ThemeProvider } from '@/theme/ThemeProvider'
+import { demoMode } from './demo'
 import App from './App'
 
 async function enableMocks(): Promise<void> {
-  if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCKS !== 'true') return
+  if (!demoMode) return
   const { worker } = await import('./mocks/browser')
   await worker.start({ onUnhandledFrame: 'bypass' })
 }

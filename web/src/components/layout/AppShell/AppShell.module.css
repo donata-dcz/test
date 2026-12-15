@@ -1,8 +1,17 @@
 @import '@/styles/breakpoints.css';
 
 .shell {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
+  padding-bottom: var(--tab-bar-height);
+}
+
+@media (--tablet) {
+  .shell {
+    padding-bottom: 0;
+  }
 }
 
 .mobileHeader {
@@ -23,11 +32,12 @@
 
 .main {
   display: flex;
+  flex: 1;
   flex-direction: column;
   max-width: calc(var(--page-max-width) + 2 * var(--page-margin));
   margin: 0 auto;
-  padding: var(--space-xs) var(--page-margin)
-    calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-xl));
+  width: 100%;
+  padding: var(--space-xs) var(--page-margin) var(--space-xl);
   outline: none;
 }
 
@@ -42,7 +52,7 @@
 
 @media (--tablet) {
   .main {
-    padding: var(--space-2xl) var(--page-margin) var(--space-4xl);
+    padding: var(--space-2xl) var(--page-margin) var(--space-2xl);
   }
 }
 

@@ -1,13 +1,14 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router'
+import { demoMode } from '@/demo'
 import { ApiError } from '@/api/client'
 import { Button } from '@/components/ui/Button'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { Notice } from '@/components/ui/Notice'
 import { PasswordField, TextField } from '@/components/ui/TextField'
 import { useCountdown } from '@/hooks/useCountdown'
-import { authApi } from '../api'
+import { authApi } from '@/api/auth'
 import { focusFirstInvalid, isEmail, isStrongPassword } from '../validation'
 import { OidcButton } from './OidcButton'
 import { PasswordCriteria } from './PasswordCriteria'
@@ -71,6 +72,7 @@ export function RegisterForm() {
         <h1 className={styles.title}>{t('auth.register.title')}</h1>
         <p className={styles.subtitle}>{t('auth.register.subtitle')}</p>
         <p className={styles.hint}>{t('common.required')}</p>
+        {demoMode && <p className={styles.hint}>{t('legal.testWarning')}</p>}
       </div>
 
       {failure && (
