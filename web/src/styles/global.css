@@ -6,9 +6,12 @@ html {
   font-family: var(--font-sans);
   font-size: 100%;
   line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
 }
 
 body {
+  min-width: 320px;
   min-height: 100vh;
   background: var(--bg-page);
 }
@@ -28,9 +31,12 @@ body {
 
 h1,
 h2,
-h3 {
-  font-family: var(--font-serif);
-  font-weight: var(--font-weight-regular);
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);
 }
@@ -40,6 +46,10 @@ a {
   text-underline-position: from-font;
 }
 
+button {
+  font-family: inherit;
+}
+
 code,
 pre,
 kbd {
@@ -47,8 +57,12 @@ kbd {
 }
 
 :focus-visible {
-  outline: var(--focus-ring-width) solid var(--text-primary);
+  outline: var(--focus-ring-width) solid var(--accent-graphic);
   outline-offset: var(--focus-ring-offset);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-graphic) 20%, transparent);
 }
 
 .visuallyHidden {
@@ -69,9 +83,9 @@ kbd {
   z-index: 100;
   padding: var(--space-xs) var(--space-md);
   background: var(--action-primary);
-  color: var(--text-on-primary);
   border-radius: var(--radius-control);
-  font-weight: var(--font-weight-medium);
+  color: var(--text-on-primary);
+  font-weight: 600;
   transform: translateY(-200%);
 }
 
@@ -82,20 +96,20 @@ kbd {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
 }
 
 @keyframes pop {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.97);
+    transform: translateY(-3px);
   }
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: var(--duration-slow);
+  animation-duration: var(--duration-base);
   animation-timing-function: var(--ease-out);
 }
 

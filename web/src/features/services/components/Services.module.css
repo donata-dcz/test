@@ -16,72 +16,89 @@
   display: none;
 }
 
+/* Service identity */
+
 .serviceIcon {
   display: grid;
   flex-shrink: 0;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  background: var(--surface-avatar);
-  border-radius: var(--radius-card);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
   color: var(--text-primary);
 }
 
 .serviceIconLarge {
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-control);
 }
+
+/* Service grids */
 
 .grid,
 .compactGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
   padding: 0;
   list-style: none;
 }
 
 @media (--desktop) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .compactGrid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .grid > li,
 .compactGrid > li {
   display: flex;
+  min-width: 0;
 }
+
+/* Cards */
 
 .card,
 .compactCard {
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
   background: var(--surface-card);
-  border: var(--border-width) solid var(--border-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .card {
-  padding-top: var(--space-lg);
+  padding-top: var(--space-md);
 }
 
 .compactCard {
-  gap: var(--space-md);
+  gap: var(--space-sm);
   padding: var(--space-md);
+}
+
+
+.card:hover,
+.compactCard:hover {
+  border-color: var(--border-field);
 }
 
 .cardHeader {
   display: flex;
   gap: var(--space-sm);
   align-items: flex-start;
+  min-width: 0;
 }
 
 .card .cardHeader {
-  padding: 0 var(--space-lg);
+  padding: 0 var(--space-md);
 }
 
 .cardHeading {
@@ -93,16 +110,18 @@
 }
 
 .cardTitle {
-  font-size: var(--font-size-card-title);
+  font-size: var(--font-size-md);
+  font-weight: 600;
 }
 
 .compactCard .cardTitle {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-sm);
 }
 
 .cardDescription {
   color: var(--text-secondary);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
 }
 
 .cardBody {
@@ -110,9 +129,9 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-2xs);
-  padding: var(--space-md) var(--space-lg);
-  color: var(--text-soft);
-  font-size: var(--font-size-md);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
 }
 
 .cardActions {
@@ -121,15 +140,15 @@
   gap: var(--space-xs);
   align-items: center;
   margin-top: auto;
-  padding: var(--space-sm) var(--space-lg) var(--space-md);
-  border-top: var(--border-width) solid var(--border-hairline);
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-hairline);
 }
 
 .cardActions > button,
 .compactActions > button,
 .row > button {
   padding-inline: var(--space-sm);
-  font-weight: var(--font-weight-medium);
+  font-weight: 500;
   white-space: normal;
 }
 
@@ -142,10 +161,12 @@
   margin-top: auto;
 }
 
+/* Connected services list */
+
 .rows {
   padding: 0;
   background: var(--surface-card);
-  border: var(--border-width) solid var(--border-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
   list-style: none;
 }
@@ -154,8 +175,9 @@
   display: flex;
   gap: var(--space-sm);
   align-items: center;
+  min-width: 0;
   padding: var(--space-sm) var(--space-md);
-  border-bottom: var(--border-width) solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .row:last-child {
@@ -166,19 +188,22 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: 2px;
   align-items: flex-start;
   min-width: 0;
 }
 
 .rowTitle {
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .rowStatus {
   color: var(--text-secondary);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
+
+/* Access dialog */
 
 .access {
   display: flex;
@@ -201,7 +226,7 @@
 .accessHeading {
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-weight: 600;
   letter-spacing: normal;
 }
 
@@ -217,7 +242,7 @@
   display: flex;
   gap: var(--space-xs);
   align-items: center;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
 }
 
 .accessText {
@@ -230,8 +255,9 @@
 }
 
 .scope {
-  padding: 0.125rem var(--space-xs);
-  background: var(--surface-code);
+  padding: 2px var(--space-xs);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-hairline);
   border-radius: var(--radius-chip);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
@@ -247,10 +273,10 @@
 
 .tag {
   padding: var(--space-2xs) var(--space-xs);
-  background: var(--surface-code);
-  border: var(--border-width) solid var(--border-card);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-control);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
 
 .externalLink {
@@ -260,13 +286,16 @@
   min-height: var(--touch-target);
   margin-right: auto;
   color: var(--accent-text);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
 }
+
+/* Disconnect confirmation */
 
 .pausedList {
   padding: 0;
-  background: var(--surface-code);
-  border-radius: var(--radius-card);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
   list-style: none;
 }
 
@@ -275,8 +304,8 @@
   gap: var(--space-xs);
   align-items: center;
   padding: var(--space-xs) var(--space-md);
-  border-bottom: var(--border-width) solid var(--border-hairline);
-  font-size: var(--font-size-md);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: var(--font-size-sm);
 }
 
 .pausedItem:last-child {
@@ -285,5 +314,20 @@
 
 .willPause {
   color: var(--status-warning);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
+}
+
+@media (width <= 40rem) {
+  .grid,
+  .compactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .row > button {
+    margin-left: auto;
+  }
 }

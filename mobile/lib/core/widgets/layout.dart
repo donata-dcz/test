@@ -12,14 +12,23 @@ class PageHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(text, style: Theme.of(context).textTheme.headlineSmall),
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.headlineSmall,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
-        ?trailing,
+        if (trailing != null) ...[
+          const SizedBox(width: 8),
+          trailing!,
+        ],
       ],
     );
   }
@@ -38,8 +47,10 @@ class SectionLabel extends StatelessWidget {
         padding: const EdgeInsets.only(top: 22, bottom: 8),
         child: Text(
           text.toUpperCase(),
-          style: Theme.of(context).textTheme.labelSmall
-              ?.copyWith(letterSpacing: 0.7),
+          style: Theme.of(context)
+              .textTheme
+              .labelSmall
+              ?.copyWith(letterSpacing: 0.8, fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -55,13 +66,13 @@ class Eyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.only(bottom: 7),
         child: Text(
           text.toUpperCase(),
-          style: areaMono(
-            context,
-            size: 11,
-          ).copyWith(letterSpacing: 1, color: context.tokens.textSecondary),
+          style: areaMono(context, size: 10).copyWith(
+            letterSpacing: 1.1,
+            color: context.tokens.textSecondary,
+          ),
         ),
       ),
     );
@@ -86,7 +97,10 @@ class AreaCard extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(kRadiusCard - 1),
-        child: Material(color: Colors.transparent, child: child),
+        child: Material(
+          color: Colors.transparent,
+          child: child,
+        ),
       ),
     );
   }
@@ -113,8 +127,10 @@ class AreaBrand extends StatelessWidget {
           SizedBox(width: size * 0.4),
           Text(
             'Area',
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(fontSize: size),
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontSize: size,
+              height: 1.1,
+            ),
           ),
         ],
       ),
