@@ -65,3 +65,15 @@ def test_session_with_a_bad_token_has_no_user(client):
     response = client.get("/auth/session", headers={"Authorization": "Bearer not-a-token"})
     assert response.status_code == 200
     assert response.json() == {"user": None}
+
+
+def test_logout_erases_the_session_cookie(client):
+    response = client.post("/auth/logout", cookies={"session": "any-token"})
+    assert response.status_code == 204
+    cookie = response.headers["set-cookie"]
+    assert cookie.startswith('session=""')
+    assert "Max-Age=0" in cookie and "HttpOnly" in cookie and "Secure" in cookie
+
+
+def test_logout_without_a_session_is_not_an_error(client):
+    assert client.post("/auth/logout").status_code == 204

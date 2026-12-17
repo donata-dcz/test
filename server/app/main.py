@@ -10,21 +10,23 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.connectors import build_registry
 from app.db import get_engine, get_sessionmaker
-from app.routers import about, auth, health, services, workflows
+from app.routers import about, auth, connections, health, services, workflows
+from app.runner import Runner
 from app.scheduler import Scheduler
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
-    hooks = None
+    background = []
     if settings.scheduler_enabled:
         scheduler = Scheduler(app.state.registry, get_sessionmaker(), settings.poll_intervals)
-        hooks = asyncio.create_task(scheduler.run())
+        runner = Runner(app.state.registry, get_sessionmaker())
+        background = [asyncio.create_task(scheduler.run()), asyncio.create_task(runner.run())]
     yield
-    if hooks:
-        hooks.cancel()
-        await asyncio.gather(hooks, return_exceptions=True)
+    for task in background:
+        task.cancel()
+    await asyncio.gather(*background, return_exceptions=True)
     await get_engine().dispose()
 
 
@@ -55,6 +57,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(about.router)
     app.include_router(services.router)
+    app.include_router(connections.router)
     app.include_router(auth.router)
     app.include_router(workflows.router)
 

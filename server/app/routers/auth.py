@@ -233,6 +233,15 @@ async def login(login_form: LoginBody, response: Response, database: AsyncSessio
     return login_answer
 
 
+@router.post("/logout", status_code=204)
+async def logout(response: Response) -> None:
+    """Erases the session cookie. Works without a session too, so it can be repeated.
+
+    The mobile app forgets its own token: a token stays valid until it expires.
+    """
+    response.delete_cookie("session", httponly=True, secure=True, samesite="lax")
+
+
 @router.get("/session", response_model=SessionOut)
 async def read_session(request: Request, database: AsyncSession = Depends(get_session)):
     """Who is signed in. Always 200: the web client calls it on every page load."""

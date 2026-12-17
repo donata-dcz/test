@@ -29,23 +29,30 @@
 }
 
 .chip {
-  min-height: 2.25rem;
-  padding: 0 0.875rem;
+  min-height: 2rem;
+  padding: 0 var(--space-sm);
   background: var(--surface-card);
-  border: var(--border-width) solid var(--border-card);
-  border-radius: var(--radius-full);
-  color: var(--text-primary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
   transition:
-    background-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chip:hover {
+  background: var(--surface-panel);
+  color: var(--text-primary);
 }
 
 .chipActive {
-  background: var(--action-primary);
-  border-color: var(--action-primary);
-  color: var(--text-on-primary);
+  background: var(--surface-panel);
+  border-color: var(--accent-graphic);
+  color: var(--text-primary);
 }
 
 .activeFilter {
@@ -54,9 +61,10 @@
   align-items: center;
   align-self: flex-start;
   padding-left: var(--space-sm);
-  background: var(--surface-avatar);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-sm);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-xs);
 }
 
 .runColumn {
@@ -81,8 +89,8 @@ tr:has(.runLink) {
 .runLink {
   color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -93,7 +101,7 @@ tr:has(.runLink) {
 }
 
 tr:has(.runLink):hover {
-  background: var(--surface-code);
+  background: var(--surface-panel);
 }
 
 .failedRow td:first-child {
@@ -101,11 +109,11 @@ tr:has(.runLink):hover {
 }
 
 .failedRow {
-  background: color-mix(in srgb, var(--status-danger-bg) 45%, transparent);
+  background: color-mix(in srgb, var(--status-danger-bg) 35%, transparent);
 }
 
 .strong {
-  font-weight: var(--font-weight-medium);
+  font-weight: 600;
 }
 
 .muted {
@@ -143,7 +151,7 @@ tr:has(.runLink):hover {
 .number {
   color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
 
 .pagination {
@@ -167,7 +175,21 @@ tr:has(.runLink):hover {
   align-items: flex-start;
   padding: var(--space-xl);
   background: var(--surface-card);
-  border: var(--border-width) solid var(--border-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
-  color: var(--text-soft);
+  color: var(--text-secondary);
+}
+
+@media (width <= 40rem) {
+  .filters {
+    align-items: stretch;
+  }
+
+  .chips {
+    gap: var(--space-2xs);
+  }
+
+  .chip {
+    min-height: 2.25rem;
+  }
 }

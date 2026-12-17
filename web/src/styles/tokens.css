@@ -1,82 +1,107 @@
 :root {
   color-scheme: light;
 
-  --bg-page: #f7f4ee;
+  /* Surfaces */
+  --bg-page: #fff;
   --surface-card: #fff;
-  --surface-panel: #14130f;
-  --surface-avatar: #eae5d9;
-  --surface-track: #e8e3d7;
-  --surface-code: #efeadf;
-  --action-primary: #14130f;
-  --text-primary: #14130f;
-  --text-secondary: #4f4a41;
-  --text-soft: #2e2b25;
+  --surface-panel: #f6f8fa;
+  --surface-avatar: #eaedf0;
+  --surface-track: #eaeef2;
+  --surface-code: #f6f8fa;
+
+  /* Actions */
+  --action-primary: #0969da;
   --text-on-primary: #fff;
-  --text-on-panel: #f7f4ee;
-  --text-on-panel-soft: #bdb7aa;
-  --accent-text: #7a5c12;
-  --accent-graphic: #a88332;
-  --status-success: #2f6b4f;
-  --status-success-bg: #e3eee7;
-  --status-danger: #9b2c2c;
-  --status-danger-bg: #f6e6e3;
-  --status-warning: #8a5a0b;
-  --status-warning-bg: #f5ead3;
-  --border-card: #dbd5c8;
-  --border-hairline: #e9e4d9;
-  --border-nav: #d6d0c3;
-  --border-field: #7a7468;
-  --border-divider: #cfc9bc;
-  --overlay-backdrop: rgb(15 14 11 / 55%);
-  --shadow-dialog: 0 16px 48px rgb(0 0 0 / 22%);
-  --font-serif: 'Newsreader', georgia, serif;
+
+  /* Text */
+  --text-primary: #1f2328;
+  --text-secondary: #59636e;
+  --text-soft: #424a53;
+  --text-on-panel: #1f2328;
+  --text-on-panel-soft: #59636e;
+
+  /* Accent and status */
+  --accent-text: #0969da;
+  --accent-graphic: #0969da;
+  --status-success: #1f883d;
+  --status-success-bg: #dafbe1;
+  --status-danger: #cf222e;
+  --status-danger-bg: #ffebe9;
+  --status-warning: #9a6700;
+  --status-warning-bg: #fff8c5;
+
+  /* Borders */
+  --border-card: #d0d7de;
+  --border-hairline: #eaeef2;
+  --border-nav: #d0d7de;
+  --border-field: #8c959f;
+  --border-divider: #d8dee4;
+
+  /* Effects */
+  --overlay-backdrop: rgb(31 35 40 / 45%);
+  --shadow-dialog: 0 8px 24px rgb(31 35 40 / 12%);
+  --shadow-popover: 0 4px 12px rgb(31 35 40 / 10%);
+
+  /* Typography */
+  --font-serif: 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-size-xs: 0.8125rem;
-  --font-size-sm: 0.875rem;
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
   --font-size-md: 0.875rem;
-  --font-size-lg: 0.9375rem;
-  --font-size-card-title: 1.25rem;
-  --font-size-h2: clamp(1.25rem, 1.1rem + 0.5vw, 1.4375rem);
-  --font-size-dialog-title: clamp(1.625rem, 1.5rem + 0.4vw, 2rem);
-  --font-size-auth-title: clamp(2rem, 1.8rem + 0.7vw, 2.5rem);
-  --font-size-h1: clamp(2rem, 1.4rem + 2vw, 3rem);
-  --font-size-hero: 3.5rem;
-  --font-size-display: clamp(5rem, 3.5rem + 5vw, 8rem);
-  --font-size-input: 1rem;
-  --font-size-logo: 1.5rem;
+  --font-size-lg: 1rem;
+  --font-size-card-title: 1.125rem;
+  --font-size-title: 1.125rem;
+  --font-size-h2: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  --font-size-dialog-title: 1.375rem;
+  --font-size-auth-title: clamp(1.5rem, 1.3rem + 0.5vw, 1.875rem);
+  --font-size-h1: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  --font-size-hero: 2.5rem;
+  --font-size-display: 4rem;
+  --font-size-input: 0.875rem;
+  --font-size-logo: 1.25rem;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --line-height-body: 1.5;
   --line-height-heading: 1.25;
-  --letter-spacing-heading: -0.01em;
+  --letter-spacing-heading: -0.02em;
+
+  /* Spacing */
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.125rem;
-  --space-xl: 1.375rem;
+  --space-xl: 1.25rem;
   --space-2xl: 1.5rem;
   --space-3xl: 2rem;
   --space-4xl: 2.5rem;
-  --page-margin: 1.25rem;
-  --page-max-width: 84rem;
-  --block-gap: 1rem;
+  --page-margin: 1.5rem;
+  --page-max-width: 90rem;
+  --block-gap: 1.25rem;
+
+  /* Navigation */
   --nav-height: 3.5rem;
-  --tab-bar-height: 4rem;
+  --tab-bar-height: 3.75rem;
   --touch-target: 2.5rem;
+
+  /* Shape */
   --radius-chip: 4px;
   --radius-badge: 5px;
   --radius-control: 6px;
   --radius-card: 8px;
   --radius-card-lg: 10px;
-  --radius-dialog: 12px;
+  --radius-dialog: 10px;
   --radius-full: 999px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 140ms;
-  --duration-base: 220ms;
-  --duration-slow: 360ms;
-  --shadow-popover: 0 12px 32px rgb(0 0 0 / 16%);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+
+  /* Focus and borders */
   --border-width: 1px;
   --border-width-strong: 2px;
   --focus-ring-width: 2px;
@@ -86,30 +111,33 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-page: #14130f;
-  --surface-card: #1d1b16;
-  --surface-panel: #0c0b09;
-  --surface-avatar: #2a2720;
-  --surface-track: #2e2b24;
-  --surface-code: #26241e;
-  --action-primary: #f3efe6;
-  --text-primary: #f3efe6;
-  --text-secondary: #c4beb0;
-  --text-soft: #ddd7ca;
-  --text-on-primary: #14130f;
-  --text-on-panel: #f3efe6;
-  --text-on-panel-soft: #a39d90;
-  --accent-text: #d4b26a;
-  --accent-graphic: #c9a45c;
-  --status-success: #6fbf97;
-  --status-success-bg: #1c3227;
-  --status-danger: #f08a82;
-  --status-danger-bg: #3a201d;
-  --status-warning: #e0b25c;
-  --status-warning-bg: #342916;
-  --border-card: #38342c;
-  --border-hairline: #2f2c25;
-  --border-nav: #38342c;
-  --border-field: #9a9487;
-  --border-divider: #46423a;
+  --bg-page: #0d1117;
+  --surface-card: #161b22;
+  --surface-panel: #010409;
+  --surface-avatar: #21262d;
+  --surface-track: #21262d;
+  --surface-code: #161b22;
+  --action-primary: #4493f8;
+  --text-on-primary: #fff;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-soft: #c9d1d9;
+  --text-on-panel: #e6edf3;
+  --text-on-panel-soft: #8b949e;
+  --accent-text: #4493f8;
+  --accent-graphic: #4493f8;
+  --status-success: #3fb950;
+  --status-success-bg: #1a3a26;
+  --status-danger: #f85149;
+  --status-danger-bg: #3d1f23;
+  --status-warning: #d29922;
+  --status-warning-bg: #3b2b13;
+  --border-card: #30363d;
+  --border-hairline: #21262d;
+  --border-nav: #30363d;
+  --border-field: #6e7681;
+  --border-divider: #30363d;
+  --overlay-backdrop: rgb(1 4 9 / 65%);
+  --shadow-dialog: 0 8px 24px rgb(0 0 0 / 35%);
+  --shadow-popover: 0 4px 12px rgb(0 0 0 / 25%);
 }

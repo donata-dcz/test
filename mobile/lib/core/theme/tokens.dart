@@ -44,7 +44,7 @@ class AreaTokens extends ThemeExtension<AreaTokens> {
     text: Color(0xFF14130F),
     textSecondary: Color(0xFF4F4A41),
     primary: Color(0xFF14130F),
-    onPrimary: Color(0xFFF7F4EE),
+    onPrimary: Color(0xFFFFFFFF),
     accentText: Color(0xFF7A5C12),
     accentGraphic: Color(0xFFA88332),
     success: Color(0xFF2F6B4F),
@@ -54,7 +54,7 @@ class AreaTokens extends ThemeExtension<AreaTokens> {
     warning: Color(0xFF8A5A0B),
     warningBg: Color(0xFFF5EAD3),
     border: Color(0xFFDBD5C8),
-    controlBorder: Color(0xFF857E6E),
+    controlBorder: Color(0xFF7A7468),
   );
 
   static const dark = AreaTokens(
@@ -73,7 +73,7 @@ class AreaTokens extends ThemeExtension<AreaTokens> {
     warning: Color(0xFFE0B25C),
     warningBg: Color(0xFF342916),
     border: Color(0xFF38342C),
-    controlBorder: Color(0xFF8C8678),
+    controlBorder: Color(0xFF9A9487),
   );
 
   List<(String, Color, Color)> get textPairs => [
