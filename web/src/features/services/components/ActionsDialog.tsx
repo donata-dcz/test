@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { serviceIcon } from '../serviceIcons'
 import type { CatalogItem, CatalogService } from '../types'
@@ -32,14 +32,9 @@ export function ActionsDialog({ service, onClose }: { service: CatalogService | 
       icon={service && serviceIcon(service.name)}
       title={service?.title ?? ''}
       actions={
-        <>
-          <Button variant="secondary" onClick={onClose}>
-            {t('common.close')}
-          </Button>
-          <ButtonLink to="/workflows/new" icon="plus">
-            {t('services.actionsDialog.create')}
-          </ButtonLink>
-        </>
+        <Button variant="secondary" onClick={onClose}>
+          {t('common.close')}
+        </Button>
       }
     >
       {service && (

@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
-import { ButtonLink } from '@/components/ui/Button'
 import { Logo } from '@/components/ui/Logo'
 import { cx } from '@/utils/cx'
 import { AccountAvatar, type AccountMenuProps } from './AccountAvatar'
@@ -26,16 +25,6 @@ export function AppNavBar({ account }: { account: AccountMenuProps }) {
         </ul>
       </nav>
       <div className={styles.actions}>
-        <ButtonLink to="/workflows/new" icon="plus" className={styles.createFull}>
-          {t('nav.createWorkflow')}
-        </ButtonLink>
-        <ButtonLink
-          to="/workflows/new"
-          icon="plus"
-          iconOnly
-          aria-label={t('nav.createWorkflow')}
-          className={styles.createIcon}
-        />
         <AccountAvatar {...account} />
       </div>
     </header>

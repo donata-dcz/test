@@ -84,7 +84,6 @@
   padding: var(--space-md);
 }
 
-
 .card:hover,
 .compactCard:hover {
   border-color: var(--border-field);

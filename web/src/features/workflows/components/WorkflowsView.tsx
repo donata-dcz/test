@@ -67,10 +67,23 @@ export function WorkflowsView() {
 
   const header = (description?: ReactNode, aside?: ReactNode) => (
     <>
-      <PageHeader title={t('workflows.title')} description={description} aside={aside} />
+      <PageHeader
+        title={t('workflows.title')}
+        description={description}
+        aside={
+          isTablet && (
+            <>
+              {aside}
+              <ButtonLink to="/workflows/new" icon="plus">
+                {t('workflows.new')}
+              </ButtonLink>
+            </>
+          )
+        }
+      />
       {!isTablet && (
         <ButtonLink to="/workflows/new" icon="plus" fullWidth>
-          {t('nav.createWorkflow')}
+          {t('workflows.new')}
         </ButtonLink>
       )}
     </>

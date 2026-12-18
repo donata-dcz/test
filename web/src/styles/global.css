@@ -82,7 +82,7 @@ kbd {
   left: var(--space-xs);
   z-index: 100;
   padding: var(--space-xs) var(--space-md);
-  background: var(--action-primary);
+  background: var(--accent-graphic);
   border-radius: var(--radius-control);
   color: var(--text-on-primary);
   font-weight: 600;

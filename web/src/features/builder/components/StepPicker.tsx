@@ -9,83 +9,111 @@ import type { CatalogItem, CatalogService } from '@/features/services/types'
 import styles from './Builder.module.css'
 
 interface StepPickerProps {
-  /** `trigger` offers the Actions of the services, `reaction` their REActions. */
+  open: boolean
   mode: 'trigger' | 'reaction'
-  /** Services the user can use now (no account needed, or connected). */
   services: CatalogService[]
-  /** Every service of the catalogue, to tell when some are missing from the grid. */
-  total: number
-  onPick: (service: CatalogService, item: CatalogItem) => void
+  catalog: CatalogService[]
+  canAddCondition: boolean
   onClose: () => void
+  onPick: (service: CatalogService, item: CatalogItem) => void
+  onAddCondition: () => void
 }
 
-/**
- * Two small steps, one choice each: the service (a grid of icons), then what it
- * does (a short list). Nothing else is on screen, so the next step is obvious.
- */
-export function StepPicker({ mode, services, total, onPick, onClose }: StepPickerProps) {
+export function StepPicker({
+  open,
+  mode,
+  services,
+  catalog,
+  canAddCondition,
+  onClose,
+  onPick,
+  onAddCondition,
+}: StepPickerProps) {
   const { t } = useTranslation()
   const [serviceName, setServiceName] = useState<string | null>(null)
   const kind = mode === 'trigger' ? 'actions' : 'reactions'
-  const offered = services.filter((service) => service[kind].length > 0)
-  const service = offered.find((entry) => entry.name === serviceName)
+  const available = services.filter((service) => service[kind].length > 0)
+  const service = available.find((entry) => entry.name === serviceName)
+
+  const close = () => {
+    setServiceName(null)
+    onClose()
+  }
 
   return (
     <Dialog
-      open
-      onClose={onClose}
-      title={
-        service
-          ? t(mode === 'trigger' ? 'builder.picker.eventTitle' : 'builder.picker.taskTitle', { service: service.title })
-          : t(mode === 'trigger' ? 'builder.picker.triggerTitle' : 'builder.picker.reactionTitle')
-      }
+      open={open}
+      onClose={close}
+      title={service ? service.title : t(mode === 'trigger' ? 'builder.picker.ifWhich' : 'builder.picker.thenWhich')}
       actions={
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" onClick={close}>
           {t('common.cancel')}
         </Button>
       }
     >
-      {service ? (
-        <div className={styles.pickerStep}>
-          <button type="button" className={styles.pickerBack} onClick={() => setServiceName(null)}>
-            {t('builder.picker.back')}
-          </button>
-          <ul className={styles.pickerList}>
-            {service[kind].map((item) => (
-              <li key={item.name}>
-                <button type="button" className={styles.pickerItem} onClick={() => onPick(service, item)}>
-                  <span className={styles.pickerItemName}>{item.description}</span>
-                  <Icon name="chevron-right" size={18} className={styles.catalogChevron} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className={styles.pickerStep}>
-          {offered.length > 0 ? (
-            <ul className={styles.pickerGrid}>
-              {offered.map((entry) => (
-                <li key={entry.name}>
-                  <button type="button" className={styles.pickerService} onClick={() => setServiceName(entry.name)}>
-                    <span className={styles.pickerTile} aria-hidden="true">
-                      <Icon name={serviceIcon(entry.name)} size={24} />
-                    </span>
-                    <span className={styles.pickerServiceName}>{entry.title}</span>
+      <div className={styles.picker}>
+        {service ? (
+          <>
+            <Button variant="ghost" icon="arrow-left" onClick={() => setServiceName(null)}>
+              {t('common.back')}
+            </Button>
+            <ul className={styles.pickerList}>
+              {service[kind].map((item) => (
+                <li key={item.name}>
+                  <button
+                    type="button"
+                    className={styles.pickerItem}
+                    onClick={() => {
+                      setServiceName(null)
+                      onPick(service, item)
+                    }}
+                  >
+                    <Icon name={serviceIcon(service.name)} size={20} />
+                    {item.description}
                   </button>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className={styles.columnText}>{t('builder.picker.none')}</p>
-          )}
-          {offered.length < total && (
-            <Link to="/services" className={styles.connectMore}>
-              {t('builder.catalog.connectMore')}
-            </Link>
-          )}
-        </div>
-      )}
+          </>
+        ) : (
+          <>
+            <ul className={styles.bubbles}>
+              {available.map((entry) => (
+                <li key={entry.name}>
+                  <button type="button" className={styles.bubble} onClick={() => setServiceName(entry.name)}>
+                    <span className={styles.tile} aria-hidden="true">
+                      <Icon name={serviceIcon(entry.name)} size={24} />
+                    </span>
+                    <b>{entry.title}</b>
+                  </button>
+                </li>
+              ))}
+              {mode === 'reaction' && canAddCondition && (
+                <li>
+                  <button
+                    type="button"
+                    className={styles.bubble}
+                    onClick={() => {
+                      close()
+                      onAddCondition()
+                    }}
+                  >
+                    <span className={styles.tile} aria-hidden="true">
+                      <Icon name="arrows-split-2" size={24} />
+                    </span>
+                    <b>{t('builder.catalog.conditionService')}</b>
+                  </button>
+                </li>
+              )}
+            </ul>
+            {services.length < catalog.length && (
+              <Link to="/services" className={styles.connectMore}>
+                {t('builder.catalog.connectMore')}
+              </Link>
+            )}
+          </>
+        )}
+      </div>
     </Dialog>
   )
 }

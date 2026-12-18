@@ -202,12 +202,27 @@
     "trackers": "Read the CNIL guidance on trackers (in French)"
   },
   "auth": {
+    "panel": {
+      "login": {
+        "title": "Your services work together.",
+        "text": "An event in one service triggers actions in the others, even when you are offline."
+      },
+      "forgot": {
+        "title": "We will send you a link.",
+        "text": "For your security, the link works only once and expires after 30 minutes."
+      },
+      "reset": {
+        "title": "A fresh start.",
+        "text": "After this change, your other open sessions will be signed out."
+      }
+    },
     "email": "Email",
     "password": "Password",
     "username": "Username",
     "confirmPassword": "Confirm the password",
     "login": {
       "title": "Sign in",
+      "subtitle": "Get back to your workflows and their history.",
       "remember": "Keep me signed in",
       "forgot": "Forgot your password?",
       "submit": "Sign in",
@@ -377,7 +392,8 @@
     "runsThisWeek_one": "run this week",
     "runsThisWeek_other": "runs this week",
     "failures24h_one": "failure in 24 h",
-    "failures24h_other": "failures in 24 h"
+    "failures24h_other": "failures in 24 h",
+    "new": "New workflow"
   },
   "services": {
     "title": "Services",
@@ -475,54 +491,33 @@
     "needTrigger": "Choose a trigger.",
     "needReaction": "Add at least one reaction.",
     "notFound": "This workflow does not exist or was deleted.",
-    "stepper": {
-      "label": "Building steps",
-      "trigger": "Trigger",
-      "reactions": "Reactions",
-      "condition": "Condition, optional",
-      "current": "(current step)"
-    },
     "catalog": {
       "chooseTrigger": "Choose a trigger",
-      "chooseTriggerText": "The event that starts the workflow. Only connected services are offered.",
-      "filterTriggers": "Filter the triggers",
-      "addStep": "Add a step",
-      "filterActions": "Filter the actions",
-      "reactions": "Reactions",
+      "addStep": "Add an action",
+      "filter": "Search a service or an action",
       "logic": "Logic",
       "condition": "Split into two branches",
       "conditionService": "Condition",
-      "addTo": {
-        "main": "Added after the reactions",
-        "if_true": "Added to the “If true” branch",
-        "if_false": "Added to the “If false” branch"
-      },
-      "noResult": "No action matches “{{query}}”.",
+      "noResult": "No result for “{{query}}”.",
       "empty": "No connected service offers this step.",
-      "connectMore": "Connect other services",
-      "loaded": "Catalogue loaded from /about.json: {{services}} services, {{items}} actions and reactions."
+      "connectMore": "Connect more services"
     },
     "chain": {
       "label": "Workflow steps",
       "condition": "Condition",
-      "chooseTitle": "Choose a trigger",
-      "chooseText": "Select an event in the list on the left. It will show here, then you can add reactions below it.",
-      "reactionsHere": "Reactions will be added here",
       "ifTrue": "If true",
       "ifFalse": "If false",
-      "addHere": "Add a reaction here",
-      "addHereSelected": "Reactions are added here",
-      "branchEnd": "End of the branch",
       "editPrefix": "Edit the step",
       "errors": "has errors",
-      "kind": {
-        "trigger": "If",
-        "reaction": "Then",
-        "condition": "Condition"
-      },
-      "chooseTrigger": "Choose a trigger",
-      "addReaction": "Add a reaction",
-      "addCondition": "Add a condition"
+      "if": "If",
+      "then": "Then",
+      "yes": "Yes",
+      "no": "No",
+      "add": {
+        "main": "Add an action",
+        "if_true": "Add an action if yes",
+        "if_false": "Add an action if no"
+      }
     },
     "operators": {
       "equals": "equals",
@@ -531,7 +526,7 @@
       "not_contains": "does not contain"
     },
     "inspector": {
-      "timerMinutes": "Enter a number of minutes (1 or more)",
+      "timerHour": "Enter a value between 0 and 23",
       "label": "Step settings",
       "close": "Close the step settings",
       "triggerOf": "{{service}}, trigger",
@@ -564,15 +559,11 @@
       "fromTrigger": "Trigger {{service}}"
     },
     "info": {
-      "title": "Details",
+      "title": "Description",
       "name": "Workflow name",
-      "nameHelp": "Shown in My workflows and in the history.",
+      "namePlaceholder": "E.g. Tell the team about a release",
       "description": "Description, optional",
-      "descriptionPlaceholder": "Add a sentence for your colleagues",
-      "howTitle": "How a workflow is built",
-      "how1": "A single trigger, always first.",
-      "how2": "As many reactions as needed, run in order.",
-      "how3": "At most one condition, with two branches that end the workflow."
+      "descriptionPlaceholder": "Add a sentence for your colleagues"
     },
     "readOnly": {
       "back": "My workflows",
@@ -597,12 +588,8 @@
       "confirm": "Leave without saving"
     },
     "picker": {
-      "triggerTitle": "If… which service?",
-      "reactionTitle": "Then… which service?",
-      "eventTitle": "{{service}}: which event?",
-      "taskTitle": "{{service}}: what to do?",
-      "back": "Back",
-      "none": "No service available."
+      "ifWhich": "If… which service?",
+      "thenWhich": "Then… which service?"
     }
   },
   "history": {

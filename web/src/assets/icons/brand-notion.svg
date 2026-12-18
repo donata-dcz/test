@@ -1,8 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="icon/brand-notion">
-<path id="Vector" d="M11 17.5V11H11.5L15.5 17H16V10.5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#14130F"/>
-<path id="Vector_2" d="M19.077 20.071L7.547 20.958C7.37939 20.9708 7.21125 20.9411 7.05814 20.8717C6.90503 20.8023 6.77188 20.6955 6.671 20.561L4.2 17.267C4.07018 17.0939 4 16.8834 4 16.667V5.926C4.00001 5.67412 4.09507 5.43152 4.26618 5.24668C4.4373 5.06185 4.67187 4.94839 4.923 4.929L16.312 4.053C16.7577 4.01887 17.202 4.13505 17.574 4.383L19.109 5.406C19.383 5.58858 19.6077 5.836 19.7631 6.12628C19.9186 6.41656 19.9999 6.74072 20 7.07V19.074C20 19.3259 19.9049 19.5685 19.7338 19.7533C19.5627 19.9382 19.3281 20.0516 19.077 20.071Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#14130F"/>
-<path id="Vector_3" d="M4.5 5.5L7 8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#14130F"/>
-<path id="Vector_4" d="M20 7L7 8V20.5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#14130F"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
