@@ -7,7 +7,7 @@ export function ForgotPasswordPage() {
   const { t } = useTranslation()
   useDocumentTitle(t('auth.forgot.title'))
   return (
-    <AuthLayout tagline={t('auth.panel.forgot.title')} taglineText={t('auth.panel.forgot.text')}>
+    <AuthLayout>
       <ForgotPasswordForm />
     </AuthLayout>
   )

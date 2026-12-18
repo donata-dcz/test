@@ -66,7 +66,6 @@ export function LoginForm() {
     <form ref={formRef} className={styles.form} noValidate onSubmit={(event) => void onSubmit(event)}>
       <div className={styles.header}>
         <h1 className={styles.title}>{t('auth.login.title')}</h1>
-        <p className={styles.subtitle}>{t('auth.login.subtitle')}</p>
         <p className={styles.hint}>{t('common.required')}</p>
         {demoMode && <p className={styles.hint}>{t('legal.testWarning')}</p>}
       </div>

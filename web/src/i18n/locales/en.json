@@ -202,27 +202,12 @@
     "trackers": "Read the CNIL guidance on trackers (in French)"
   },
   "auth": {
-    "panel": {
-      "login": {
-        "title": "Your services work together.",
-        "text": "An event in one service triggers actions in the others, even when you are offline."
-      },
-      "forgot": {
-        "title": "We will send you a link.",
-        "text": "For your security, the link works only once and expires after 30 minutes."
-      },
-      "reset": {
-        "title": "A fresh start.",
-        "text": "After this change, your other open sessions will be signed out."
-      }
-    },
     "email": "Email",
     "password": "Password",
     "username": "Username",
     "confirmPassword": "Confirm the password",
     "login": {
       "title": "Sign in",
-      "subtitle": "Get back to your workflows and their history.",
       "remember": "Keep me signed in",
       "forgot": "Forgot your password?",
       "submit": "Sign in",
@@ -531,10 +516,13 @@
       "editPrefix": "Edit the step",
       "errors": "has errors",
       "kind": {
-        "trigger": "Trigger",
-        "reaction": "Reaction",
+        "trigger": "If",
+        "reaction": "Then",
         "condition": "Condition"
-      }
+      },
+      "chooseTrigger": "Choose a trigger",
+      "addReaction": "Add a reaction",
+      "addCondition": "Add a condition"
     },
     "operators": {
       "equals": "equals",
@@ -607,6 +595,14 @@
       "text": "Some changes are not saved. They will be lost if you leave the builder.",
       "stay": "Stay",
       "confirm": "Leave without saving"
+    },
+    "picker": {
+      "triggerTitle": "If… which service?",
+      "reactionTitle": "Then… which service?",
+      "eventTitle": "{{service}}: which event?",
+      "taskTitle": "{{service}}: what to do?",
+      "back": "Back",
+      "none": "No service available."
     }
   },
   "history": {

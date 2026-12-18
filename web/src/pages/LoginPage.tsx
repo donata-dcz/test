@@ -7,7 +7,7 @@ export function LoginPage() {
   const { t } = useTranslation()
   useDocumentTitle(t('auth.login.title'))
   return (
-    <AuthLayout tagline={t('auth.panel.login.title')} taglineText={t('auth.panel.login.text')} cookieNotice>
+    <AuthLayout cookieNotice>
       <LoginForm />
     </AuthLayout>
   )

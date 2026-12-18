@@ -202,27 +202,12 @@
     "trackers": "Consulter les règles de la CNIL sur les traceurs"
   },
   "auth": {
-    "panel": {
-      "login": {
-        "title": "Vos services travaillent ensemble.",
-        "text": "Un évènement dans un service déclenche des actions dans les autres, même quand vous n'êtes pas connecté."
-      },
-      "forgot": {
-        "title": "On vous renvoie un lien.",
-        "text": "Pour votre sécurité, le lien ne fonctionne qu'une fois et expire au bout de 30 minutes."
-      },
-      "reset": {
-        "title": "Un nouveau départ.",
-        "text": "Après ce changement, vos autres sessions ouvertes seront déconnectées."
-      }
-    },
     "email": "Email",
     "password": "Mot de passe",
     "username": "Nom d'utilisateur",
     "confirmPassword": "Confirmer le mot de passe",
     "login": {
       "title": "Connexion",
-      "subtitle": "Retrouvez vos workflows et leur historique.",
       "remember": "Rester connecté",
       "forgot": "Mot de passe oublié ?",
       "submit": "Se connecter",
@@ -531,10 +516,13 @@
       "editPrefix": "Modifier l'étape",
       "errors": "contient des erreurs",
       "kind": {
-        "trigger": "Déclencheur",
-        "reaction": "Réaction",
+        "trigger": "Si",
+        "reaction": "Alors",
         "condition": "Condition"
-      }
+      },
+      "chooseTrigger": "Choisir un déclencheur",
+      "addReaction": "Ajouter une réaction",
+      "addCondition": "Ajouter une condition"
     },
     "operators": {
       "equals": "est égal à",
@@ -607,6 +595,14 @@
       "text": "Des modifications ne sont pas enregistrées. Elles seront perdues si vous quittez le builder.",
       "stay": "Rester",
       "confirm": "Quitter sans enregistrer"
+    },
+    "picker": {
+      "triggerTitle": "Si… quel service ?",
+      "reactionTitle": "Alors… quel service ?",
+      "eventTitle": "{{service}} : quel évènement ?",
+      "taskTitle": "{{service}} : que faire ?",
+      "back": "Retour",
+      "none": "Aucun service disponible."
     }
   },
   "history": {

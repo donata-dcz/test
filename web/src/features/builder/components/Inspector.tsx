@@ -179,7 +179,9 @@ export function StepInspector({
           ...common,
           value: step.params[field.name] ?? '',
           placeholder:
-            step.service === 'timer' && field.name === 'every_minutes' ? t('builder.inspector.timerMinutes') : field.placeholder,
+            step.service === 'timer' && field.name === 'every_minutes'
+              ? t('builder.inspector.timerMinutes')
+              : field.placeholder,
           onFocus: () => setLastField(field.name),
         }
         return field.type === 'textarea' ? (
@@ -308,14 +310,12 @@ export function ConditionInspector({ state, catalog, errors, onField, onRemove, 
 }
 
 interface InfoPanelProps {
-  inDialog?: boolean
-  name: string
+  inDialog: boolean
   description: string
-  nameError?: string
-  onChange: (field: 'name' | 'description', value: string) => void
+  onChange: (field: 'description', value: string) => void
 }
 
-export function InfoPanel({ inDialog, name, description, nameError, onChange }: InfoPanelProps) {
+export function InfoPanel({ inDialog, description, onChange }: InfoPanelProps) {
   const { t } = useTranslation()
   return (
     <div className={styles.inspectorBody}>
@@ -325,31 +325,12 @@ export function InfoPanel({ inDialog, name, description, nameError, onChange }: 
         </h2>
       )}
       <TextField
-        label={t('builder.info.name')}
-        name="name"
-        required
-        value={name}
-        help={t('builder.info.nameHelp')}
-        error={nameError}
-        onChange={(event) => onChange('name', event.target.value)}
-      />
-      <TextField
         label={t('builder.info.description')}
         name="description"
         value={description}
         placeholder={t('builder.info.descriptionPlaceholder')}
         onChange={(event) => onChange('description', event.target.value)}
       />
-      <section className={styles.keys} aria-labelledby="how-title">
-        <h3 id="how-title" className={styles.keysTitle}>
-          {t('builder.info.howTitle')}
-        </h3>
-        <ul className={styles.howList}>
-          <li>{t('builder.info.how1')}</li>
-          <li>{t('builder.info.how2')}</li>
-          <li>{t('builder.info.how3')}</li>
-        </ul>
-      </section>
     </div>
   )
 }

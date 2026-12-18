@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -7,11 +7,20 @@ import { db } from '@/mocks/db'
 import { renderApp } from '@/testing/renderApp'
 import { server } from '@/testing/server'
 
+const pick = async (kind: 'trigger' | 'reaction', service: string, item: RegExp) => {
+  await userEvent.click(
+    screen.getByRole('button', { name: kind === 'trigger' ? /Choisir un déclencheur/ : /Ajouter une réaction/ }),
+  )
+  const dialog = await screen.findByRole('dialog')
+  await userEvent.click(within(dialog).getByRole('button', { name: service }))
+  await userEvent.click(within(dialog).getByRole('button', { name: item }))
+}
+
 const buildRssToNotion = async (name: string) => {
   await userEvent.type(await screen.findByRole('textbox', { name: 'Nom du workflow' }, { timeout: 5000 }), name)
-  await userEvent.click(screen.getByRole('button', { name: /Nouvel article publié/ }))
+  await pick('trigger', 'RSS et HTTP', /Nouvel article publié/)
   await userEvent.type(screen.getByRole('textbox', { name: 'Adresse du flux' }), 'https://blog.area.dev/rss')
-  await userEvent.click(screen.getByRole('button', { name: /Créer une page/ }))
+  await pick('reaction', 'Notion', /Créer une page/)
   await userEvent.type(screen.getByRole('textbox', { name: 'Base' }), 'Veille')
   await userEvent.click(screen.getByRole('textbox', { name: 'Titre de la page' }))
   await userEvent.click(screen.getByRole('button', { name: 'Insérer trigger.title' }))
