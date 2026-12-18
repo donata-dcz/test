@@ -47,8 +47,8 @@
 }
 
 .on .track {
-  background: var(--action-primary);
-  border-color: var(--action-primary);
+  background: var(--accent-graphic);
+  border-color: var(--accent-graphic);
 }
 
 .on .knob {

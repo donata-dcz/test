@@ -16,9 +16,7 @@ export function MobileTabBar() {
             <NavLink
               to={item.to}
               aria-label={t(item.label)}
-              className={({ isActive }) =>
-                cx(styles.tab, isActive && styles.active)
-              }
+              className={({ isActive }) => cx(styles.tab, isActive && styles.active)}
             >
               <Icon name={item.icon} size={21} />
               <span className={styles.label}>{t(item.shortLabel)}</span>

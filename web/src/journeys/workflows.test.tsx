@@ -7,20 +7,15 @@ import { db } from '@/mocks/db'
 import { renderApp } from '@/testing/renderApp'
 import { server } from '@/testing/server'
 
-const pick = async (kind: 'trigger' | 'reaction', service: string, item: RegExp) => {
-  await userEvent.click(
-    screen.getByRole('button', { name: kind === 'trigger' ? /Choisir un déclencheur/ : /Ajouter une réaction/ }),
-  )
-  const dialog = await screen.findByRole('dialog')
-  await userEvent.click(within(dialog).getByRole('button', { name: service }))
-  await userEvent.click(within(dialog).getByRole('button', { name: item }))
-}
-
 const buildRssToNotion = async (name: string) => {
   await userEvent.type(await screen.findByRole('textbox', { name: 'Nom du workflow' }, { timeout: 5000 }), name)
-  await pick('trigger', 'RSS et HTTP', /Nouvel article publié/)
+  await userEvent.click(screen.getByRole('button', { name: 'Choisir un déclencheur' }))
+  await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'RSS et HTTP' }))
+  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Nouvel article publié/ }))
   await userEvent.type(screen.getByRole('textbox', { name: 'Adresse du flux' }), 'https://blog.area.dev/rss')
-  await pick('reaction', 'Notion', /Créer une page/)
+  await userEvent.click(screen.getByRole('button', { name: 'Ajouter une action' }))
+  await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Notion' }))
+  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Créer une page/ }))
   await userEvent.type(screen.getByRole('textbox', { name: 'Base' }), 'Veille')
   await userEvent.click(screen.getByRole('textbox', { name: 'Titre de la page' }))
   await userEvent.click(screen.getByRole('button', { name: 'Insérer trigger.title' }))
@@ -31,7 +26,7 @@ describe('Workflow and service journeys', () => {
 
   it('creates a workflow, finds it in the list, then disables it', async () => {
     const { router } = renderApp('/workflows', { signedIn: true })
-    await userEvent.click(await screen.findByRole('link', { name: 'Créer un workflow' }))
+    await userEvent.click(await screen.findByRole('link', { name: 'Nouveau workflow' }))
     await buildRssToNotion('Veille vers Notion')
     await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
 

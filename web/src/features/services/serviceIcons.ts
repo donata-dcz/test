@@ -1,16 +1,17 @@
 import type { IconName } from '@/components/ui/Icon'
 
 const ICONS: Record<string, IconName> = {
-  github: 'brand-github',
-  google: 'brand-google',
+  github: 'git-branch',
+  google: 'mail',
   gmail: 'mail',
-  drive: 'cloud',
+  drive: 'file-text',
   calendar: 'calendar',
-  discord: 'brand-discord',
-  slack: 'brand-slack',
-  notion: 'brand-notion',
+  discord: 'message-square',
+  slack: 'message-square',
+  notion: 'file-text',
   rss: 'rss',
-  timer: 'clock',
+  timer: 'timer',
+  http: 'globe',
 }
 
 export function serviceIcon(service: string): IconName {

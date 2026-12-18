@@ -202,12 +202,27 @@
     "trackers": "Consulter les règles de la CNIL sur les traceurs"
   },
   "auth": {
+    "panel": {
+      "login": {
+        "title": "Vos services travaillent ensemble.",
+        "text": "Un évènement dans un service déclenche des actions dans les autres, même quand vous n'êtes pas connecté."
+      },
+      "forgot": {
+        "title": "On vous renvoie un lien.",
+        "text": "Pour votre sécurité, le lien ne fonctionne qu'une fois et expire au bout de 30 minutes."
+      },
+      "reset": {
+        "title": "Un nouveau départ.",
+        "text": "Après ce changement, vos autres sessions ouvertes seront déconnectées."
+      }
+    },
     "email": "Email",
     "password": "Mot de passe",
     "username": "Nom d'utilisateur",
     "confirmPassword": "Confirmer le mot de passe",
     "login": {
       "title": "Connexion",
+      "subtitle": "Retrouvez vos workflows et leur historique.",
       "remember": "Rester connecté",
       "forgot": "Mot de passe oublié ?",
       "submit": "Se connecter",
@@ -377,7 +392,8 @@
     "runsThisWeek_one": "exécution cette semaine",
     "runsThisWeek_other": "exécutions cette semaine",
     "failures24h_one": "échec sur 24 h",
-    "failures24h_other": "échecs sur 24 h"
+    "failures24h_other": "échecs sur 24 h",
+    "new": "Nouveau workflow"
   },
   "services": {
     "title": "Services",
@@ -475,54 +491,33 @@
     "needTrigger": "Choisissez un déclencheur.",
     "needReaction": "Ajoutez au moins une réaction.",
     "notFound": "Ce workflow n'existe pas ou a été supprimé.",
-    "stepper": {
-      "label": "Étapes de construction",
-      "trigger": "Déclencheur",
-      "reactions": "Réactions",
-      "condition": "Condition, facultative",
-      "current": "(étape en cours)"
-    },
     "catalog": {
       "chooseTrigger": "Choisir un déclencheur",
-      "chooseTriggerText": "L'évènement qui lance le workflow. Seuls les services connectés sont proposés.",
-      "filterTriggers": "Filtrer les déclencheurs",
-      "addStep": "Ajouter une étape",
-      "filterActions": "Filtrer les actions",
-      "reactions": "Réactions",
+      "addStep": "Ajouter une action",
+      "filter": "Rechercher un service ou une action",
       "logic": "Logique",
       "condition": "Séparer en deux branches",
       "conditionService": "Condition",
-      "addTo": {
-        "main": "Ajout à la suite des réactions",
-        "if_true": "Ajout dans la branche « Si vrai »",
-        "if_false": "Ajout dans la branche « Si faux »"
-      },
-      "noResult": "Aucune action ne correspond à « {{query}} ».",
+      "noResult": "Aucun résultat pour « {{query}} ».",
       "empty": "Aucun service connecté ne propose cette étape.",
-      "connectMore": "Connecter d'autres services",
-      "loaded": "Catalogue chargé depuis /about.json : {{services}} services, {{items}} actions et réactions."
+      "connectMore": "Connecter d'autres services"
     },
     "chain": {
       "label": "Étapes du workflow",
       "condition": "Condition",
-      "chooseTitle": "Choisissez un déclencheur",
-      "chooseText": "Sélectionnez un évènement dans la liste de gauche. Il apparaîtra ici, puis vous pourrez ajouter des réactions en dessous.",
-      "reactionsHere": "Les réactions s'ajouteront ici",
       "ifTrue": "Si vrai",
       "ifFalse": "Si faux",
-      "addHere": "Ajouter une réaction ici",
-      "addHereSelected": "Les réactions s'ajoutent ici",
-      "branchEnd": "Fin de la branche",
       "editPrefix": "Modifier l'étape",
       "errors": "contient des erreurs",
-      "kind": {
-        "trigger": "Si",
-        "reaction": "Alors",
-        "condition": "Condition"
-      },
-      "chooseTrigger": "Choisir un déclencheur",
-      "addReaction": "Ajouter une réaction",
-      "addCondition": "Ajouter une condition"
+      "if": "Si",
+      "then": "Alors",
+      "yes": "Oui",
+      "no": "Non",
+      "add": {
+        "main": "Ajouter une action",
+        "if_true": "Ajouter une action si oui",
+        "if_false": "Ajouter une action si non"
+      }
     },
     "operators": {
       "equals": "est égal à",
@@ -531,7 +526,7 @@
       "not_contains": "ne contient pas"
     },
     "inspector": {
-      "timerMinutes": "Saisissez un nombre de minutes (1 au minimum)",
+      "timerHour": "Veuillez saisir une valeur entre 0 et 23",
       "label": "Réglages de l'étape",
       "close": "Fermer les réglages de l'étape",
       "triggerOf": "{{service}}, déclencheur",
@@ -564,15 +559,11 @@
       "fromTrigger": "Déclencheur {{service}}"
     },
     "info": {
-      "title": "Informations",
+      "title": "Description",
       "name": "Nom du workflow",
-      "nameHelp": "Visible dans Mes workflows et dans l'historique.",
+      "namePlaceholder": "Ex. : Prévenir l'équipe d'une release",
       "description": "Description, facultative",
-      "descriptionPlaceholder": "Ajoutez une phrase pour vos collègues",
-      "howTitle": "Comment se construit un workflow",
-      "how1": "Un seul déclencheur, toujours en premier.",
-      "how2": "Autant de réactions que nécessaire, exécutées dans l'ordre.",
-      "how3": "Au plus une condition, avec deux branches qui terminent le workflow."
+      "descriptionPlaceholder": "Ajoutez une phrase pour vos collègues"
     },
     "readOnly": {
       "back": "Mes workflows",
@@ -597,12 +588,8 @@
       "confirm": "Quitter sans enregistrer"
     },
     "picker": {
-      "triggerTitle": "Si… quel service ?",
-      "reactionTitle": "Alors… quel service ?",
-      "eventTitle": "{{service}} : quel évènement ?",
-      "taskTitle": "{{service}} : que faire ?",
-      "back": "Retour",
-      "none": "Aucun service disponible."
+      "ifWhich": "Si… quel service ?",
+      "thenWhich": "Alors… quel service ?"
     }
   },
   "history": {

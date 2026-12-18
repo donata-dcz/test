@@ -179,9 +179,7 @@ export function StepInspector({
           ...common,
           value: step.params[field.name] ?? '',
           placeholder:
-            step.service === 'timer' && field.name === 'every_minutes'
-              ? t('builder.inspector.timerMinutes')
-              : field.placeholder,
+            step.service === 'timer' && field.name === 'hour' ? t('builder.inspector.timerHour') : field.placeholder,
           onFocus: () => setLastField(field.name),
         }
         return field.type === 'textarea' ? (
@@ -310,7 +308,7 @@ export function ConditionInspector({ state, catalog, errors, onField, onRemove, 
 }
 
 interface InfoPanelProps {
-  inDialog: boolean
+  inDialog?: boolean
   description: string
   onChange: (field: 'description', value: string) => void
 }

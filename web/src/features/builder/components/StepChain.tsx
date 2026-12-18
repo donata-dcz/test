@@ -12,125 +12,76 @@ interface StepChainProps {
   catalog: CatalogService[]
   errors: BuilderErrors
   onSelect: (id: string) => void
-  /** Open the picker to add a reaction in this list. */
   onAdd: (target: Target) => void
-  onAddCondition: () => void
-  /** Open the picker to choose the trigger. */
-  onChooseTrigger: () => void
 }
 
-type Kind = 'trigger' | 'reaction' | 'condition'
+const filled = (params: Record<string, string>) => Object.values(params).filter((value) => value.trim())
 
-const summaryOf = (params: Record<string, string>) => Object.values(params).filter((value) => value.trim())
-
-/** The word that opens a block: If, Then, or Condition. */
-function Label({ kind, id }: { kind: Kind; id: string }) {
+export function StepChain({ state, catalog, errors, onSelect, onAdd }: StepChainProps) {
   const { t } = useTranslation()
-  return (
-    <span className={styles.kindRow}>
-      <span className={styles.kindBadge} data-kind={kind}>
-        {t(`builder.chain.kind.${kind}`)}
-      </span>
-      <code className={styles.stepId}>{id}</code>
-    </span>
-  )
-}
-
-function Summary({ values }: { values: string[] }) {
-  if (values.length === 0) return null
-  return (
-    <span className={styles.stepSummary}>
-      {values.slice(0, 3).map((value, index) => (
-        <span key={`${index}-${value}`} className={styles.summaryChip}>
-          {value}
-        </span>
-      ))}
-      {values.length > 3 && <span className={styles.summaryMore}>+{values.length - 3}</span>}
-    </span>
-  )
-}
-
-export function StepChain({
-  state,
-  catalog,
-  errors,
-  onSelect,
-  onAdd,
-  onAddCondition,
-  onChooseTrigger,
-}: StepChainProps) {
-  const { t } = useTranslation()
-
   const titleOf = (service: string) => catalog.find((entry) => entry.name === service)?.title ?? service
+
+  const prefix = <span className="visuallyHidden">{t('builder.chain.editPrefix')} </span>
+  const alert = (invalid: boolean) =>
+    invalid && (
+      <>
+        <Icon name="alert-triangle" size={20} className={styles.cardAlert} />
+        <span className="visuallyHidden">, {t('builder.chain.errors')}</span>
+      </>
+    )
 
   const card = (step: StepNode) => {
     const item = catalogItem(catalog, step)
     const invalid = Boolean(errors[step.id])
-    const isTrigger = step.id === 'trigger'
+    const values = filled(step.params)
     return (
-      <li key={step.id} className={styles.chainItem}>
+      <li key={step.id} className={styles.step}>
         <button
           type="button"
-          className={cx(styles.stepCard, state.selected === step.id && styles.selected, invalid && styles.invalidCard)}
-          data-kind={isTrigger ? 'trigger' : 'reaction'}
+          className={cx(styles.card, invalid && styles.cardInvalid)}
           aria-pressed={state.selected === step.id}
           onClick={() => onSelect(step.id)}
         >
-          <span className="visuallyHidden">{t('builder.chain.editPrefix')} </span>
-          <Label kind={isTrigger ? 'trigger' : 'reaction'} id={step.id} />
-          <span className={styles.stepHead}>
-            <span className={styles.stepIcon} title={titleOf(step.service)}>
-              <Icon name={serviceIcon(step.service)} size={22} />
-            </span>
-            <span className={styles.stepName}>
-              <span className={styles.stepAction}>{item?.description ?? step.name}</span>
-              <span className={styles.stepService}>{titleOf(step.service)}</span>
-            </span>
-            {invalid && <Icon name="alert-triangle" size={18} className={styles.stepAlert} />}
+          <span className={styles.tile} aria-hidden="true">
+            <Icon name={serviceIcon(step.service)} size={24} />
           </span>
-          <Summary values={summaryOf(step.params)} />
-          {invalid && <span className="visuallyHidden">, {t('builder.chain.errors')}</span>}
+          <span className={styles.cardText}>
+            <span className={styles.cardLabel}>
+              {prefix}
+              {item?.description ?? step.name}
+            </span>
+            <span className={styles.cardService}>{titleOf(step.service)}</span>
+            {values.length > 0 && <span className={styles.cardValues}>{values.join(' · ')}</span>}
+          </span>
+          {alert(invalid)}
         </button>
+        <span className={styles.link} aria-hidden="true" />
       </li>
     )
   }
 
   const addButton = (target: Target) => (
-    <li className={styles.chainItem} key={`add-${target}`}>
-      <button type="button" className={styles.addHere} onClick={() => onAdd(target)}>
+    <li className={styles.step} key={`add-${target}`}>
+      <button type="button" className={styles.add} onClick={() => onAdd(target)}>
         <Icon name="plus" size={18} />
-        {t('builder.chain.addReaction')}
+        {t(`builder.chain.add.${target}`)}
       </button>
     </li>
   )
 
-  const branch = (key: 'if_true' | 'if_false') => (
-    <section className={styles.branch} aria-labelledby={`branch-${key}`}>
-      <h3 id={`branch-${key}`} className={cx(styles.branchLabel, key === 'if_true' && styles.branchTrue)}>
-        <span className={styles.branchDot} aria-hidden="true" />
-        {key === 'if_true' ? t('builder.chain.ifTrue') : t('builder.chain.ifFalse')}
-      </h3>
-      <ol className={styles.chain}>
-        {(state.condition?.[key] ?? []).map((step) => card(step))}
-        {addButton(key)}
-      </ol>
-      <p className={styles.branchEnd}>{t('builder.chain.branchEnd')}</p>
-    </section>
-  )
-
-  if (!state.trigger) {
+  const branch = (key: 'if_true' | 'if_false') => {
+    const yes = key === 'if_true'
     return (
-      <div className={styles.chainColumn}>
-        <button type="button" className={styles.emptyBlock} onClick={onChooseTrigger}>
-          <span className={styles.kindBadge} data-kind="trigger">
-            {t('builder.chain.kind.trigger')}
-          </span>
-          <span className={styles.emptyTile} aria-hidden="true">
-            <Icon name="plus" size={26} />
-          </span>
-          <span className={styles.emptyTitle}>{t('builder.chain.chooseTrigger')}</span>
-        </button>
-      </div>
+      <section className={styles.branch} aria-label={t(yes ? 'builder.chain.ifTrue' : 'builder.chain.ifFalse')}>
+        <h3 className={cx(styles.branchHead, yes ? styles.branchYes : styles.branchNo)}>
+          <Icon name={yes ? 'circle-check' : 'circle-x'} size={20} />
+          {t(yes ? 'builder.chain.yes' : 'builder.chain.no')}
+        </h3>
+        <ol className={styles.group}>
+          {(state.condition?.[key] ?? []).map(card)}
+          {addButton(key)}
+        </ol>
+      </section>
     )
   }
 
@@ -138,62 +89,65 @@ export function StepChain({
   const conditionInvalid = Boolean(errors[CONDITION_ID])
 
   return (
-    <section className={styles.chainColumn} aria-labelledby="chain-title">
-      <h2 id="chain-title" className="visuallyHidden">
-        {t('builder.chain.label')}
-      </h2>
-      <ol className={styles.chain}>
-        {card(state.trigger)}
-        {state.reactions.map((step) => card(step))}
-        {addButton('main')}
-        {condition ? (
-          <li className={styles.chainItem}>
-            <button
-              type="button"
-              className={cx(
-                styles.stepCard,
-                state.selected === CONDITION_ID && styles.selected,
-                conditionInvalid && styles.invalidCard,
-              )}
-              aria-pressed={state.selected === CONDITION_ID}
-              onClick={() => onSelect(CONDITION_ID)}
-              data-kind="condition"
-            >
-              <span className="visuallyHidden">{t('builder.chain.editPrefix')} </span>
-              <Label kind="condition" id={condition.id} />
-              <span className={styles.stepHead}>
-                <span className={styles.stepIcon}>
-                  <Icon name="arrows-split-2" size={22} />
-                </span>
-                <span className={styles.stepName}>
-                  <span className={styles.stepAction}>{t('builder.catalog.condition')}</span>
-                </span>
-                {conditionInvalid && <Icon name="alert-triangle" size={18} className={styles.stepAlert} />}
-              </span>
-              {condition.left && (
-                <span className={styles.stepSummary}>
-                  <code className={styles.summaryChip}>{`{{ ${condition.left} }}`}</code>
-                  <span className={styles.summaryMore}>{t(`builder.operators.${condition.operator}`)}</span>
-                  {condition.right && <span className={styles.summaryChip}>{condition.right}</span>}
-                </span>
-              )}
-              {conditionInvalid && <span className="visuallyHidden">, {t('builder.chain.errors')}</span>}
-            </button>
-          </li>
+    <section className={styles.flow} aria-label={t('builder.chain.label')}>
+      <h2 className={styles.groupWord}>{t('builder.chain.if')}</h2>
+      <ol className={styles.group}>
+        {state.trigger ? (
+          card(state.trigger)
         ) : (
-          <li className={styles.chainItem}>
-            <button type="button" className={styles.addHere} onClick={onAddCondition}>
-              <Icon name="arrows-split-2" size={18} />
-              {t('builder.chain.addCondition')}
+          <li className={styles.step}>
+            <button type="button" className={cx(styles.card, styles.empty)} onClick={() => onAdd('main')}>
+              <span className={styles.tile} aria-hidden="true">
+                <Icon name="plus" size={24} />
+              </span>
+              <span className={styles.cardLabel}>{t('builder.catalog.chooseTrigger')}</span>
             </button>
           </li>
         )}
       </ol>
-      {condition && (
-        <div className={styles.branches}>
-          {branch('if_true')}
-          {branch('if_false')}
-        </div>
+      {state.trigger && (
+        <>
+          <h2 className={styles.groupWord}>{t('builder.chain.then')}</h2>
+          <ol className={styles.group}>
+            {state.reactions.map(card)}
+            {addButton('main')}
+            {condition && (
+              <li className={styles.step}>
+                <button
+                  type="button"
+                  className={cx(styles.card, conditionInvalid && styles.cardInvalid)}
+                  aria-pressed={state.selected === CONDITION_ID}
+                  onClick={() => onSelect(CONDITION_ID)}
+                >
+                  <span className={styles.tile} aria-hidden="true">
+                    <Icon name="arrows-split-2" size={24} />
+                  </span>
+                  <span className={styles.cardText}>
+                    <span className={styles.cardLabel}>
+                      {prefix}
+                      {t('builder.chain.condition')}
+                    </span>
+                    {condition.left && (
+                      <span className={styles.cardValues}>
+                        {`{{ ${condition.left} }} ${t(`builder.operators.${condition.operator}`)} ${condition.right}`}
+                      </span>
+                    )}
+                  </span>
+                  {alert(conditionInvalid)}
+                </button>
+              </li>
+            )}
+          </ol>
+          {condition && (
+            <div className={styles.forkWrap}>
+              <span className={styles.link} aria-hidden="true" />
+              <div className={styles.fork}>
+                {branch('if_true')}
+                {branch('if_false')}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </section>
   )

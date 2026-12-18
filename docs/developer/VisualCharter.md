@@ -1,256 +1,354 @@
-# Visual charter (web and mobile)
+# AREA visual charter (web and mobile)
 
-This charter replaces the previous one (warm paper, serif titles, ochre accent).
-It is the reference for both clients: the React web client and the Flutter
-mobile client share the same tokens, icons, patterns and wording rules.
+This charter replaces the previous web charter (paper tones, ochre accent, serif
+headings). The new direction is the **"Piste B · Style GitHub"** of the Figma file:
+a neutral, dense, tool-like interface where icons carry most of the meaning and
+text is short. Web and mobile follow the same tokens, icons and components; only
+the layout changes.
 
-**Reference prototype:** `AREA - prototype du nouveau design` (HTML). When the
-prototype and this document disagree, this document wins and the prototype is
-updated.
+> **To confirm against Figma.** The colours below follow the GitHub "Primer" palette
+> that the style reproduces, and were checked for WCAG contrast. The exact values
+> could not be read from a screenshot: compare each token with the Figma variables
+> and change the table (one place) if a value differs.
+>
+> Structure, components and icons were compared with the Piste B screenshots
+> (mobile and web, light and dark) on 2026-12-17 and match. Only the hex values
+> remain to confirm.
 
-## 1. Why we changed
+## 1. Principles
 
-| Problem with the previous design | What we do instead |
-|---|---|
-| It looked generated: serif titles, warm beige, decorative accents | A sober, neutral interface close to the tools our users already know (GitHub, IFTTT) |
-| Too much text; people do not read | Icons first, short labels, the name of an icon on demand |
-| The workflow builder was hard to understand | A guided **If, then** flow: one choice per screen, one obvious next step |
-| A developer-dashboard feel (dense tables) | Rows that tell the story of a workflow in one glance: icon chain, status, switch |
+| # | Principle | In practice |
+|---|---|---|
+| 1 | **Icons first, text second** | Navigation, actions and services are icons. Text is a short label, never a sentence. |
+| 2 | **Every icon has a name** | Long press (mobile) or hover/focus (web) shows the name; screen readers read it. No icon-only control without a name. |
+| 3 | **One obvious action per screen** | One blue primary button at most. Everything else is secondary or an icon button. |
+| 4 | **State is visible at a glance** | Status = a distinct icon shape (check, cross, pause) plus colour, never colour alone. |
+| 5 | **Dense but calm** | Neutral surfaces, thin borders, no shadows, no gradients, no decoration. Colour means something (state, action, focus). |
+| 6 | **Light and dark are equal** | Both themes are designed, tested and shipped. Default follows the system. |
 
-## 2. Principles
+## 2. Colour
 
-1. **Icons carry meaning, words confirm it.** Every service, state and action
-   has one icon, used everywhere. Navigation on mobile is icons only.
-2. **A name on demand.** Hovering or focusing an icon shows its name; on a
-   touch screen, a long press shows the name and does **not** trigger the action.
-3. **A workflow reads left to right.** A chain of service icons (`github → discord → notion`) is
-   the identity of a workflow in lists, headers and history.
-4. **One next step.** Each screen has one primary button. The builder never
-   shows a second column of choices while a first choice is open.
-5. **Plain words.** Verbs, no jargon (`Run` is shown as "Execution"), no
-   marketing sentences, no "Welcome back".
-6. **State is never colour alone.** Success, failure, pause: icon and word and colour.
-7. **Light and dark are equal.** Both themes are designed and tested, on web and on mobile.
-
-## 3. Colour
-
-The same tokens exist in CSS (`web/src/styles/tokens.css`) and in Dart
-(`AreaTokens`, `mobile/lib/core/theme/tokens.dart`). Components use the token
-name, never the hex value.
+Use semantic tokens, never raw values. Both themes define the same names.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `canvas` | `#ffffff` | `#0d1117` | Page and cards |
-| `surface` | `#f6f8fa` | `#161b22` | Side bar, panels, table headers, tab bar |
-| `hover` | `#eaeef2` | `#21262d` | Hover and pressed states |
-| `border` | `#d0d7de` | `#30363d` | Separators, card borders |
-| `control` | `#818b98` | `#6e7681` | Borders of inputs, switches and buttons (3:1 minimum) |
-| `text` | `#1f2328` | `#e6edf3` | Body and titles |
-| `muted` | `#59636e` | `#8b949e` | Secondary text, inactive icons |
-| `accent` | `#0969da` | `#4493f8` | Links, focus ring, selected tab |
-| `accent-fill` | `#0969da` | `#1f6feb` | Switch on, selected step border |
-| `accent-tint` | `#ddf4ff` | `#0d2240` | Selected item background |
-| `primary` (button) | `#1f883d` | `#238636` | The one main button per screen, white label |
-| `success` / tint | `#1a7f37` / `#dafbe1` | `#3fb950` / `#12261e` | Succeeded |
-| `danger` / tint | `#cf222e` / `#ffebe9` | `#f85149` / `#2d1214` | Failed, destructive action |
-| `warning` / tint | `#9a6700` / `#fff8c5` | `#d29922` / `#272115` | Unsaved, expiring |
-
-### Contrast (WCAG 2.2 AA), computed
-
-| Pair | Light | Dark | Required |
-|---|---:|---:|---:|
-| `text` on `canvas` | 15.8 | 16.0 | 4.5 |
-| `text` on `surface` | 14.8 | 14.6 | 4.5 |
-| `muted` on `canvas` | 6.1 | 6.2 | 4.5 |
-| `muted` on `surface` | 5.7 | 5.6 | 4.5 |
-| `muted` on `hover` | 5.2 | 4.95 | 4.5 |
-| `accent` text on `canvas` | 5.2 | 6.1 | 4.5 |
-| `accent` text on `accent-tint` | 4.6 | 5.1 | 4.5 |
-| white label on `primary` | 4.5 | 4.6 | 4.5 |
-| `success` on its tint | 4.6 | 6.3 | 4.5 |
-| `danger` on its tint | 4.7 | 5.2 | 4.5 |
-| `warning` on its tint | 4.5 | 6.3 | 4.5 |
-| `control` on `canvas` | 3.45 | 4.1 | 3 |
-| `control` on `surface` | 3.2 | 3.8 | 3 |
+| `canvas` | `#FFFFFF` | `#0D1117` | Page background |
+| `surface` | `#F6F8FA` | `#161B22` | Sidebar, tab bar, table header, cards, inputs on canvas |
+| `surface-hover` | `#EAEEF2` | `#21262D` | Hover and pressed state |
+| `border` | `#D0D7DE` | `#30363D` | Frames, dividers, table lines |
+| `border-control` | `#818B98` | `#6E7681` | Outline of inputs and of an "off" switch (needs 3:1) |
+| `text` | `#1F2328` | `#E6EDF3` | Titles and body |
+| `text-muted` | `#59636E` | `#8B949E` | Secondary text, column headers, times |
+| `link` | `#0969DA` | `#4493F8` | Links, active tab label, active nav icon |
+| `accent` | `#0969DA` | `#1F6FEB` | Switch "on", active underline, focus ring, selected bar |
+| `accent-tint` | `#DDF4FF` | `#0D2240` | Selected nav item background |
+| `success` / `success-tint` | `#1A7F37` / `#DAFBE1` | `#3FB950` / `#12261E` | Succeeded run, connected |
+| `danger` / `danger-tint` | `#CF222E` / `#FFEBE9` | `#F85149` / `#2D1214` | Failed run, error, destructive action |
+| `warning` / `warning-tint` | `#9A6700` / `#FFF8C5` | `#D29922` / `#272115` | Needs attention (expired access) |
+| `button-primary` | `#0969DA` | `#1F6FEB` | The single main action (blue, same as `accent`) |
+| `on-button-primary` | `#FFFFFF` | `#FFFFFF` | Label on the blue button |
 
 Rules:
 
-- Text never uses `control` or `border`: they are for shapes only.
-- The primary button is green so that it is never confused with a link or a selection (blue).
-- Contrast pairs are checked by a unit test on each side (`tokens_test.dart` on mobile).
+- Blue (`accent`) is the brand colour: main action, state and focus. The project palette is blue, white and black; red only for failure and destruction; amber only for "needs attention".
+- No second accent, no brand colours for services: service icons are monochrome (`text-muted`, or `text` when active).
+- Depth comes from borders, not shadows. Overlays use a 50 % `canvas`-inverse scrim.
 
-## 4. Typography
+### Contrast (WCAG 2.2 AA), computed from the tokens
 
-| Role | Font | Size and weight |
-|---|---|---|
-| Interface | Inter, then the system font | 14 px / 20 px, 400 and 500; titles 600 |
-| Page title | Inter | 20 px / 28 px, 600 (web); 20 px (mobile) |
-| Small label (section) | Inter | 12 px, 600, capital letters, `muted` |
-| Identifiers, numbers, times | IBM Plex Mono | 12 px |
+| Pair | Required | Light | Dark |
+|---|---|---|---|
+| `text` on `canvas` | 4.5:1 | 15.80:1 | 16.02:1 |
+| `text` on `surface` | 4.5:1 | 14.84:1 | 14.64:1 |
+| `text-muted` on `canvas` | 4.5:1 | 6.11:1 | 6.15:1 |
+| `text-muted` on `surface` | 4.5:1 | 5.74:1 | 5.62:1 |
+| `link` on `canvas` | 4.5:1 | 5.19:1 | 6.11:1 |
+| `link` on `surface` | 4.5:1 | 4.88:1 | 5.58:1 |
+| `success` on `canvas` | 4.5:1 | 5.08:1 | 7.45:1 |
+| `success` on `success-tint` | 4.5:1 | 4.56:1 | 6.25:1 |
+| `danger` on `canvas` | 4.5:1 | 5.36:1 | 5.65:1 |
+| `danger` on `danger-tint` | 4.5:1 | 4.67:1 | 5.18:1 |
+| `warning` on `canvas` | 4.5:1 | 4.87:1 | 7.50:1 |
+| `warning` on `warning-tint` | 4.5:1 | 4.52:1 | 6.33:1 |
+| `on-button-primary` on `button-primary` | 4.5:1 | 4.52:1 | 4.63:1 |
+| `border-control` on `canvas` | 3:1 | 3.45:1 | 4.12:1 |
+| `border-control` on `surface` | 3:1 | 3.24:1 | 3.77:1 |
+| `accent` on `canvas` | 3:1 | 5.19:1 | 4.08:1 |
+| `accent` on `surface` | 3:1 | 4.88:1 | 3.73:1 |
 
-No serif font. Fonts are bundled with the app (no download at run time).
-Dates and durations follow the language (`il y a 16 min`, `3,4 s` in French).
+All pairs pass. The margin is small on a few of them (success tint, warning tint,
+green button in light theme): do not lighten these colours. On `accent-tint`,
+use `text`, not `link`.
 
-## 5. Icons
+## 3. Typography
 
-- One family: **Lucide**, 24 px grid, 1.75 px stroke, rounded caps, drawn in `currentColor`.
-- Sizes: 16 px in rows and chips, 20 px in navigation and buttons, 24 px in tiles and mobile navigation, 32 px in empty states.
-- **Service tile:** a 44 px square, 8 px radius, `surface` fill, 1 px `border`, the service icon at 24 px. The same tile
-  is used in the builder, the picker and the mobile structure view.
-- One icon per concept, never reused for another meaning:
+| Role | Font | Web | Mobile |
+|---|---|---|---|
+| Interface | **Inter** (bundled, not the system font, so web and Flutter match) | 14 / 20 | 15 / 22 |
+| Page title | Inter semibold | 20 / 28 | 20 / 28 |
+| Section title | Inter semibold | 16 / 24 | 16 / 24 |
+| Small, column header | Inter medium, `text-muted` | 12 / 16 | 13 / 18 |
+| Times, ids, addresses, counters | **IBM Plex Mono** regular | 12 / 16 | 12 / 16 |
+
+- Sans-serif only. No serif, no italics, no letter-spaced capitals.
+- Weights: 400 body, 500 labels, 600 titles. Nothing bolder.
+- Times are always monospaced and relative ("il y a 2 h"); a failed run's time uses `danger`.
+  A paused workflow shows the date it was paused ("depuis le 4 nov.").
+- Sizes follow the system text size (mobile) and browser zoom (web). Layouts wrap; no fixed text heights.
+
+## 4. Icons
+
+One family everywhere: **Lucide** (outline, 1.5 to 2 px stroke, rounded). Packages
+to check at install time: `lucide-react` (web) and a maintained Lucide package for
+Flutter (for example `lucide_icons_flutter`). Do not mix with Material icons.
+
+| Size | Use |
+|---|---|
+| 16 | Inline in a row, status, service chain |
+| 20 | Navigation, icon buttons |
+| 24 | Mobile bottom bar, empty states (32) |
+
+**Meaning map** (one icon per concept, used consistently):
 
 | Concept | Icon | | Concept | Icon |
 |---|---|---|---|---|
 | Workflows | `workflow` | | Succeeded | `circle-check` |
 | Services | `layout-grid` | | Failed | `circle-x` |
-| History | `history` | | Paused | `circle-pause` |
-| Settings | `sliders-horizontal` | | Condition | `split` |
-| New | `plus` | | Next step | `arrow-right` |
-| Search | `search` | | Delete | `trash-2` |
-| Refresh | `refresh-cw` | | Warning | `triangle-alert` |
+| History | `history` | | Paused / inactive | `circle-pause` |
+| Settings | `sliders-horizontal` | | Needs attention | `triangle-alert` |
+| Search | `search` | | Refresh | `refresh-cw` |
+| New / add | `plus` | | Delete | `trash-2` |
+| Back | `arrow-left` | | Chain arrow | `arrow-right` (16, `text-muted`) |
 
-- Services: GitHub `git-branch`, Google `mail` (email) / `hard-drive` (Drive) / `calendar`, Discord `message-square`, Notion `file-text`, RSS `rss`, Timer `timer`, web (JSON) `globe`.
-- Every icon-only control has an accessible name and a tooltip with the same text.
+**Services** (monochrome glyphs): GitHub `git-branch`, Discord `message-square`,
+Gmail `mail`, Notion / Drive `file-text`, RSS `rss`, Calendar `calendar`,
+Timer `timer`, HTTP call `globe`. A new service must get a glyph before it ships.
 
-## 6. Shape and spacing
+**Naming rule.** Every icon that stands alone (no visible text next to it) has:
 
-| Element | Value |
+- a short accessible name (screen reader),
+- a tooltip: **long press** on mobile, hover and keyboard focus on web. The name is
+  the same text everywhere ("Actualiser", "Rechercher", "Discord").
+
+A long press must never trigger the action: it only shows the name. A normal tap
+does the action.
+
+## 5. Layout
+
+Spacing scale (4 px grid): 4 · 8 · 12 · 16 · 24 · 32. Radius: 6 for controls, cards
+and inputs; 12 for dialogs and bottom sheets; full for counters. Borders are 1 px.
+
+| | Web | Mobile |
+|---|---|---|
+| Structure | Left sidebar 240 (56, icons only, under 1024) + content | Top bar + content + bottom bar |
+| Page margin | 24 | 16 |
+| Max content width | 1280 | full width, 480 max on large screens |
+| Row height | 48 | 64 to 72 |
+| Touch / pointer target | 32 min (36 default) | 48 min |
+| Breakpoints | 600 · 1024 · 1440 | |
+
+## 6. Components
+
+### Navigation
+
+- **Web sidebar:** logo "Area" on top, then four items (icon 20 + label 14): Workflows,
+  Services, Historique, Réglages. The active item has `accent-tint` background, a 3 px
+  `accent` bar on its left and `text` colour. Under 1024 the sidebar shrinks to icons
+  with tooltips.
+- **Mobile bottom bar:** four tabs, **icon 24 + a one-word label 12**. The active tab
+  has `link` colour for icon and label and a 2 px `accent` line at the top edge of the
+  bar. At least 56 high plus the safe area. Long press shows the full name. Labels are
+  kept for the ambiguous icons (Services, Réglages); do not remove the icons to save space.
+
+### Logo
+
+A small node mark followed by the wordmark: an open circle (8, 1.5 stroke in `text`),
+a 1.5 line, a filled `accent` circle (9), then "Area" in Inter semibold (20). It sits at
+the top of the web sidebar and above the sign-in form; the mobile tabs do not repeat it.
+The blue dot is the one decorative use of `accent`.
+
+### Page header
+
+Title (20 semibold) on the left. On the right, **icon buttons** (36 web, 40 visible with
+a 48 hit area on mobile): search, refresh. On web, the single blue primary button
+("+ Nouveau workflow") sits here. No subtitle, no paragraph under the title.
+
+### Tabs with counters
+
+"Tous 4 · Actifs 3 · En échec 1": text 14, the counter in a pill (mono 12, `surface`
+background, `border`). Selected tab: `text` colour, 2 px `accent` underline.
+The counter is part of the accessible name ("En échec, 1").
+
+### Workflow list
+
+- **Web table:** columns Workflow · Chaîne · État · Dernière exécution · Actif. Header row
+  in `text-muted` 12 on `surface`; rows 48 high separated by `border`; hover `surface-hover`.
+  État = icon 16 + word ("Échec"); Chaîne = service glyphs joined by arrows; time in mono.
+- **Mobile row:** `[status icon 20] [title 15 semibold / chain glyphs + mono time] [switch]`.
+  No description, no text status: the icon shape tells the state (check, cross, pause) and
+  the row's accessible name includes the word ("Issues GitHub critiques, échec, il y a 2 h").
+  A paused workflow is shown in `text-muted`.
+- Tapping the row opens the detail; the switch is a separate target with its own name
+  ("Activer <workflow>").
+- **Mobile list container:** the tab strip and the rows form one bordered group
+  (1 px `border`, 6 radius): the strip on `surface`, the rows on `canvas`, thin dividers,
+  no gap between rows and no separate card per row.
+
+### Status
+
+| State | Icon | Colour | Word (web, detail) |
+|---|---|---|---|
+| Succeeded | `circle-check` | `success` | Réussi |
+| Failed | `circle-x` | `danger` | Échec |
+| Paused | `circle-pause` | `text-muted` | En pause |
+| Needs attention | `triangle-alert` | `warning` | À reconnecter |
+
+The shapes differ, so the state survives without colour (WCAG 1.4.1).
+
+### Services list
+
+One row per service, identical on web and mobile: monochrome glyph (20), name, state
+(status icon + word) and one secondary button: "Connecter" when not linked, "Reconnecter"
+when access expired (`triangle-alert`), "Déconnecter" when linked. A service that is not
+connected must be connectable from the client the person is on: web and mobile show the
+same states and offer the same actions.
+
+### Switch
+
+Track 40×24 on web, 52×32 on mobile. On: `accent` track, white thumb. Off: `surface`
+track, 2 px `border-control` outline, `text-muted` thumb. Always has a name.
+
+### Buttons and inputs
+
+| Element | Style |
 |---|---|
-| Spacing scale | 4, 8, 12, 16, 20, 24, 32 px |
-| Radius | 6 px controls, 8 px cards and steps, 12 px dialogs, full for switches and pills |
-| Borders | 1 px `border`; 1.5 px dashed `control` for "add" areas |
-| Shadow | none, except on dialogs (a soft shadow) |
-| Touch target | 44 px minimum on mobile (36 px minimum on web, 24 px with spacing for dense rows) |
-| Content width | Web: 1280 px max, side bar 220 px. Mobile: single column, 16 px margins |
-| Motion | 120 ms for switches and hovers; none when the system asks for reduced motion |
+| Primary | `button-primary` fill, white label, 6 radius. One per screen, for the main creation or sign-in action. |
+| Secondary | `surface` fill, 1 px `border-control`, `text` label. |
+| Danger | Secondary with `danger` outline and label (sign out, delete). |
+| Icon button | Square, `surface`, 1 px `border`, 20 icon. Tooltip required. |
+| Link | `link` colour, underlined on hover and focus. |
+| Input | `canvas` fill, 1 px `border-control`, 6 radius, 36 high (48 mobile). Label above (13 medium). Focus: 2 px `accent` border. Error: `danger` border, icon and one short sentence below. |
+| Focus ring (all controls) | 2 px `accent`, 2 px offset. Never removed. |
 
-## 7. Navigation
+Labels are verbs of one or two words: "Se connecter", "Créer", "Enregistrer".
 
-**Web.** Side bar, 220 px, `surface` background: logo, then four entries (icon 20 px and label): Workflows, Services,
-History, Settings. The current page has a 3 px `accent` bar on the left and the `accent-tint` background. Below 860 px the
-side bar is replaced by the mobile bottom bar.
+### Flow builder (web only)
 
-**Mobile.** Bottom bar with four icons (24 px), 56 px high.
+IFTTT-style: the workflow reads **Si → Alors** as a vertical chain.
 
-- The current tab shows its label under the icon and an `accent` bar on top.
-- The other tabs show the icon only; each has an accessible name and a long-press tooltip.
-- The bar never contains more than four entries, and never a badge with text.
+- Each step is a card with a 48 service tile (monochrome glyph on `surface`) and a
+  two-word label ("Nouvel email", "Envoyer un message").
+- Steps are joined by a 2 px `border` line; an `accent` outlined `plus` button adds a step.
+- The condition is a fork with two branches marked by `circle-check` (oui) and `circle-x` (non).
+- **Timer step:** a number and a unit selector (minutes, hours, days). Minutes must be
+  available; the timer is not limited to whole hours.
+- Clicking a step opens a side panel with its few fields; the canvas itself has no
+  explanatory text.
+- The mobile app shows the same chain **read-only** (service tiles joined by arrows).
 
-## 8. Screens
+### States and feedback
 
-### 8.1 Workflows
-
-- Header: title, then the main button `+ New workflow` (web) or the icons search and refresh (mobile).
-- Tabs `All`, `Active`, `Failed`, each with a count pill.
-- **Web:** a table: workflow, chain of service icons, status, last execution, switch. **Mobile:** rows with the same information on two lines.
-- Status is icon and word on web; icon only on mobile, with an accessible name and a tooltip.
-- Tapping a row opens the detail: switch, structure (vertical chain of tiles), last executions.
-- Empty state: an icon, one sentence, the main button.
-
-### 8.2 Workflow builder (web only)
-
-The builder is a vertical **If, then** flow with a side panel.
-
-1. **If**: a dashed block `+ Choose a trigger`. Opens the picker.
-2. **Picker, step 1:** a dialog "If… which service?" with a grid of service tiles (icon above the name).
-   Only services that offer an Action are shown.
-3. **Picker, step 2:** the list of the service's events, one row each, with a back arrow and the service name in the header.
-4. The chosen event becomes a **step block** (tile, event name, one-line summary). It is selected and the side panel opens.
-5. **Then**: a dashed block `+ Add a reaction`, same picker with the services that offer a REAction.
-6. **Condition:** a switch `Condition`, then one text field. It creates the two branches **Yes** and **No**, side by side,
-   each with its own `+ Add a reaction`. Branches never merge.
-7. **Side panel:** the fields of the selected step in the order of the catalogue, optional fields marked "(optional)", and under each
-   text field the chips of the keys that earlier steps publish (`{{ trigger.title }}`). A click on a chip inserts it.
-   Delete and move buttons are icons with a tooltip.
-8. **Footer bar:** name of the workflow, `Active` switch, validity checks (trigger, reaction, fields, references), and the
-   `Save` button, disabled until the workflow is valid.
-
-Rules that come from the documentation (`docs/project/Areas.md`):
-
-- One trigger, always first; at least one reaction overall; at most one condition, never nested; at most 50 steps.
-- The catalogue is read from the server (`/about.json`), never written in the client.
-- A reference can only point to a key published by a step that always runs before.
-- The Timer asks for **minutes** (`every_minutes`) or for **a date, a time and a time zone**.
-- A service that needs OAuth2 and is not connected is shown with a "Connect" state (see section 11); until connections exist, the
-  tile is shown disabled with the text "Not available yet".
-
-### 8.3 Services, History, Settings
-
-- **Services:** a grid of service tiles, name, and state (Connected, Expired, Not needed). Services without an account show "No account needed".
-- **History:** rows `status icon · #run · workflow name · time · duration`, filter `All / Failed`; detail with the list of nodes and the error message.
-- **Settings:** profile, language (`FR` / `EN`), theme (`System`, `Light`, `Dark`), server address (mobile), sign out (confirmation).
-
-## 9. Components
-
-| Component | Rule |
+| State | Treatment |
 |---|---|
-| Primary button | Green, white label, 36 px high (44 px on mobile), one per screen |
-| Secondary button | `surface` fill, `control` border |
-| Icon button | 36 px square (44 px on mobile), tooltip, no label |
-| Switch | 40 x 24 px, `accent-fill` when on, always named after its workflow |
-| Input | 36 px high, `control` border, 2 px `accent` ring on focus, label above (never only a placeholder) |
-| Chip | 12 px, `surface` fill, `border`, inserts a reference |
-| Tab | Label and count pill, 2 px `accent` underline on the selected one |
-| Toast | Dark pill at the bottom, 4 s, announced to screen readers |
-| Dialog | 560 px max on web, a full-height sheet on mobile |
+| Loading | Skeleton rows in `surface` (no spinner on lists); spinner inside a button while it works |
+| Empty | Icon 32 `text-muted` + one line + one action |
+| Error | `triangle-alert` icon + one short sentence + "Réessayer"; never raw server text |
+| Toast | One line, bottom (mobile) or top right (web), 4 s, announced to screen readers |
+| Dialog | 12 radius, title + one sentence + two buttons; danger action on the right |
 
-## 10. Wording
+## 7. Copy rules (less text)
 
-- Menu and button labels: one or two words, a verb for actions (`Save`, `Delete`).
-- Errors say what to do: `Enter a number of minutes (1 or more)`.
-- Technical terms stay in the interface only where users need them: `Trigger` is "If", `Reaction` is "Then".
-- Every text exists in French and English, in both clients, on the whole path from registration to the first workflow.
+- Screen titles: one to three words. No subtitle under a title.
+- List rows carry no sentence: name, icons, time.
+- A button is a verb of one or two words. Icon buttons have no visible text.
+- Helper text only when an input would otherwise be misunderstood, in one short line.
+- Prefer numbers and relative times ("il y a 2 h") to phrases.
+- Error: what happened (short) + what to do ("Réessayer").
+- French and English strings have the same length budget; check both fit.
 
-## 11. Decisions of the team that this charter applies
+## 8. Motion
 
-| Decision | Effect on the design |
+120 ms for hover and press, 200 ms for panels and pages, ease-out. Motion only shows a
+change of state. With "reduce motion" on, transitions are replaced by instant changes.
+
+## 9. Accessibility
+
+- Contrast: see section 2. A palette change must be re-checked; the unit test on the
+  tokens (web and Flutter) fails below 4.5:1 for text and 3:1 for controls.
+- Targets: 48 dp mobile, 32 px minimum web. Spacing around adjacent targets.
+- Names: every icon-only control, every switch, every service glyph has an accessible name.
+- Focus: visible ring everywhere; logical order; the sidebar and tabs are keyboard operable.
+- Status: shape + colour + accessible word.
+- Text: scales with the system setting; wraps; no clipped content at 200 %.
+- Language: the app language is set on the document / locale so screen readers use the right voice.
+
+## 10. Dark theme
+
+- Both themes use the same token names; only values change (section 2).
+- Default: follow the system; the user can force Clair, Sombre or Système in Réglages.
+- No pure black and no pure white in dark; depth is borders, not shadows.
+- Test every screen in both themes before merging (screenshots in the pull request).
+
+## 11. Implementation
+
+**Web** (`web/src/styles/tokens.css`): one file of CSS variables, light by default,
+`@media (prefers-color-scheme: dark)` and `[data-theme="dark"]` overrides. Components use
+`var(--canvas)`, `var(--text)`, etc.; no raw hex outside this file.
+
+```css
+:root {
+  --canvas: #ffffff; --surface: #f6f8fa; --border: #d0d7de; --border-control: #818b98;
+  --text: #1f2328; --text-muted: #59636e; --link: #0969da; --accent: #0969da;
+  --success: #1a7f37; --danger: #cf222e; --warning: #9a6700; --button-primary: #0969da;
+}
+:root[data-theme="dark"] {
+  --canvas: #0d1117; --surface: #161b22; --border: #30363d; --border-control: #6e7681;
+  --text: #e6edf3; --text-muted: #8b949e; --link: #4493f8; --accent: #1f6feb;
+  --success: #3fb950; --danger: #f85149; --warning: #d29922; --button-primary: #1f6feb;
+}
+```
+
+**Flutter** (`lib/core/theme/tokens.dart`, `area_theme.dart`): the same names in the
+`AreaTokens` theme extension, one `light` and one `dark` constant, two `ThemeData` built
+from them (`ThemeMode.system` by default). Screens read `context.tokens`; no `Color(0x…)`
+outside the tokens file. The text theme switches to Inter / IBM Plex Mono (drop Newsreader).
+
+**Flutter components.** Build small reusable widgets and keep them in `core/widgets/`
+(`StatusIcon`, `ServiceGlyph`, `IconAction` (icon button with tooltip + semantics),
+`CounterTab`, `AreaSwitch`). Make a widget `StatelessWidget` when it only displays what it
+receives; use `StatefulWidget` only for local interaction state (a text controller, an
+expanded flag).
+
+**Flutter widgets to know.**
+
+- `IconButton(tooltip: '…')` and `Tooltip(message: '…')`: on mobile the name appears on
+  long press and is also the screen-reader label. This is how the "every icon has a name"
+  rule is met without extra code.
+- `Semantics` and `MergeSemantics`: give a whole row one accessible sentence
+  ("Issues GitHub critiques, échec, il y a 2 h").
+- `ThemeExtension<AreaTokens>` with `ThemeData`: the tokens, read with `context.tokens`.
+- `SegmentedButton`: Clair / Sombre / Système in Réglages.
+- `MediaQuery.disableAnimationsOf(context)`: the "reduce motion" setting.
+- `ListView` builds only the rows on screen (plus a small margin). In widget tests a row
+  below the fold does not exist until it is scrolled to: use a tall test window or
+  `tester.scrollUntilVisible`.
+
+## 12. Changes from the previous charter
+
+| Before | Now |
 |---|---|
-| No OAuth for now | No "Connect" flow is drawn. The Services screen reserves the slot for the state and the button |
-| Timer in minutes, not only hours | The Timer form asks for a number of minutes, or a date, a time and a time zone |
-| Discord must work on the web | The Discord tile uses the same states as other services; connection errors are shown on the tile |
-| Icons in the navigation | Section 7 |
-| Name on long press | Section 2 and the tooltip component below |
-| Dark theme on mobile | Section 3, same tokens, tested separately |
+| Paper background `#F7F4EE`, ochre accent | Neutral `canvas` / `surface`, blue `accent` (also the main action) |
+| Newsreader serif headings | Inter only |
+| Text-only bottom tabs, status badges with words | Icon bottom bar, status icons with distinct shapes |
+| Cards with long descriptions | Dense rows: name, chain icons, time |
+| Segmented / text buttons for most actions | Icon buttons with tooltips; text only for the main action |
 
-## 12. Implementation
+## 13. Checklist for a new screen
 
-### Web
-
-- Tokens in `web/src/styles/tokens.css`, dark values under `@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`.
-- A `Tooltip` component: opens on hover and keyboard focus, and on a 450 ms long press on touch (the press does not click).
-- The builder reads the catalogue with `useCatalog()` and keeps its state in `builderReducer`.
-
-### Flutter
-
-**Stateless or stateful.** A widget is `StatelessWidget` when everything it shows comes from its parameters (a row, a tile,
-a badge). It is `StatefulWidget` only when it owns something that changes over time and that nobody else needs: a text field
-controller, a focus node, an animation, an open or closed state. Shared state (the lists, the session) lives in
-`DataController` and `AreaApp`, not in widgets.
-
-**Built-in widgets to use before adding a package:**
-
-| Need | Widget |
-|---|---|
-| Name on long press | `Tooltip(triggerMode: TooltipTriggerMode.longPress)` around every icon-only button |
-| Bottom bar with icons | `NavigationBar` with `NavigationDestination` (label shown for the selected one: `labelBehavior: onlyShowSelected`) |
-| Tokens | `ThemeExtension<AreaTokens>` read with `Theme.of(context).extension<AreaTokens>()` |
-| Dark theme | `ThemeData(brightness: Brightness.dark)` with the dark tokens, `themeMode` from the settings |
-| Language and theme choice | `SegmentedButton` |
-| Switch | `Switch.adaptive` inside `Semantics(label: ...)` |
-| Lists | `ListView.separated`, `RefreshIndicator` |
-| Time with minutes | `showTimePicker` with `alwaysUse24HourFormat: true` |
-| Accessibility | `Semantics`, `MergeSemantics`, `ExcludeSemantics` for decorative icons |
-
-**Packages to know (add only if needed):** `go_router` (navigation and deep links, for example the email confirmation link),
-`flutter_secure_storage` (already used), `shared_preferences` (already used), `lucide_icons_flutter` (the icon family; check the
-licence and the maintained version at install time), `intl` with generated ARB files if the `tr()` helper becomes too heavy.
-
-## 13. Checklist before merging a screen
-
-- [ ] Uses tokens only (no hex value in a component).
-- [ ] Light and dark checked on web and on mobile.
-- [ ] Every icon-only control has an accessible name and a tooltip.
-- [ ] The state is readable without colour.
-- [ ] Touch targets are large enough; keyboard order is logical.
-- [ ] French and English strings exist.
-- [ ] No text longer than needed.
+- [ ] Uses only tokens; looks right in light and dark.
+- [ ] One primary action at most; the rest are secondary or icon buttons.
+- [ ] Every icon-only control has a name and a long-press / hover tooltip.
+- [ ] No paragraph where an icon, a number or two words would do.
+- [ ] Status shown with shape and colour; accessible name includes the word.
+- [ ] Targets ≥ 48 dp (mobile); focus ring visible (web); text scales; fits in French and English.
+- [ ] Loading, empty and error states exist.
