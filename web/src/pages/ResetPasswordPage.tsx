@@ -38,7 +38,7 @@ export function ResetPasswordPage() {
       </CenteredLayout>
     )
   return (
-    <AuthLayout tagline={t('auth.panel.reset.title')} taglineText={t('auth.panel.reset.text')}>
+    <AuthLayout>
       <ResetPasswordForm token={token} link={link.state.data} />
     </AuthLayout>
   )

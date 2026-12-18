@@ -11,7 +11,6 @@ import type { CatalogService } from '@/features/services/types'
 import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '@/features/workflows/types'
 import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
-import { cx } from '@/utils/cx'
 import {
   CONDITION_ID,
   builderReducer,
@@ -23,8 +22,8 @@ import {
   type BuilderErrors,
 } from '../builderState'
 import { ConditionInspector, InfoPanel, StepInspector } from './Inspector'
-import { StepCatalog } from './StepCatalog'
 import { StepChain } from './StepChain'
+import { StepPicker } from './StepPicker'
 import styles from './Builder.module.css'
 
 const SESSION_ENDED = ['/login', '/session-expired']
@@ -45,6 +44,7 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const [infoOpen, setInfoOpen] = useState(false)
+  const [picker, setPicker] = useState<'trigger' | 'reaction' | null>(null)
 
   const justSaved = useRef(false)
   const blocker = useBlocker(
@@ -155,13 +155,8 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
   const infoPanel = (inDialog: boolean) => (
     <InfoPanel
       inDialog={inDialog}
-      name={state.name}
       description={state.description}
-      nameError={errors.info?.name}
-      onChange={(field, value) => {
-        dispatch({ type: 'info', field, value })
-        if (field === 'name') clearError('info', 'name')
-      }}
+      onChange={(field, value) => dispatch({ type: 'info', field, value })}
     />
   )
 
@@ -177,29 +172,6 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
   ) : workflow ? null : (
     <StatusBadge tone="neutral" label={t('builder.draft')} />
   )
-  const stepper = !workflow && (
-    <ol className={styles.stepper} aria-label={t('builder.stepper.label')}>
-      {(['trigger', 'reactions', 'condition'] as const).map((key, index) => {
-        const current =
-          (key === 'trigger' && !state.trigger) ||
-          (key === 'reactions' && state.trigger && !state.condition) ||
-          (key === 'condition' && state.condition)
-        return (
-          <li
-            key={key}
-            className={cx(styles.stepperItem, current && styles.stepperCurrent)}
-            aria-current={current ? 'step' : undefined}
-          >
-            <span className={styles.stepperNumber} aria-hidden="true">
-              {index + 1}
-            </span>
-            {t(`builder.stepper.${key}`)}
-          </li>
-        )
-      })}
-    </ol>
-  )
-
   return (
     <div className={styles.builder}>
       <header className={styles.header}>
@@ -212,7 +184,25 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
               <li aria-current="page">{workflow ? t('builder.crumbEdit') : t('builder.crumbNew')}</li>
             </ol>
           </nav>
-          <h1 className={styles.title}>{state.name.trim() || workflow?.name || t('builder.newTitle')}</h1>
+          <h1 className="visuallyHidden">{state.name.trim() || workflow?.name || t('builder.newTitle')}</h1>
+          <input
+            className={styles.titleInput}
+            aria-label={t('builder.info.name')}
+            aria-required="true"
+            aria-invalid={Boolean(errors.info?.name)}
+            aria-describedby={errors.info?.name ? 'builder-name-error' : undefined}
+            value={state.name}
+            placeholder={t('builder.newTitle')}
+            onChange={(event) => {
+              dispatch({ type: 'info', field: 'name', value: event.target.value })
+              clearError('info', 'name')
+            }}
+          />
+          {errors.info?.name && (
+            <p id="builder-name-error" className={styles.nameError}>
+              {errors.info.name}
+            </p>
+          )}
         </div>
         <div className={styles.headerActions}>
           <span aria-live="polite">{status}</span>
@@ -230,31 +220,18 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
         <div>{notice && <Notice tone={notice.tone}>{notice.text}</Notice>}</div>
       </div>
       <div className={styles.columns}>
-        <StepCatalog
-          services={usable}
-          catalog={catalog}
-          mode={state.trigger ? 'reaction' : 'trigger'}
-          canAddCondition={!state.condition}
-          hasCondition={Boolean(state.condition)}
-          target={state.target}
-          onPick={(service, item) => {
-            setNotice(null)
-            dispatch(
-              state.trigger
-                ? { type: 'addReaction', service: service.name, item: item.name }
-                : { type: 'setTrigger', service: service.name, item: item.name },
-            )
-          }}
-          onAddCondition={() => dispatch({ type: 'addCondition' })}
-        />
         <div className={styles.center}>
-          {stepper}
           <StepChain
             state={state}
             catalog={catalog}
             errors={errors}
             onSelect={(id) => dispatch({ type: 'select', id })}
-            onTarget={(target) => dispatch({ type: 'target', target })}
+            onAdd={(target) => {
+              dispatch({ type: 'target', target })
+              setPicker('reaction')
+            }}
+            onAddCondition={() => dispatch({ type: 'addCondition' })}
+            onChooseTrigger={() => setPicker('trigger')}
           />
         </div>
         {wide && (
@@ -282,6 +259,23 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
             {infoPanel(true)}
           </Dialog>
         </>
+      )}
+      {picker && (
+        <StepPicker
+          mode={picker}
+          services={usable}
+          total={catalog.length}
+          onClose={() => setPicker(null)}
+          onPick={(service, item) => {
+            setNotice(null)
+            dispatch(
+              picker === 'trigger'
+                ? { type: 'setTrigger', service: service.name, item: item.name }
+                : { type: 'addReaction', service: service.name, item: item.name },
+            )
+            setPicker(null)
+          }}
+        />
       )}
       <Dialog
         open={blocker.state === 'blocked'}

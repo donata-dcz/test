@@ -180,7 +180,10 @@ export const catalog = [
       {
         name: 'send_channel_message',
         description: L('Envoyer un message dans un salon', 'Send a message in a channel'),
-        fields: [text('channel', L('Salon', 'Channel'), true, L('#general', '#general')), area('content', L('Message', 'Message'))],
+        fields: [
+          text('channel', L('Salon', 'Channel'), true, L('#general', '#general')),
+          area('content', L('Message', 'Message')),
+        ],
         outputs: [out('message_id', 'Identifiant du message', 'Message id'), out('url', 'Lien', 'Link')],
       },
       {
@@ -267,7 +270,10 @@ export const catalog = [
   {
     name: 'timer',
     title: L('Minuteur', 'Timer'),
-    description: L('Déclenche un workflow à intervalle régulier ou à une date', 'Starts a workflow at an interval or on a date'),
+    description: L(
+      'Déclenche un workflow à intervalle régulier ou à une date',
+      'Starts a workflow at an interval or on a date',
+    ),
     auth: 'none',
     actions: [
       {

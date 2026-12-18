@@ -96,7 +96,10 @@ export function seedWorkflows(): StoredWorkflow[] {
             subject: '{{ trigger.title }}',
             body: '{{ trigger.url }}',
           }),
-          step('node_6', 'discord', 'send_channel_message', { channel: '#on-call', content: '@astreinte {{ trigger.url }}' }),
+          step('node_6', 'discord', 'send_channel_message', {
+            channel: '#on-call',
+            content: '@astreinte {{ trigger.url }}',
+          }),
         ],
         if_false: [
           step('node_7', 'github', 'create_issue', {

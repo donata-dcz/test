@@ -7,7 +7,7 @@ export function RegisterPage() {
   const { t } = useTranslation()
   useDocumentTitle(t('auth.register.title'))
   return (
-    <AuthLayout tagline={t('auth.panel.login.title')} taglineText={t('auth.panel.login.text')} cookieNotice>
+    <AuthLayout cookieNotice>
       <RegisterForm />
     </AuthLayout>
   )
