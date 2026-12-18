@@ -24,10 +24,10 @@ describe('builderState', () => {
     state = builderReducer(state, { type: 'addReaction', service: 'notion', item: 'create_page' })
     expect(state.reactions.map((step) => step.id)).toEqual(['node_2'])
     state = builderReducer(state, { type: 'addCondition' })
-    state = builderReducer(state, { type: 'addReaction', service: 'discord', item: 'post_message' })
+    state = builderReducer(state, { type: 'addReaction', service: 'discord', item: 'send_channel_message' })
     expect(state.condition?.if_true.map((step) => step.id)).toEqual(['node_3'])
     state = builderReducer(state, { type: 'target', target: 'if_false' })
-    state = builderReducer(state, { type: 'addReaction', service: 'discord', item: 'post_message' })
+    state = builderReducer(state, { type: 'addReaction', service: 'discord', item: 'send_channel_message' })
     expect(state.condition?.if_false.map((step) => step.id)).toEqual(['node_4'])
   })
 
@@ -36,7 +36,7 @@ describe('builderState', () => {
     expect(availableKeys(state, 'trigger', catalog)).toEqual([])
     const ifFalse = availableKeys(state, 'node_7', catalog).flatMap((group) => group.keys)
     expect(ifFalse).toContain('trigger.title')
-    expect(ifFalse).toContain('node_3.page_url')
+    expect(ifFalse).toContain('node_3.url')
     expect(ifFalse.some((key) => key.startsWith('node_5'))).toBe(false)
     const second = availableKeys(state, 'node_6', catalog).flatMap((group) => group.keys)
     expect(second.some((key) => key.startsWith('node_5'))).toBe(true)
@@ -45,11 +45,11 @@ describe('builderState', () => {
   it('flags empty required fields and keys no earlier step publishes', () => {
     let state = withCondition()
     expect(validateBuilder(state, catalog, messages)).toEqual({})
-    state = builderReducer(state, { type: 'param', id: 'node_2', field: 'message', value: '{{ trigger.assignee }}' })
+    state = builderReducer(state, { type: 'param', id: 'node_2', field: 'content', value: '{{ trigger.assignee }}' })
     state = builderReducer(state, { type: 'param', id: 'node_3', field: 'database', value: ' ' })
     state = builderReducer(state, { type: 'conditionField', field: 'right', value: '' })
     expect(validateBuilder(state, catalog, messages)).toEqual({
-      node_2: { message: 'inconnue {{ trigger.assignee }}' },
+      node_2: { content: 'inconnue {{ trigger.assignee }}' },
       node_3: { database: 'obligatoire' },
       [CONDITION_ID]: { right: 'obligatoire' },
     })

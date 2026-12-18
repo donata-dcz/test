@@ -59,10 +59,14 @@ export function seedWorkflows(): StoredWorkflow[] {
       enabled: true,
       trigger: step('trigger', 'google', 'email_received', { label: 'Factures' }),
       reactions: [
-        step('node_2', 'google', 'save_file', { folder: 'Comptabilité', file: '{{ trigger.attachment }}' }),
-        step('node_3', 'discord', 'post_message', {
+        step('node_2', 'google', 'drive_save_file', {
+          folder: 'Comptabilité',
+          name: '{{ trigger.attachment_names }}',
+          source_message_id: '{{ trigger.message_id }}',
+        }),
+        step('node_3', 'discord', 'send_channel_message', {
           channel: '#compta',
-          message: 'Facture enregistrée : {{ node_2.file_url }}',
+          content: 'Facture enregistrée : {{ node_2.url }}',
         }),
       ],
       last_run: { id: 'r1842', status: 'success', started_at: ago(12 * MINUTE), error: null },
@@ -75,30 +79,30 @@ export function seedWorkflows(): StoredWorkflow[] {
       enabled: true,
       trigger: step('trigger', 'github', 'issue_labeled', { repository: 'area-g500/area', label: 'critical' }),
       reactions: [
-        step('node_2', 'discord', 'post_message', {
+        step('node_2', 'discord', 'send_channel_message', {
           channel: '#incidents',
-          message: 'Issue critique : {{ trigger.title }}',
+          content: 'Issue critique : {{ trigger.title }}',
         }),
         step('node_3', 'notion', 'create_page', { database: 'Incidents', title: '{{ trigger.title }}' }),
       ],
       condition: {
         id: 'cond_1',
-        left: 'trigger.author',
+        left: 'trigger.title',
         operator: 'contains',
-        right: 'area-team',
+        right: 'prod',
         if_true: [
           step('node_5', 'google', 'send_email', {
             to: 'astreinte@area.dev',
             subject: '{{ trigger.title }}',
             body: '{{ trigger.url }}',
           }),
-          step('node_6', 'discord', 'post_message', { channel: '#on-call', message: '@astreinte {{ trigger.url }}' }),
+          step('node_6', 'discord', 'send_channel_message', { channel: '#on-call', content: '@astreinte {{ trigger.url }}' }),
         ],
         if_false: [
-          step('node_7', 'github', 'comment_issue', {
+          step('node_7', 'github', 'create_issue', {
             repository: 'area-g500/area',
-            issue: '{{ trigger.url }}',
-            body: 'Pouvez-vous décrire les étapes de reproduction ?',
+            title: 'Suivi : {{ trigger.title }}',
+            body: '{{ trigger.url }}',
           }),
         ],
       },
@@ -125,9 +129,12 @@ export function seedWorkflows(): StoredWorkflow[] {
       name: 'Nouvelles étoiles du dépôt',
       description: 'Quand area-g500 reçoit une étoile',
       enabled: true,
-      trigger: step('trigger', 'github', 'new_star', { repository: 'area-g500/area' }),
+      trigger: step('trigger', 'github', 'repo_starred', { repository: 'area-g500/area' }),
       reactions: [
-        step('node_2', 'discord', 'post_message', { channel: '#general', message: 'Merci {{ trigger.stargazer }} !' }),
+        step('node_2', 'discord', 'send_channel_message', {
+          channel: '#general',
+          content: 'Merci {{ trigger.stargazer }} !',
+        }),
       ],
       last_run: { id: 'r1834', status: 'success', started_at: ago(3 * DAY), error: null },
     },
@@ -138,9 +145,12 @@ export function seedWorkflows(): StoredWorkflow[] {
       description: '24 h avant un évènement Google Agenda',
       enabled: false,
       disabled_at: ago(5 * DAY),
-      trigger: step('trigger', 'google', 'event_soon', { hours: '24' }),
+      trigger: step('trigger', 'google', 'calendar_event_upcoming', { calendar: 'Principal', lead_hours: '24' }),
       reactions: [
-        step('node_2', 'discord', 'post_message', { channel: '#planning', message: 'Demain : {{ trigger.title }}' }),
+        step('node_2', 'discord', 'send_channel_message', {
+          channel: '#planning',
+          content: 'Demain : {{ trigger.title }}',
+        }),
       ],
       last_run: null,
     },

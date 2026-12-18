@@ -179,7 +179,7 @@ export function StepInspector({
           ...common,
           value: step.params[field.name] ?? '',
           placeholder:
-            step.service === 'timer' && field.name === 'hour' ? t('builder.inspector.timerHour') : field.placeholder,
+            step.service === 'timer' && field.name === 'every_minutes' ? t('builder.inspector.timerMinutes') : field.placeholder,
           onFocus: () => setLastField(field.name),
         }
         return field.type === 'textarea' ? (

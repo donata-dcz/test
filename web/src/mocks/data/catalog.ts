@@ -1,80 +1,111 @@
 import { L } from './localize'
 
-const text = (name: string, label: ReturnType<typeof L>, required = true, placeholder?: ReturnType<typeof L>) => ({
+/**
+ * Simulated catalogue, aligned on docs/project/Areas.md:
+ * 6 services, 10 Actions and 7 REActions, with the same ids, parameters and
+ * published keys. The real server (`/about.json`) must return the same shape.
+ */
+
+type Label = ReturnType<typeof L>
+
+const text = (name: string, label: Label, required = true, placeholder?: Label) => ({
   name,
   label,
   type: 'text' as const,
   required,
   ...(placeholder ? { placeholder } : {}),
 })
-const area = (name: string, label: ReturnType<typeof L>, required = true) => ({
+const area = (name: string, label: Label, required = true) => ({
   name,
   label,
   type: 'textarea' as const,
   required,
 })
-const out = (name: string) => ({ name })
+const number = (name: string, label: Label, placeholder?: Label) => ({
+  name,
+  label,
+  type: 'number' as const,
+  required: true,
+  ...(placeholder ? { placeholder } : {}),
+})
+const yesNo = (name: string, label: Label, required = false) => ({
+  name,
+  label,
+  type: 'select' as const,
+  required,
+  options: [
+    { value: 'yes', label: L('Oui', 'Yes') },
+    { value: 'no', label: L('Non', 'No') },
+  ],
+})
+const out = (name: string, fr: string, en: string) => ({ name, description: L(fr, en) })
+
+const repository = text('repository', L('Dépôt', 'Repository'), true, L('area-g500/area', 'area-g500/area'))
 const rssFeed = text(
   'feed_url',
   L('Adresse du flux', 'Feed address'),
   true,
   L('https://exemple.fr/rss', 'https://example.com/rss'),
 )
-const itemId = { name: 'item_id', description: L("Identifiant de l'élément", 'Item id') }
 const rssOutputs = [
-  itemId,
-  { name: 'title', description: L("Titre de l'article", 'Article title') },
-  { name: 'link', description: L("Lien de l'article", 'Article link') },
-  { name: 'summary', description: L('Résumé, en texte brut', 'Summary, plain text') },
-  { name: 'published_at', description: L('Date de publication (ISO 8601, UTC)', 'Publication date (ISO 8601, UTC)') },
+  out('item_id', "Identifiant de l'élément", 'Item id'),
+  out('title', "Titre de l'article", 'Article title'),
+  out('link', "Lien de l'article", 'Article link'),
+  out('summary', 'Résumé, en texte brut', 'Summary, plain text'),
+  out('published_at', 'Date de publication (ISO 8601, UTC)', 'Publication date (ISO 8601, UTC)'),
 ]
-const timerHour = {
-  name: 'hour',
-  label: L('Heure (UTC, 0 à 23)', 'Hour (UTC, 0 to 23)'),
-  type: 'number' as const,
-  required: true,
-  placeholder: L('9', '9'),
-}
-const timerOutputs = [
-  { name: 'date', description: L('Date du déclenchement (AAAA-MM-JJ)', 'Date of the run (YYYY-MM-DD)') },
-  { name: 'time', description: L('Heure du déclenchement (HH:MM, UTC)', 'Time of the run (HH:MM, UTC)') },
-  { name: 'weekday', description: L('Jour de la semaine, en anglais', 'Day of the week') },
-]
+const firedAt = [out('fired_at', 'Date et heure du déclenchement (ISO 8601)', 'Date and time of the run (ISO 8601)')]
 
 export const catalog = [
   {
     name: 'github',
     title: L('GitHub', 'GitHub'),
-    description: L('Issues, étoiles, commentaires', 'Issues, stars, comments'),
+    description: L('Issues et étoiles de vos dépôts', 'Issues and stars of your repositories'),
     auth: 'oauth2',
     provider: 'GitHub',
     actions: [
       {
-        name: 'issue_labeled',
-        description: L('Issue étiquetée', 'Issue labeled'),
-        fields: [
-          text('repository', L('Dépôt', 'Repository'), true, L('area-g500/area', 'area-g500/area')),
-          text('label', L('Label', 'Label')),
+        name: 'issue_assigned',
+        description: L('Une issue est assignée', 'An issue is assigned'),
+        fields: [repository, text('assignee', L('Assignée à', 'Assigned to'), false)],
+        outputs: [
+          out('number', "Numéro de l'issue", 'Issue number'),
+          out('title', 'Titre', 'Title'),
+          out('url', 'Lien', 'Link'),
+          out('assignee', 'Personne assignée', 'Assignee'),
+          out('repository', 'Dépôt', 'Repository'),
+          out('labels', 'Labels', 'Labels'),
         ],
-        outputs: ['title', 'url', 'author', 'labels'].map(out),
       },
       {
-        name: 'new_star',
-        description: L('Nouvelle étoile sur un dépôt', 'New star on a repository'),
-        fields: [text('repository', L('Dépôt', 'Repository'))],
-        outputs: ['stargazer', 'repository', 'stars'].map(out),
+        name: 'issue_labeled',
+        description: L('Une issue reçoit un label', 'An issue gets a label'),
+        fields: [repository, text('label', L('Label', 'Label'), true, L('critical', 'critical'))],
+        outputs: [
+          out('number', "Numéro de l'issue", 'Issue number'),
+          out('title', 'Titre', 'Title'),
+          out('url', 'Lien', 'Link'),
+          out('label', 'Label', 'Label'),
+          out('repository', 'Dépôt', 'Repository'),
+        ],
+      },
+      {
+        name: 'repo_starred',
+        description: L('Un dépôt reçoit une étoile', 'A repository gets a star'),
+        fields: [repository],
+        outputs: [
+          out('stargazer', "Auteur de l'étoile", 'Stargazer'),
+          out('repository', 'Dépôt', 'Repository'),
+          out('stars_count', "Nombre d'étoiles", 'Number of stars'),
+        ],
       },
     ],
     reactions: [
       {
-        name: 'comment_issue',
-        description: L('Commenter une issue', 'Comment on an issue'),
-        fields: [
-          text('repository', L('Dépôt', 'Repository')),
-          text('issue', L("Numéro de l'issue", 'Issue number')),
-          area('body', L('Commentaire', 'Comment')),
-        ],
-        outputs: ['comment_url'].map(out),
+        name: 'create_issue',
+        description: L('Créer une issue', 'Create an issue'),
+        fields: [repository, text('title', L('Titre', 'Title')), area('body', L('Description', 'Description'), false)],
+        outputs: [out('number', "Numéro de l'issue", 'Issue number'), out('url', 'Lien', 'Link')],
       },
     ],
   },
@@ -87,25 +118,45 @@ export const catalog = [
     actions: [
       {
         name: 'email_received',
-        description: L('Nouvel email reçu', 'New email received'),
-        fields: [text('label', L('Libellé Gmail', 'Gmail label'), false, L('Factures', 'Invoices'))],
-        outputs: ['subject', 'sender', 'attachment', 'received_at'].map(out),
+        description: L('Un email est reçu', 'An email is received'),
+        fields: [
+          text('label', L('Libellé Gmail', 'Gmail label'), true, L('Factures', 'Invoices')),
+          yesNo('has_attachment', L('Avec pièce jointe', 'With an attachment')),
+        ],
+        outputs: [
+          out('message_id', "Identifiant de l'email", 'Email id'),
+          out('from', 'Expéditeur', 'Sender'),
+          out('subject', 'Objet', 'Subject'),
+          out('snippet', 'Extrait', 'Snippet'),
+          out('attachment_names', 'Noms des pièces jointes', 'Attachment names'),
+        ],
       },
       {
-        name: 'event_soon',
-        description: L('Évènement à venir', 'Upcoming event'),
+        name: 'calendar_event_upcoming',
+        description: L('Un évènement approche', 'An event is coming up'),
         fields: [
-          {
-            name: 'hours',
-            label: L('Heures avant le début', 'Hours before the start'),
-            type: 'number',
-            required: true,
-          },
+          text('calendar', L('Agenda', 'Calendar'), true, L('Principal', 'Primary')),
+          number('lead_hours', L("Heures avant l'évènement", 'Hours before the event'), L('24', '24')),
         ],
-        outputs: ['title', 'starts_at'].map(out),
+        outputs: [
+          out('event_id', "Identifiant de l'évènement", 'Event id'),
+          out('title', 'Titre', 'Title'),
+          out('start', 'Début', 'Start'),
+          out('location', 'Lieu', 'Location'),
+        ],
       },
     ],
     reactions: [
+      {
+        name: 'drive_save_file',
+        description: L('Enregistrer un fichier dans Drive', 'Save a file in Drive'),
+        fields: [
+          text('folder', L('Dossier Drive', 'Drive folder')),
+          text('name', L('Nom du fichier', 'File name')),
+          text('source_message_id', L('Email source', 'Source email'), false),
+        ],
+        outputs: [out('file_id', 'Identifiant du fichier', 'File id'), out('url', 'Lien', 'Link')],
+      },
       {
         name: 'send_email',
         description: L('Envoyer un email', 'Send an email'),
@@ -114,13 +165,7 @@ export const catalog = [
           text('subject', L('Objet', 'Subject')),
           area('body', L('Message', 'Message')),
         ],
-        outputs: ['message_id'].map(out),
-      },
-      {
-        name: 'save_file',
-        description: L('Enregistrer un fichier', 'Save a file'),
-        fields: [text('folder', L('Dossier Drive', 'Drive folder')), text('file', L('Fichier', 'File'))],
-        outputs: ['file_id', 'file_url'].map(out),
+        outputs: [out('message_id', "Identifiant de l'email", 'Email id')],
       },
     ],
   },
@@ -133,13 +178,16 @@ export const catalog = [
     actions: [],
     reactions: [
       {
-        name: 'post_message',
-        description: L('Publier dans un salon', 'Post in a channel'),
-        fields: [
-          text('channel', L('Salon', 'Channel'), true, L('#general', '#general')),
-          area('message', L('Message', 'Message')),
-        ],
-        outputs: ['message_url'].map(out),
+        name: 'send_channel_message',
+        description: L('Envoyer un message dans un salon', 'Send a message in a channel'),
+        fields: [text('channel', L('Salon', 'Channel'), true, L('#general', '#general')), area('content', L('Message', 'Message'))],
+        outputs: [out('message_id', 'Identifiant du message', 'Message id'), out('url', 'Lien', 'Link')],
+      },
+      {
+        name: 'send_direct_message',
+        description: L('Envoyer un message privé', 'Send a direct message'),
+        fields: [text('user', L('Utilisateur', 'User')), area('content', L('Message', 'Message'))],
+        outputs: [out('message_id', 'Identifiant du message', 'Message id')],
       },
     ],
   },
@@ -149,20 +197,23 @@ export const catalog = [
     description: L('Pages et bases de données', 'Pages and databases'),
     auth: 'oauth2',
     provider: 'Notion',
-    actions: [
-      {
-        name: 'page_added',
-        description: L('Page ajoutée à une base', 'Page added to a database'),
-        fields: [text('database', L('Base', 'Database'))],
-        outputs: ['title', 'url'].map(out),
-      },
-    ],
+    actions: [],
     reactions: [
       {
         name: 'create_page',
         description: L('Créer une page', 'Create a page'),
-        fields: [text('database', L('Base', 'Database')), text('title', L('Titre de la page', 'Page title'))],
-        outputs: ['page_url'].map(out),
+        fields: [
+          text('database', L('Base', 'Database')),
+          text('title', L('Titre de la page', 'Page title')),
+          area('properties', L('Propriétés', 'Properties'), false),
+        ],
+        outputs: [out('page_id', 'Identifiant de la page', 'Page id'), out('url', 'Lien', 'Link')],
+      },
+      {
+        name: 'append_to_page',
+        description: L('Ajouter du contenu à une page', 'Append content to a page'),
+        fields: [text('page_id', L('Page', 'Page')), area('content', L('Contenu', 'Content'))],
+        outputs: [out('block_id', 'Identifiant du bloc', 'Block id')],
       },
     ],
   },
@@ -205,7 +256,10 @@ export const catalog = [
           ),
           text('id_field', L('Champ identifiant', 'Id field'), true, L('id', 'id')),
         ],
-        outputs: [itemId, { name: 'item', description: L("L'élément, en JSON", 'The item, as JSON') }],
+        outputs: [
+          out('item_id', "Identifiant de l'élément", 'Item id'),
+          out('item', "L'élément, en JSON", 'The item, as JSON'),
+        ],
       },
     ],
     reactions: [],
@@ -213,37 +267,23 @@ export const catalog = [
   {
     name: 'timer',
     title: L('Minuteur', 'Timer'),
-    description: L('Déclenche un workflow à heure fixe', 'Starts a workflow at a fixed time'),
+    description: L('Déclenche un workflow à intervalle régulier ou à une date', 'Starts a workflow at an interval or on a date'),
     auth: 'none',
     actions: [
       {
-        name: 'daily',
-        description: L('Chaque jour à une heure donnée', 'Every day at a given hour'),
-        fields: [timerHour],
-        outputs: timerOutputs,
+        name: 'interval_elapsed',
+        description: L('Toutes les N minutes', 'Every N minutes'),
+        fields: [number('every_minutes', L('Toutes les (minutes)', 'Every (minutes)'), L('15', '15'))],
+        outputs: firedAt,
       },
       {
-        name: 'weekly',
-        description: L('Chaque semaine, un jour et une heure donnés', 'Every week on a given day and hour'),
+        name: 'date_reached',
+        description: L('À une date et une heure précises', 'On an exact date and time'),
         fields: [
-          {
-            name: 'day',
-            label: L('Jour', 'Day'),
-            type: 'select',
-            required: true,
-            options: [
-              ['monday', 'Lundi', 'Monday'],
-              ['tuesday', 'Mardi', 'Tuesday'],
-              ['wednesday', 'Mercredi', 'Wednesday'],
-              ['thursday', 'Jeudi', 'Thursday'],
-              ['friday', 'Vendredi', 'Friday'],
-              ['saturday', 'Samedi', 'Saturday'],
-              ['sunday', 'Dimanche', 'Sunday'],
-            ].map(([value, fr, en]) => ({ value, label: L(fr, en) })),
-          },
-          timerHour,
+          text('datetime', L('Date et heure', 'Date and time'), true, L('2026-12-24T09:30', '2026-12-24T09:30')),
+          text('timezone', L('Fuseau horaire', 'Time zone'), true, L('Europe/Paris', 'Europe/Paris')),
         ],
-        outputs: timerOutputs,
+        outputs: firedAt,
       },
     ],
     reactions: [],
