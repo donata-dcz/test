@@ -44,8 +44,8 @@ describe('BuilderView', () => {
 
   it('explains the Timer range and clears the reaction warning when a step is added', async () => {
     renderAt('/workflows/new')
-    await userEvent.click(await screen.findByRole('button', { name: /Chaque jour à une heure donnée/ }))
-    expect(screen.getByPlaceholderText('Veuillez saisir une valeur entre 0 et 23')).toHaveValue('')
+    await userEvent.click(await screen.findByRole('button', { name: /Toutes les N minutes/ }))
+    expect(screen.getByPlaceholderText('Saisissez un nombre de minutes (1 au minimum)')).toHaveValue('')
     await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
     expect(screen.getByText('Ajoutez au moins une réaction.')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /Créer une page/ }))
@@ -82,7 +82,7 @@ describe('BuilderView', () => {
     render(<RouterProvider router={createMemoryRouter([{ path: '/', element: <BuilderView workflowId="w2" /> }])} />)
     await userEvent.click(await screen.findByRole('button', { name: 'Enregistrer' }))
     expect(await screen.findByText(/Le serveur a refusé le workflow/)).toBeInTheDocument()
-    const inspector = screen.getByRole('complementary', { name: 'Publier dans un salon' })
+    const inspector = screen.getByRole('complementary', { name: 'Envoyer un message dans un salon' })
     expect(within(inspector).getByText('Ce salon est introuvable.')).toBeInTheDocument()
   })
 

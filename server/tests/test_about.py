@@ -34,11 +34,13 @@ def test_about_and_services_list_exactly_the_registry(client):
 
 def test_catalogue_comes_with_fields_and_outputs(client):
     timer = next(item for item in client.get("/services").json() if item["name"] == "timer")
-    weekly = next(item for item in timer["actions"] if item["name"] == "weekly")
-    day = next(item for item in weekly["fields"] if item["name"] == "day")
-    assert day["type"] == "select" and day["required"] is True
-    assert {"value": "monday", "label": "Lundi"} in day["options"]
-    assert [output["name"] for output in weekly["outputs"]] == ["date", "time", "weekday"]
+    assert [action["name"] for action in timer["actions"]] == ["interval_elapsed", "date_reached"]
+    interval = timer["actions"][0]
+    minutes = next(item for item in interval["fields"] if item["name"] == "every_minutes")
+    assert minutes["type"] == "number" and minutes["required"] is True
+    assert [output["name"] for output in interval["outputs"]] == ["fired_at"]
+    date = timer["actions"][1]
+    assert [field["name"] for field in date["fields"]] == ["datetime", "timezone"]
     assert "provider" not in timer  # no null noise for services without an account
 
 

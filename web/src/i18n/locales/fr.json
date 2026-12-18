@@ -543,7 +543,7 @@
       "not_contains": "ne contient pas"
     },
     "inspector": {
-      "timerHour": "Veuillez saisir une valeur entre 0 et 23",
+      "timerMinutes": "Saisissez un nombre de minutes (1 au minimum)",
       "label": "Réglages de l'étape",
       "close": "Fermer les réglages de l'étape",
       "triggerOf": "{{service}}, déclencheur",

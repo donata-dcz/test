@@ -543,7 +543,7 @@
       "not_contains": "does not contain"
     },
     "inspector": {
-      "timerHour": "Enter a value between 0 and 23",
+      "timerMinutes": "Enter a number of minutes (1 or more)",
       "label": "Step settings",
       "close": "Close the step settings",
       "triggerOf": "{{service}}, trigger",
