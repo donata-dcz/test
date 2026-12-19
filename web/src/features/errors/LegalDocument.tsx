@@ -25,7 +25,7 @@ export function LegalDocument({ title, section }: { title: string; section: 'pri
         <strong>{t(demoMode ? 'legal.demo' : 'legal.server')}</strong>
         <p>{t(demoMode ? 'legal.testWarning' : 'legal.serverWarning')}</p>
       </aside>
-      <nav aria-label={t('legal.contents')}>
+      <nav aria-label={t('legal.contents')} className={styles.toc}>
         <ol className={styles.contents}>
           {sections.map(({ id, title }) => (
             <li key={id}>
@@ -34,29 +34,31 @@ export function LegalDocument({ title, section }: { title: string; section: 'pri
           ))}
         </ol>
       </nav>
-      {sections.map(({ id, title, paragraphs }) => (
-        <section key={id} id={id} tabIndex={-1}>
-          <h2>{title}</h2>
-          {paragraphs.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          {id === 'controls' && <Link to="/settings/data">{t('legal.manage')}</Link>}
-          {id === 'requests' && (
-            <>
-              <a href="https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles">
-                {t('legal.rights')}
-              </a>
-              <a href="https://www.cnil.fr/fr/plaintes">{t('legal.complaint')}</a>
-            </>
-          )}
-          {id === 'storage' && (
-            <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">{t('legal.trackers')}</a>
-          )}
-        </section>
-      ))}
-      <ButtonLink to="/" variant="secondary">
-        {t('legal.backHome')}
-      </ButtonLink>
+      <div className={styles.body}>
+        {sections.map(({ id, title, paragraphs }) => (
+          <section key={id} id={id} tabIndex={-1}>
+            <h2>{title}</h2>
+            {paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            {id === 'controls' && <Link to="/settings/data">{t('legal.manage')}</Link>}
+            {id === 'requests' && (
+              <>
+                <a href="https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles">
+                  {t('legal.rights')}
+                </a>
+                <a href="https://www.cnil.fr/fr/plaintes">{t('legal.complaint')}</a>
+              </>
+            )}
+            {id === 'storage' && (
+              <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">{t('legal.trackers')}</a>
+            )}
+          </section>
+        ))}
+        <ButtonLink to="/" variant="secondary">
+          {t('legal.backHome')}
+        </ButtonLink>
+      </div>
     </article>
   )
 }

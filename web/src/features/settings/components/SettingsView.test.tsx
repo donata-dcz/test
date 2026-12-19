@@ -41,7 +41,6 @@ describe('SettingsView', () => {
     expect(await screen.findByRole('textbox', { name: "Nom d'utilisateur" })).toHaveValue('deniz.test')
     for (const name of ['Profil', 'Langue et affichage', 'Sécurité', 'Données personnelles', 'Session'])
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Sections des paramètres' })).toBeInTheDocument()
     await expectNoAxeViolations(container)
   })
 

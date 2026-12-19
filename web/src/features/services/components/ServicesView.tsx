@@ -11,16 +11,18 @@ import { useApiQuery } from '@/hooks/useApiQuery'
 import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
 import { servicesApi } from '@/api/services'
 import { useCatalog } from '../hooks/useCatalog'
+import { localAccounts } from '../localAccounts'
 import { useConnectService } from '../hooks/useConnectService'
 import type { CatalogService, Connection } from '../types'
 import { AccessDialog } from './AccessDialog'
 import { ActionsDialog } from './ActionsDialog'
+import { ConnectDialog } from './ConnectDialog'
 import { DisconnectDialog } from './DisconnectDialog'
 import { ServiceCard } from './ServiceCard'
 import { ServiceRow } from './ServiceRow'
 import styles from './Services.module.css'
 
-type Opened = { kind: 'access' | 'disconnect' | 'actions'; service: string } | null
+type Opened = { kind: 'access' | 'disconnect' | 'actions' | 'connect'; service: string } | null
 
 export function ServicesView() {
   const { t } = useTranslation()
@@ -62,7 +64,7 @@ export function ServicesView() {
     )
 
   const services = catalog.state.data
-  if (services.length === 0)
+  if (catalog.state.data.length === 0)
     return (
       <>
         {header()}
@@ -87,7 +89,13 @@ export function ServicesView() {
 
   const handlers = (service: CatalogService) => ({
     connecting: pending === service.name,
-    onConnect: () => void connect(service.name),
+    onConnect: () =>
+      service.planned ? setOpened({ kind: 'connect', service: service.name }) : void connect(service.name),
+    onToggle: (enabled: boolean) => {
+      void servicesApi.setEnabled(service.name, enabled)
+      connections.setData((list) => list.map((item) => (item.service === service.name ? { ...item, enabled } : item)))
+      setMessage(t(enabled ? 'services.enabledDone' : 'services.pausedDone', { service: service.title }))
+    },
     onShowAccess: () => setOpened({ kind: 'access', service: service.name }),
     onManage: () => setOpened({ kind: 'access', service: service.name }),
     onDisconnect: () => setOpened({ kind: 'disconnect', service: service.name }),
@@ -185,6 +193,16 @@ export function ServicesView() {
           setOpened(null)
           connections.setData((list) => list.filter((item) => item.service !== service.name))
           setMessage(t('services.disconnectDialog.done', { service: service.title }))
+        }}
+      />
+      <ConnectDialog
+        service={opened?.kind === 'connect' ? openedService : undefined}
+        onClose={() => setOpened(null)}
+        onAuthorize={(service) => {
+          localAccounts.connect(service, t('services.demoAccount'), (name) => t(`services.plannedItems.${name}`))
+          setOpened(null)
+          connections.reload()
+          setMessage(t('services.connectedDone', { service: service.title }))
         }}
       />
       <ActionsDialog service={opened?.kind === 'actions' ? openedService : undefined} onClose={() => setOpened(null)} />

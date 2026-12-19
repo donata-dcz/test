@@ -22,7 +22,8 @@ describe('WorkflowsView', () => {
   it('lists the workflows with their last run, without accessibility violation', async () => {
     const { container } = renderView()
     expect(await screen.findByRole('link', { name: 'Factures Gmail vers Drive' })).toBeInTheDocument()
-    expect(screen.getByText('2 actifs sur 5, 1 échec sur 24 h')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Actifs' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'En échec' })).toBeInTheDocument()
     expect(within(table()).getAllByText('Inactif')).toHaveLength(3)
     await expectNoAxeViolations(container)
   })
@@ -83,10 +84,9 @@ describe('WorkflowsView', () => {
     await waitFor(() => expect(rows()).toHaveLength(5))
   })
 
-  it('shows the first steps when there is no workflow', async () => {
+  it('shows a single call to create a workflow when there is none', async () => {
     db.accounts.u1.workflows = []
     renderView()
     expect(await screen.findByRole('heading', { name: 'Créez votre premier workflow' })).toBeInTheDocument()
-    expect(await screen.findByText('Fait')).toBeInTheDocument()
   })
 })

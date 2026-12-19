@@ -49,66 +49,66 @@
     "project": "Projet AREA, Epitech 2026",
     "documents": {
       "privacy": {
-        "intro": "Cette politique explique quelles informations AREA utilise pour faire fonctionner vos automatisations, où elles restent enregistrées et comment garder la main sur vos données.",
+        "intro": "Ce que fait AREA de vos informations, où elles sont gardées et comment les contrôler.",
         "sections": [
           {
             "id": "controller",
-            "title": "Qui est responsable de vos données ?",
+            "title": "Qui s'occupe de vos données ?",
             "paragraphs": [
-              "AREA est un projet pédagogique réalisé à Epitech. La personne ou l’organisme qui décide des finalités et des moyens du traitement doit être identifié pour chaque déploiement. L’établissement n’est pas automatiquement responsable du traitement.",
-              "Pour cette démonstration, l’identité et les coordonnées du responsable ainsi que le contact du délégué à la protection des données, s’il en existe un, restent à confirmer. Adressez vos questions à la personne qui organise votre démonstration."
+              "AREA est un projet pédagogique réalisé à Epitech. Pour chaque installation, la personne qui l'héberge décide de ce qui est collecté et pourquoi : c'est elle la responsable du traitement, pas l'école.",
+              "Ses coordonnées ne sont pas encore renseignées. En attendant, adressez vos questions à la personne qui vous a donné accès à la démonstration."
             ]
           },
           {
             "id": "purposes",
-            "title": "Quelles données servent à quoi ?",
+            "title": "Quelles données, et pour quoi faire ?",
             "paragraphs": [
-              "Compte et connexion. Le pseudo, l’adresse email et le mot de passe sont indispensables à l’inscription par email. Sans eux, le formulaire ne peut pas créer le compte. L’identifiant de session permet de retrouver votre espace. La démo compte les échecs de connexion pour limiter les tentatives répétées.",
-              "Automatisations. Vous choisissez les services, les déclencheurs, les conditions, les réactions et leur contenu. Un titre de page ou un destinataire peut identifier une personne. L’historique indique notamment l’heure, le résultat, les erreurs et parfois le contenu des étapes pour aider à comprendre une exécution.",
-              "Personnalisation. Le choix de la langue et du thème est facultatif. Les valeurs par défaut permettent d’utiliser le site sans modifier ces préférences."
+              "Compte : pseudo, adresse email et mot de passe, pour vous connecter et retrouver votre espace.",
+              "Workflows : les services, déclencheurs, actions et messages que vous configurez, pour les exécuter. Le titre d'une page ou un destinataire peut identifier quelqu'un.",
+              "Historique : l'heure, le résultat et les erreurs de chaque exécution, pour comprendre ce qui s'est passé.",
+              "Préférences : langue et thème, facultatifs."
             ]
           },
           {
             "id": "basis",
-            "title": "Sur quelle base juridique ?",
+            "title": "Pourquoi avons-nous le droit de les utiliser ?",
             "paragraphs": [
-              "Le responsable doit déterminer et documenter une base pour chaque finalité avant d’utiliser des données personnelles réelles. Ces bases ne sont pas encore validées pour cette démo.",
-              "L’exécution d’un contrat ne peut couvrir que les opérations nécessaires au service demandé. La sécurité des accès pourrait relever de l’intérêt légitime après évaluation des risques pour les personnes. Accepter les conditions d’utilisation ne vaut pas consentement à d’autres usages."
+              "Le fonctionnement du service repose sur l'exécution du contrat que vous acceptez en créant un compte. Rien d'autre n'est collecté sans votre accord.",
+              "Avant d'utiliser de vraies données personnelles, la personne qui héberge AREA doit documenter la base légale de chaque usage. Ce travail n'est pas encore fait pour cette démonstration : utilisez uniquement des données fictives."
             ]
           },
           {
             "id": "storage",
-            "title": "Cookies, stockage et durées de conservation",
+            "title": "Où sont-elles stockées, et combien de temps ?",
             "paragraphs": [
-              "Dans les modes simulé et hybride, la session et la base de test restent dans l’onglet (area.mock.session et area.mock.db). Se déconnecter ferme la session mais laisse la base de test disponible. Un marqueur temporaire (area.logoutPending) peut permettre de réessayer une déconnexion interrompue.",
-              "Ces données disparaissent normalement à la fin de la session de l’onglet. Une restauration du navigateur peut les rétablir. Sur un appareil partagé, fermez les onglets AREA puis effacez les données du site dans le navigateur. Cela peut aussi supprimer les autres comptes de test locaux.",
-              "La langue (area.language) et le thème (area.theme) restent sur cet appareil jusqu’à leur modification ou à l’effacement du stockage local. Le thème système retire la préférence de thème. Le client web de démonstration n’intègre pas de traceur publicitaire.",
-              "Le filtre de 30 jours limite l’affichage de l’historique. Il ne garantit pas une suppression à cette échéance. Les durées applicables aux comptes, journaux techniques, sauvegardes et cookies éventuels d’une installation serveur restent à préciser."
+              "Dans ce navigateur : votre session, votre langue et votre thème, ainsi que les comptes de services que vous connectez en mode démonstration. Se déconnecter ferme la session, pas le reste. Pour tout effacer, supprimez les données du site dans votre navigateur.",
+              "Sur le serveur : votre compte, vos workflows et leur historique. Les durées de conservation ne sont pas encore définies. Le filtre « 30 jours » de l'historique limite l'affichage, pas la conservation.",
+              "Aucun traceur publicitaire n'est utilisé."
             ]
           },
           {
             "id": "sharing",
-            "title": "Destinataires et transferts hors d’Europe",
+            "title": "Qui reçoit mes données ?",
             "paragraphs": [
-              "La démo simule les comptes et les connexions aux services. En mode hybride, le navigateur interroge aussi l’API pour le catalogue et la disponibilité. Le serveur peut alors recevoir des informations techniques comme l’adresse IP, l’heure et la ressource demandée.",
-              "Avec une intégration réelle, le service choisi peut recevoir les champs transmis par votre workflow. Vérifiez les permissions et la destination avant toute activation. Les prestataires, pays d’hébergement, transferts éventuels hors de l’Espace économique européen et garanties associées restent à documenter pour chaque déploiement."
+              "Quand un workflow s'exécute, le service choisi (Discord, GitHub, Google, Notion…) reçoit les informations que le workflow lui envoie. Vérifiez les permissions et la destination avant d'activer un workflow.",
+              "Si le serveur est hébergé hors de l'Union européenne, vos données y sont transférées. L'hébergeur et les garanties applicables doivent être indiqués pour chaque installation."
             ]
           },
           {
             "id": "controls",
-            "title": "Consulter, corriger ou supprimer mes données",
+            "title": "Comment les consulter, corriger ou supprimer ?",
             "paragraphs": [
-              "Dans Paramètres, ouvrez Profil pour corriger votre pseudo ou votre email. Dans Données personnelles, l’export JSON de la démo contient votre profil, vos workflows et un résumé des exécutions. Il exclut le mot de passe du compte et le détail des étapes d’exécution.",
-              "Vous pouvez aussi y supprimer le compte de test après confirmation. Cette opération retire les données associées de la base simulée active. Les fichiers déjà téléchargés et les copies détenues par des tiers restent à gérer séparément."
+              "Paramètres > Profil : modifiez votre pseudo et votre email.",
+              "Paramètres > Données personnelles : exportez votre profil, vos workflows et le résumé de vos exécutions en JSON, ou supprimez votre compte. La suppression efface vos workflows et votre historique et révoque les accès aux services.",
+              "Les fichiers déjà exportés et les copies détenues par des tiers ne sont pas effacés par cette suppression."
             ]
           },
           {
             "id": "requests",
-            "title": "Exercer mes droits et déposer une réclamation",
+            "title": "Quels sont mes droits ?",
             "paragraphs": [
-              "Le RGPD prévoit des droits d’accès et de rectification. Selon les conditions applicables, vous pouvez demander l’effacement, la limitation ou la portabilité et vous opposer à certains traitements. Vous pouvez retirer un consentement à tout moment pour l’avenir.",
-              "Précisez au responsable le compte concerné et votre demande, sans communiquer de mot de passe. En cas de doute raisonnable, il peut demander les éléments nécessaires pour vérifier votre identité.",
-              "Une réponse est due en principe sous un mois. Une prolongation de deux mois est possible selon la complexité ou le nombre de demandes. Vous devez en être informé avec les motifs dans le premier mois. Vous pouvez saisir une autorité de contrôle, notamment la CNIL en France."
+              "Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur portabilité, ou vous opposer à certains traitements. Précisez le compte concerné, sans jamais envoyer votre mot de passe.",
+              "Une réponse est due sous un mois, prolongeable de deux mois si la demande est complexe. En cas de désaccord, vous pouvez saisir la CNIL."
             ]
           }
         ]
@@ -335,13 +335,9 @@
   },
   "workflows": {
     "title": "Mes workflows",
-    "summary": "{{total}} workflows, dont {{active}} actifs",
-    "summaryMobile": "{{active}} actifs sur {{total}}, {{failures}} échec sur 24 h",
     "search": "Rechercher un workflow",
-    "searchPlaceholder": "Rechercher par nom ou par service",
-    "searchPlaceholderMobile": "Rechercher un workflow",
+    "searchPlaceholder": "Rechercher",
     "all": "Tous les workflows",
-    "healthOk": "Serveur et base de données disponibles",
     "healthDegraded": "Serveur ou base de données indisponible",
     "columns": {
       "name": "Nom",
@@ -376,28 +372,25 @@
       "error": "La suppression n'a pas abouti. Réessayez."
     },
     "empty": {
-      "summary": "Aucun workflow pour l'instant.",
       "title": "Créez votre premier workflow",
-      "text": "Un workflow relie un évènement à une ou plusieurs actions. Par exemple : quand une facture arrive dans Gmail, l'enregistrer dans Drive puis prévenir l'équipe sur Discord.",
-      "connect": "Connecter un service",
-      "steps": "Pour commencer",
-      "step1": "Connectez un service",
-      "step1Text": "Gmail, GitHub, Discord et les autres se connectent depuis la page Services.",
-      "step2": "Choisissez un déclencheur",
-      "step2Text": "L'évènement qui lancera le workflow, par exemple un nouvel email.",
-      "step3": "Ajoutez des réactions",
-      "step3Text": "Ce qui doit se passer ensuite, dans l'ordre que vous voulez.",
-      "done": "Fait"
+      "text": "Un workflow relie un évènement à une action.",
+      "connect": "Connecter un service"
     },
     "runsThisWeek_one": "exécution cette semaine",
     "runsThisWeek_other": "exécutions cette semaine",
     "failures24h_one": "échec sur 24 h",
     "failures24h_other": "échecs sur 24 h",
-    "new": "Nouveau workflow"
+    "new": "Nouveau workflow",
+    "filter": {
+      "label": "Filtrer",
+      "all": "Tous",
+      "active": "Actifs",
+      "failed": "En échec"
+    }
   },
   "services": {
     "title": "Services",
-    "intro": "Connectez les comptes que vos workflows peuvent utiliser. AREA reçoit un accès limité via OAuth2, ne voit jamais vos mots de passe, et chiffre les jetons qu'il conserve. Vous pouvez retirer un accès à tout moment.",
+    "intro": "Connectez les comptes que vos workflows peuvent utiliser.",
     "emptyCatalog": "Aucun service disponible pour le moment.",
     "introShort": "Connectez les comptes que vos workflows peuvent utiliser.",
     "summary": "{{active}} comptes actifs, {{expired}} à reconnecter.",
@@ -409,7 +402,9 @@
       "connected": "Connecté",
       "expired": "Accès expiré",
       "notConnected": "Non connecté",
-      "noAccount": "Aucun compte requis"
+      "noAccount": "Aucun compte requis",
+      "soon": "Bientôt",
+      "paused": "Désactivé"
     },
     "account": "Compte {{account}}",
     "usedBy_one": "Utilisé par {{count}} workflow",
@@ -460,7 +455,34 @@
       "create": "Créer un workflow"
     },
     "summaryAllActive": "{{active}} comptes actifs.",
-    "summaryShortAllActive": "{{active}} actifs"
+    "summaryShortAllActive": "{{active}} actifs",
+    "planned": {
+      "github": "Issues, étoiles et dépôts GitHub.",
+      "google": "Gmail, Agenda et Drive.",
+      "notion": "Pages et bases Notion."
+    },
+    "plannedItems": {
+      "issue_assigned": "Une issue m’est assignée",
+      "issue_labeled": "Une issue reçoit un label",
+      "repo_starred": "Un dépôt reçoit une étoile",
+      "create_issue": "Créer une issue",
+      "email_received": "Un email arrive",
+      "calendar_event_upcoming": "Un évènement approche",
+      "drive_save_file": "Enregistrer un fichier dans Drive",
+      "send_email": "Envoyer un email",
+      "create_page": "Créer une page",
+      "append_to_page": "Ajouter à une page"
+    },
+    "enableOf": "Activer {{service}}",
+    "enabledDone": "{{service}} est activé.",
+    "pausedDone": "{{service}} est désactivé : ses workflows sont suspendus.",
+    "demoAccount": "Compte de démonstration",
+    "connectDialog": {
+      "title": "Connecter {{service}}",
+      "authorize": "Autoriser {{service}}",
+      "can": "{{service}} pourra :",
+      "local": "Le serveur ne gère pas encore cette connexion : le compte est enregistré dans ce navigateur. Vos workflows pourront être créés mais ne s'exécuteront pas."
+    }
   },
   "oauth": {
     "title": "Connexion à {{service}}",
@@ -590,6 +612,21 @@
     "picker": {
       "ifWhich": "Si… quel service ?",
       "thenWhich": "Alors… quel service ?"
+    },
+    "flow": {
+      "up": "Monter",
+      "down": "Descendre",
+      "conditionSwitch": "Ajouter une condition",
+      "conditionLabel": "Condition"
+    },
+    "footer": {
+      "checks": "Avancement",
+      "trigger": "Déclencheur",
+      "reaction": "Réaction",
+      "name": "Nom"
+    },
+    "panel": {
+      "empty": "Sélectionnez une étape"
     }
   },
   "history": {

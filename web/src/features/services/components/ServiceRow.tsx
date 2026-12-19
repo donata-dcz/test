@@ -20,7 +20,12 @@ export function ServiceRow({ service, connection, connecting, onConnect, onManag
   let status
   let action
   if (connection?.status === 'connected') {
-    status = <StatusBadge tone="success" label={t('services.status.connected')} />
+    status =
+      connection.enabled === false ? (
+        <StatusBadge tone="neutral" label={t('services.status.paused')} />
+      ) : (
+        <StatusBadge tone="success" label={t('services.status.connected')} />
+      )
     action = (
       <Button variant="secondary" onClick={onManage} aria-label={t('services.manageOf', { service: service.title })}>
         {t('services.manage')}

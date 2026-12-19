@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
+import { Switch } from '@/components/ui/Switch'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { formatDate } from '@/utils/format'
 import type { CatalogService, Connection } from '../types'
@@ -16,6 +17,7 @@ interface ServiceCardProps {
   onShowAccess: () => void
   onDisconnect: () => void
   onShowActions: () => void
+  onToggle: (enabled: boolean) => void
 }
 
 export function ServiceCard({
@@ -27,6 +29,7 @@ export function ServiceCard({
   onShowAccess,
   onDisconnect,
   onShowActions,
+  onToggle,
 }: ServiceCardProps) {
   const { t, i18n } = useTranslation()
   const titleId = `service-${service.name}`
@@ -34,8 +37,14 @@ export function ServiceCard({
   let badge = null
   let body = null
   let actions = null
+  let toggle = null
+  const paused = connection?.enabled === false
   if (connection?.status === 'connected') {
-    badge = <StatusBadge tone="success" label={t('services.status.connected')} />
+    badge = paused ? (
+      <StatusBadge tone="neutral" label={t('services.status.paused')} />
+    ) : (
+      <StatusBadge tone="success" label={t('services.status.connected')} />
+    )
     body = (
       <>
         <p>{t('services.account', { account: connection.account })}</p>
@@ -46,6 +55,7 @@ export function ServiceCard({
         </p>
       </>
     )
+    toggle = <Switch checked={!paused} onChange={onToggle} label={t('services.enableOf', { service: service.title })} />
     actions = (
       <>
         <Button
@@ -133,6 +143,7 @@ export function ServiceCard({
             badge
           )}
         </div>
+        {toggle}
       </header>
       {body && <div className={styles.cardBody}>{body}</div>}
       <div className={compact ? styles.compactActions : styles.cardActions}>{actions}</div>

@@ -330,3 +330,8 @@
     margin-left: auto;
   }
 }
+
+.cardSwitch {
+  flex-shrink: 0;
+  margin-left: auto;
+}

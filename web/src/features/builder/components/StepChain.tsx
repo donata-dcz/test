@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
+import { Switch } from '@/components/ui/Switch'
 import { serviceIcon } from '@/features/services'
 import type { CatalogService } from '@/features/services/types'
 import type { StepNode } from '@/features/workflows/types'
@@ -13,11 +15,14 @@ interface StepChainProps {
   errors: BuilderErrors
   onSelect: (id: string) => void
   onAdd: (target: Target) => void
+  onMove: (id: string, direction: -1 | 1) => void
+  onRemove: (id: string) => void
+  onCondition: (on: boolean) => void
 }
 
 const filled = (params: Record<string, string>) => Object.values(params).filter((value) => value.trim())
 
-export function StepChain({ state, catalog, errors, onSelect, onAdd }: StepChainProps) {
+export function StepChain({ state, catalog, errors, onSelect, onAdd, onMove, onRemove, onCondition }: StepChainProps) {
   const { t } = useTranslation()
   const titleOf = (service: string) => catalog.find((entry) => entry.name === service)?.title ?? service
 
@@ -30,31 +35,66 @@ export function StepChain({ state, catalog, errors, onSelect, onAdd }: StepChain
       </>
     )
 
-  const card = (step: StepNode) => {
+  const card = (step: StepNode, list: StepNode[] = [], index = 0) => {
     const item = catalogItem(catalog, step)
     const invalid = Boolean(errors[step.id])
     const values = filled(step.params)
+    const name = item?.description ?? step.name
+    const movable = step.id !== 'trigger'
     return (
       <li key={step.id} className={styles.step}>
-        <button
-          type="button"
-          className={cx(styles.card, invalid && styles.cardInvalid)}
-          aria-pressed={state.selected === step.id}
-          onClick={() => onSelect(step.id)}
-        >
-          <span className={styles.tile} aria-hidden="true">
-            <Icon name={serviceIcon(step.service)} size={24} />
-          </span>
-          <span className={styles.cardText}>
-            <span className={styles.cardLabel}>
-              {prefix}
-              {item?.description ?? step.name}
+        <div className={styles.cardRow}>
+          <button
+            type="button"
+            className={cx(styles.card, invalid && styles.cardInvalid)}
+            aria-pressed={state.selected === step.id}
+            onClick={() => onSelect(step.id)}
+          >
+            <span className={styles.tile} aria-hidden="true">
+              <Icon name={serviceIcon(step.service)} size={24} />
             </span>
-            <span className={styles.cardService}>{titleOf(step.service)}</span>
-            {values.length > 0 && <span className={styles.cardValues}>{values.join(' · ')}</span>}
-          </span>
-          {alert(invalid)}
-        </button>
+            <span className={styles.cardText}>
+              <span className={styles.cardLabel}>
+                {prefix}
+                {item?.description ?? step.name}
+              </span>
+              <span className={styles.cardService}>{titleOf(step.service)}</span>
+              {values.length > 0 && <span className={styles.cardValues}>{values.join(' · ')}</span>}
+            </span>
+            {alert(invalid)}
+          </button>
+          {movable && (
+            <span className={styles.cardActions}>
+              <Button
+                variant="ghost"
+                iconOnly
+                icon="chevron-up"
+                title={t('builder.flow.up')}
+                aria-label={`${t('builder.flow.up')} : ${name}`}
+                disabled={index === 0}
+                onClick={() => onMove(step.id, -1)}
+              />
+              <Button
+                variant="ghost"
+                iconOnly
+                icon="chevron-down"
+                title={t('builder.flow.down')}
+                aria-label={`${t('builder.flow.down')} : ${name}`}
+                disabled={index === list.length - 1}
+                onClick={() => onMove(step.id, 1)}
+              />
+              <Button
+                variant="ghost"
+                danger
+                iconOnly
+                icon="trash"
+                title={t('builder.inspector.delete')}
+                aria-label={`${t('builder.inspector.delete')} : ${name}`}
+                onClick={() => onRemove(step.id)}
+              />
+            </span>
+          )}
+        </div>
         <span className={styles.link} aria-hidden="true" />
       </li>
     )
@@ -78,7 +118,7 @@ export function StepChain({ state, catalog, errors, onSelect, onAdd }: StepChain
           {t(yes ? 'builder.chain.yes' : 'builder.chain.no')}
         </h3>
         <ol className={styles.group}>
-          {(state.condition?.[key] ?? []).map(card)}
+          {(state.condition?.[key] ?? []).map((step, index, list) => card(step, list, index))}
           {addButton(key)}
         </ol>
       </section>
@@ -109,7 +149,7 @@ export function StepChain({ state, catalog, errors, onSelect, onAdd }: StepChain
         <>
           <h2 className={styles.groupWord}>{t('builder.chain.then')}</h2>
           <ol className={styles.group}>
-            {state.reactions.map(card)}
+            {state.reactions.map((step, index, list) => card(step, list, index))}
             {addButton('main')}
             {condition && (
               <li className={styles.step}>
@@ -138,6 +178,11 @@ export function StepChain({ state, catalog, errors, onSelect, onAdd }: StepChain
               </li>
             )}
           </ol>
+          <div className={styles.conditionToggle}>
+            <Switch checked={Boolean(condition)} onChange={onCondition} label={t('builder.flow.conditionSwitch')} />
+            <Icon name="arrows-split-2" size={18} />
+            <span>{t('builder.flow.conditionLabel')}</span>
+          </div>
           {condition && (
             <div className={styles.forkWrap}>
               <span className={styles.link} aria-hidden="true" />

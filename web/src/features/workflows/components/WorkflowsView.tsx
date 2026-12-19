@@ -1,17 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { KeyFigure, PageHeader } from '@/components/layout/PageHeader'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { LoadError } from '@/components/ui/LoadError'
 import { Notice } from '@/components/ui/Notice'
 import { SearchInput } from '@/components/ui/SearchInput'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { servicesApi } from '@/api/services'
 import { useCatalog } from '@/features/services'
 import { useApiQuery } from '@/hooks/useApiQuery'
-import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
-import { formatNumber } from '@/utils/format'
 import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '../types'
 import { byLastRun, workflowServiceTitles } from '../workflowServices'
@@ -22,12 +20,12 @@ import { WorkflowTable } from './WorkflowTable'
 import styles from './WorkflowsView.module.css'
 
 export function WorkflowsView() {
-  const { t, i18n } = useTranslation()
-  const isTablet = useMediaQuery(MEDIA.tablet)
+  const { t } = useTranslation()
   const list = useApiQuery((signal) => workflowsApi.list(signal), [])
   const catalog = useCatalog()
   const health = useApiQuery((signal) => workflowsApi.health(signal), [])
   const [search, setSearch] = useState('')
+  const [filter, setFilter] = useState<'all' | 'active' | 'failed'>('all')
   const [pendingIds, setPendingIds] = useState<Set<string>>(new Set())
   const { state } = useLocation()
   const navigate = useNavigate()
@@ -65,28 +63,18 @@ export function WorkflowsView() {
     }
   }
 
-  const header = (description?: ReactNode, aside?: ReactNode) => (
-    <>
-      <PageHeader
-        title={t('workflows.title')}
-        description={description}
-        aside={
-          isTablet && (
-            <>
-              {aside}
-              <ButtonLink to="/workflows/new" icon="plus">
-                {t('workflows.new')}
-              </ButtonLink>
-            </>
-          )
-        }
-      />
-      {!isTablet && (
-        <ButtonLink to="/workflows/new" icon="plus" fullWidth>
-          {t('workflows.new')}
-        </ButtonLink>
-      )}
-    </>
+  const header = (aside?: ReactNode) => (
+    <PageHeader
+      title={t('workflows.title')}
+      aside={
+        <>
+          {aside}
+          <ButtonLink to="/workflows/new" icon="plus">
+            {t('workflows.new')}
+          </ButtonLink>
+        </>
+      }
+    />
   )
 
   if (list.state.status === 'loading')
@@ -104,35 +92,21 @@ export function WorkflowsView() {
       </>
     )
 
-  const healthy = health.state.data?.status === 'ok' && health.state.data.checks?.database === 'ok'
-  const healthLine = health.state.status !== 'loading' && (
-    <span className={styles.health}>
-      <span className={styles.healthDot} data-status={healthy ? 'ok' : 'degraded'} aria-hidden="true" />
-      <output>{t(healthy ? 'workflows.healthOk' : 'workflows.healthDegraded')}</output>
-      {!healthy && (
-        <Button variant="ghost" onClick={health.reload}>
-          {t('common.retry')}
-        </Button>
-      )}
-    </span>
-  )
-  const { items, stats } = list.state.data
+  const { items } = list.state.data
   if (items.length === 0)
     return (
       <>
-        {header(
-          <span className={styles.summary}>
-            {t('workflows.empty.summary')}
-            {healthLine}
-          </span>,
-        )}
-        <EmptyWithConnections />
+        {header()}
+        <WorkflowsEmpty />
       </>
     )
 
-  const active = items.filter((item) => item.enabled).length
+  const degraded =
+    health.state.status !== 'loading' &&
+    !(health.state.data?.status === 'ok' && health.state.data.checks?.database === 'ok')
   const query = search.trim().toLowerCase()
   const visible = items
+    .filter((item) => filter === 'all' || (filter === 'active' ? item.enabled : item.last_run?.status === 'failed'))
     .filter(
       (item) =>
         !query ||
@@ -145,7 +119,7 @@ export function WorkflowsView() {
     <SearchInput
       collapsible
       label={t('workflows.search')}
-      placeholder={isTablet ? t('workflows.searchPlaceholder') : t('workflows.searchPlaceholderMobile')}
+      placeholder={t('workflows.searchPlaceholder')}
       value={search}
       onChange={(event) => setSearch(event.target.value)}
     />
@@ -153,35 +127,28 @@ export function WorkflowsView() {
 
   return (
     <>
-      {header(
-        <span className={styles.summary}>
-          <span>
-            {isTablet
-              ? t('workflows.summary', { total: items.length, active })
-              : t('workflows.summaryMobile', { total: items.length, active, failures: stats.failures_24h })}
-          </span>
-          {healthLine}
-        </span>,
-        isTablet && (
-          <>
-            <KeyFigure
-              to="/history?period=7d"
-              value={formatNumber(stats.runs_this_week, i18n.language)}
-              label={t('workflows.runsThisWeek', { count: stats.runs_this_week })}
-            />
-            <KeyFigure
-              to="/history?status=failed&period=24h"
-              value={formatNumber(stats.failures_24h, i18n.language)}
-              label={t('workflows.failures24h', { count: stats.failures_24h })}
-              tone={stats.failures_24h > 0 ? 'danger' : undefined}
-            />
-            {searchField}
-          </>
-        ),
-      )}
-      {!isTablet && searchField}
+      {header(searchField)}
+      <SegmentedControl
+        className={styles.filter}
+        label={t('workflows.filter.label')}
+        value={filter}
+        onChange={setFilter}
+        options={[
+          { value: 'all', label: t('workflows.filter.all') },
+          { value: 'active', label: t('workflows.filter.active') },
+          { value: 'failed', label: t('workflows.filter.failed') },
+        ]}
+      />
       <div aria-live="polite" className={styles.message}>
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
+        {degraded && (
+          <Notice tone="warning">
+            {t('workflows.healthDegraded')}{' '}
+            <Button variant="ghost" onClick={health.reload}>
+              {t('common.retry')}
+            </Button>
+          </Notice>
+        )}
       </div>
       <section className={styles.section} aria-label={t('workflows.all')}>
         {visible.length === 0 ? (
@@ -230,9 +197,4 @@ export function WorkflowsView() {
       />
     </>
   )
-}
-
-function EmptyWithConnections() {
-  const connections = useApiQuery((signal) => servicesApi.connections(signal), [])
-  return <WorkflowsEmpty hasConnection={connections.state.status === 'success' && connections.state.data.length > 0} />
 }

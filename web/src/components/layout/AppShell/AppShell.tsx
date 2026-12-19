@@ -21,22 +21,23 @@ export function AppShell({ account, fullBleed = false, children }: AppShellProps
   const page = useLocation().pathname.split('/').slice(0, 3).join('/')
   return (
     <div className={styles.shell}>
-      {isTablet ? (
-        <AppNavBar account={account} />
-      ) : (
-        <header className={styles.mobileHeader}>
-          <Link to="/workflows" className={styles.home} aria-label={t('nav.home')}>
-            <Logo />
-          </Link>
-          <AccountAvatar {...account} />
-        </header>
-      )}
-      <main id="contenu" className={cx(styles.main, fullBleed && styles.fullBleed)} tabIndex={-1}>
-        <div key={page} className={styles.page}>
-          {children}
-        </div>
-      </main>
-      <LegalFooter cookieNotice />
+      {isTablet && <AppNavBar account={account} />}
+      <div className={styles.column}>
+        {!isTablet && (
+          <header className={styles.mobileHeader}>
+            <Link to="/workflows" className={styles.home} aria-label={t('nav.home')}>
+              <Logo />
+            </Link>
+            <AccountAvatar {...account} />
+          </header>
+        )}
+        <main id="contenu" className={cx(styles.main, fullBleed && styles.fullBleed)} tabIndex={-1}>
+          <div key={page} className={styles.page}>
+            {children}
+          </div>
+        </main>
+        <LegalFooter cookieNotice />
+      </div>
       {!isTablet && <MobileTabBar />}
     </div>
   )

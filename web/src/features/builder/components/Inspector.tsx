@@ -49,12 +49,10 @@ function KeysBox({
   groups,
   catalog,
   onInsert,
-  publishes,
 }: {
   groups: KeyGroup[]
   catalog: CatalogService[]
   onInsert?: (key: string) => void
-  publishes?: string[]
 }) {
   const { t } = useTranslation()
   return (
@@ -89,14 +87,6 @@ function KeysBox({
           </ul>
         </div>
       ))}
-      {onInsert && groups.length > 0 && <p className={styles.keysText}>{t('builder.inspector.keysHelp')}</p>}
-      {publishes && publishes.length > 0 && (
-        <p className={styles.keysText}>
-          {t('builder.inspector.publishes', {
-            keys: new Intl.ListFormat(document.documentElement.lang || 'fr', { type: 'conjunction' }).format(publishes),
-          })}
-        </p>
-      )}
     </section>
   )
 }
@@ -203,12 +193,7 @@ export function StepInspector({
           />
         )
       })}
-      <KeysBox
-        groups={groups}
-        catalog={catalog}
-        onInsert={textFields.length ? insert : undefined}
-        publishes={(item?.outputs ?? []).map((output) => `${step.id}.${output.name}`)}
-      />
+      <KeysBox groups={groups} catalog={catalog} onInsert={textFields.length ? insert : undefined} />
       {!isTrigger && (
         <Select
           label={t('builder.inspector.onMissing')}
@@ -272,7 +257,6 @@ export function ConditionInspector({ state, catalog, errors, onField, onRemove, 
         error={errors?.right}
         onChange={(event) => onField('right', event.target.value)}
       />
-      <p className={styles.keysText}>{t('builder.inspector.conditionHelp')}</p>
       <div className={styles.inspectorFooter}>
         <Button variant="ghost" danger icon="trash" onClick={() => (branchSteps ? setConfirming(true) : onRemove())}>
           {t('builder.inspector.deleteCondition')}
@@ -303,32 +287,6 @@ export function ConditionInspector({ state, catalog, errors, onField, onRemove, 
       >
         <p>{t('builder.inspector.deleteConditionText', { count: branchSteps })}</p>
       </Dialog>
-    </div>
-  )
-}
-
-interface InfoPanelProps {
-  inDialog?: boolean
-  description: string
-  onChange: (field: 'description', value: string) => void
-}
-
-export function InfoPanel({ inDialog, description, onChange }: InfoPanelProps) {
-  const { t } = useTranslation()
-  return (
-    <div className={styles.inspectorBody}>
-      {!inDialog && (
-        <h2 id="inspector-title" className={styles.columnTitle}>
-          {t('builder.info.title')}
-        </h2>
-      )}
-      <TextField
-        label={t('builder.info.description')}
-        name="description"
-        value={description}
-        placeholder={t('builder.info.descriptionPlaceholder')}
-        onChange={(event) => onChange('description', event.target.value)}
-      />
     </div>
   )
 }

@@ -25,6 +25,7 @@ export type BuilderAction =
   | { type: 'onMissing'; id: string; value: OnMissing }
   | { type: 'conditionField'; field: 'left' | 'operator' | 'right'; value: string }
   | { type: 'remove'; id: string }
+  | { type: 'move'; id: string; direction: -1 | 1 }
   | { type: 'select'; id: string | null }
   | { type: 'target'; target: Target }
   | { type: 'saved' }
@@ -138,6 +139,26 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
           if_false: keep(state.condition.if_false),
         },
         selected: null,
+        dirty: true,
+      }
+    }
+    case 'move': {
+      const swap = (list: StepNode[]) => {
+        const from = list.findIndex((step) => step.id === action.id)
+        const to = from + action.direction
+        if (from < 0 || to < 0 || to >= list.length) return list
+        const copy = [...list]
+        ;[copy[from], copy[to]] = [copy[to], copy[from]]
+        return copy
+      }
+      return {
+        ...state,
+        reactions: swap(state.reactions),
+        condition: state.condition && {
+          ...state.condition,
+          if_true: swap(state.condition.if_true),
+          if_false: swap(state.condition.if_false),
+        },
         dirty: true,
       }
     }

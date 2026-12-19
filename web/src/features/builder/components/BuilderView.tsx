@@ -74,7 +74,9 @@ export function BuilderView({ workflowId }: { workflowId?: string }) {
   if (loaded && !desktop) return <ReadOnlyWorkflow workflow={loaded} catalog={services} />
 
   const connected = new Set(
-    connections.state.data.filter((item) => item.status === 'connected').map((item) => item.service),
+    connections.state.data
+      .filter((item) => item.status === 'connected' && item.enabled !== false)
+      .map((item) => item.service),
   )
   const usable = services.filter((service) => service.auth === 'none' || connected.has(service.name))
   return <BuilderEditor key={loaded?.id ?? 'new'} workflow={loaded} catalog={services} usable={usable} />
