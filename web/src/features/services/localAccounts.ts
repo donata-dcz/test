@@ -36,6 +36,7 @@ export const localAccounts = {
   connections(): Connection[] {
     return read().connections
   },
+  pausedServices: () => read().paused,
   isLocal: (service: string) => read().connections.some((item) => item.service === service),
   isPaused: (service: string) => read().paused.includes(service),
   connect(service: CatalogService, account: string, describe: (name: string) => string) {

@@ -3,11 +3,19 @@
 .layout {
   display: grid;
   gap: var(--space-xl);
-  max-width: 46rem;
+}
+
+@media (--desktop) {
+  .layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-2xl);
+    align-items: start;
+  }
 }
 
 .subnav {
-  display: none;
+  position: sticky;
+  top: var(--space-lg);
 }
 
 .subnav ul {
@@ -118,8 +126,7 @@
   display: flex;
   gap: var(--space-sm);
   align-items: center;
-  font-size: var(--font-size-lg);
-  font-weight: 600;
+  font-size: var(--font-size-h2);
 }
 
 .cardIcon {

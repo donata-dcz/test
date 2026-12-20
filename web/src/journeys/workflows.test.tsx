@@ -9,11 +9,11 @@ import { server } from '@/testing/server'
 
 const buildRssToNotion = async (name: string) => {
   await userEvent.type(await screen.findByRole('textbox', { name: 'Nom du workflow' }, { timeout: 5000 }), name)
-  await userEvent.click(screen.getByRole('button', { name: 'Choisir un déclencheur' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Choisir un évènement' }))
   await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'RSS et HTTP' }))
   await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Nouvel article publié/ }))
   await userEvent.type(screen.getByRole('textbox', { name: 'Adresse du flux' }), 'https://blog.area.dev/rss')
-  await userEvent.click(screen.getByRole('button', { name: 'Ajouter une action' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Ajouter une réaction' }))
   await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Notion' }))
   await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Créer une page/ }))
   await userEvent.type(screen.getByRole('textbox', { name: 'Base' }), 'Veille')

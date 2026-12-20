@@ -1,5 +1,7 @@
 import { cx } from '@/utils/cx'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { Logo } from '@/components/ui/Logo'
 import { PreferenceSwitch } from '../PreferenceSwitch'
 import styles from './CenteredLayout.module.css'
@@ -11,10 +13,13 @@ interface CenteredLayoutProps {
 }
 
 export function CenteredLayout({ children, footer, wide }: CenteredLayoutProps) {
+  const { t } = useTranslation()
   return (
     <div className={styles.layout}>
       <header className={styles.top}>
-        <Logo />
+        <Link to="/" className={styles.home} aria-label={t('nav.home')}>
+          <Logo />
+        </Link>
         <PreferenceSwitch />
       </header>
       <main id="contenu" className={styles.main} tabIndex={-1}>

@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { LoadError } from '@/components/ui/LoadError'
 import { Notice } from '@/components/ui/Notice'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { localAccounts } from '@/features/services/localAccounts'
 import { servicesApi } from '@/api/services'
 import { useCatalog } from '@/features/services'
 import { workflowsApi } from '@/api/workflows'
@@ -78,6 +79,8 @@ export function BuilderView({ workflowId }: { workflowId?: string }) {
       .filter((item) => item.status === 'connected' && item.enabled !== false)
       .map((item) => item.service),
   )
-  const usable = services.filter((service) => service.auth === 'none' || connected.has(service.name))
+  const usable = services.filter(
+    (service) => !localAccounts.isPaused(service.name) && (service.auth === 'none' || connected.has(service.name)),
+  )
   return <BuilderEditor key={loaded?.id ?? 'new'} workflow={loaded} catalog={services} usable={usable} />
 }

@@ -105,7 +105,7 @@ describe('Account journey', () => {
     expect(router.state.location.pathname).toBe('/session-expired')
     await userEvent.click(screen.getByRole('link', { name: 'Se reconnecter' }))
     await signIn('deniz.test@epitech.eu', 'motdepasse2026')
-    await screen.findByRole('region', { name: 'Comptes connectés' })
+    await screen.findByRole('heading', { level: 1, name: 'Services' })
     expect(router.state.location.pathname).toBe('/services')
   })
 

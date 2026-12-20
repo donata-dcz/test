@@ -64,3 +64,11 @@
 .wide {
   max-width: 66rem;
 }
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+}

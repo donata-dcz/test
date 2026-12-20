@@ -24,8 +24,8 @@ describe('StepChain', () => {
         onCondition={noop}
       />,
     )
-    expect(screen.getByRole('heading', { name: 'Si' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Choisir un déclencheur' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Quand' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Choisir un évènement' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Alors' })).toBeNull()
   })
 
@@ -43,12 +43,12 @@ describe('StepChain', () => {
         onCondition={noop}
       />,
     )
-    expect(screen.getByRole('heading', { name: 'Si' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Quand' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Alors' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Oui' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Non' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Ajouter une action si oui' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Ajouter une action si non' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ajouter une réaction si oui' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ajouter une réaction si non' })).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /^Modifier l'étape/ })).toHaveLength(7)
   })
 })

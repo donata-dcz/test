@@ -34,11 +34,14 @@ describe('HistoryView', () => {
     await screen.findByRole('table', { name: 'Exécutions' })
     const rows = within(table()).getAllByRole('row').slice(1)
     expect(rows).toHaveLength(8)
-    expect(within(rows[0]).getByRole('link', { name: /Voir le run\s?#1842/ })).toHaveAttribute('href', '/history/r1842')
+    expect(within(rows[0]).getByRole('link', { name: /Voir l'exécution\s?#1842/ })).toHaveAttribute(
+      'href',
+      '/history/r1842',
+    )
     await expectNoAxeViolations(container)
 
     await userEvent.click(screen.getByRole('button', { name: 'Suivant' }))
-    expect(await screen.findByRole('link', { name: /Voir le run\s?#1834/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Voir l'exécution\s?#1834/ })).toBeInTheDocument()
     expect(screen.getByTestId('url')).toHaveTextContent('page=2')
   })
 
@@ -47,7 +50,7 @@ describe('HistoryView', () => {
     await screen.findByRole('table', { name: 'Exécutions' })
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Statut' }), 'failed')
     expect(screen.getByTestId('url')).toHaveTextContent('status=failed')
-    await screen.findAllByRole('link', { name: /Voir le run/ })
+    await screen.findAllByRole('link', { name: /Voir l'exécution/ })
     for (const row of within(table()).getAllByRole('row').slice(1))
       expect(within(row).getByText('Échec')).toBeInTheDocument()
   })
@@ -77,7 +80,7 @@ describe('RunDetailView', () => {
       </MemoryRouter>,
     )
     expect(
-      await screen.findByRole('heading', { level: 1, name: new RegExp(`Run #${failed.number}`) }),
+      await screen.findByRole('heading', { level: 1, name: new RegExp(`Exécution n°${failed.number}`) }),
     ).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Valeurs publiées, trigger' })).toBeInTheDocument()
     expect(screen.getByText(/429 Too Many Requests/)).toBeInTheDocument()
@@ -93,7 +96,7 @@ describe('RunDetailView', () => {
       </MemoryRouter>,
     )
     expect(
-      await screen.findByRole('heading', { name: "Ce run n'existe pas ou n'est plus conservé." }),
+      await screen.findByRole('heading', { name: "Cette exécution n'existe pas ou n'est plus conservée." }),
     ).toBeInTheDocument()
   })
 })

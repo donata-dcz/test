@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
-import { StatusBadge } from '@/components/ui/StatusBadge'
+import { Switch } from '@/components/ui/Switch'
 import type { CatalogService, Connection } from '../types'
 import { ConnectButton } from './ConnectButton'
 import { ServiceIcon } from './ServiceIcon'
@@ -9,30 +9,37 @@ import styles from './Services.module.css'
 interface ServiceRowProps {
   service: CatalogService
   connection?: Connection
+  enabled: boolean
   connecting: boolean
   onConnect: () => void
   onManage: () => void
   onShowActions: () => void
+  onToggle: (enabled: boolean) => void
 }
 
-export function ServiceRow({ service, connection, connecting, onConnect, onManage, onShowActions }: ServiceRowProps) {
+export function ServiceRow({
+  service,
+  connection,
+  enabled,
+  connecting,
+  onConnect,
+  onManage,
+  onShowActions,
+  onToggle,
+}: ServiceRowProps) {
   const { t } = useTranslation()
-  let status
+  const expired = connection?.status === 'expired'
+  let status = t(service.auth === 'none' ? 'services.status.noAccount' : 'services.status.notConnected')
   let action
   if (connection?.status === 'connected') {
-    status =
-      connection.enabled === false ? (
-        <StatusBadge tone="neutral" label={t('services.status.paused')} />
-      ) : (
-        <StatusBadge tone="success" label={t('services.status.connected')} />
-      )
+    status = t('services.status.connected', { account: connection.account })
     action = (
       <Button variant="secondary" onClick={onManage} aria-label={t('services.manageOf', { service: service.title })}>
         {t('services.manage')}
       </Button>
     )
-  } else if (connection?.status === 'expired') {
-    status = <StatusBadge tone="warning" label={t('services.status.expired')} />
+  } else if (expired) {
+    status = t('services.status.expired')
     action = (
       <Button
         loading={connecting}
@@ -43,7 +50,6 @@ export function ServiceRow({ service, connection, connecting, onConnect, onManag
       </Button>
     )
   } else if (service.auth === 'none') {
-    status = <span className={styles.rowStatus}>{t('services.status.noAccount')}</span>
     action = (
       <Button
         variant="secondary"
@@ -54,7 +60,6 @@ export function ServiceRow({ service, connection, connecting, onConnect, onManag
       </Button>
     )
   } else {
-    status = <span className={styles.rowStatus}>{t('services.status.notConnected')}</span>
     action = <ConnectButton service={service} pending={connecting} onConnect={onConnect} short />
   }
   return (
@@ -62,8 +67,11 @@ export function ServiceRow({ service, connection, connecting, onConnect, onManag
       <ServiceIcon service={service.name} />
       <span className={styles.rowText}>
         <span className={styles.rowTitle}>{service.title}</span>
-        {status}
+        <span className={styles.rowStatus}>{status}</span>
       </span>
+      {!expired && (
+        <Switch checked={enabled} onChange={onToggle} label={t('services.enableOf', { service: service.title })} />
+      )}
       {action}
     </li>
   )

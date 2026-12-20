@@ -78,12 +78,14 @@
   --space-3xl: 2rem;
   --space-4xl: 2.5rem;
   --page-margin: 1.5rem;
-  --page-max-width: 90rem;
+  --page-max-width: 100rem;
   --block-gap: 1.25rem;
 
   /* Navigation */
   --nav-height: 3.5rem;
   --sidebar-width: 15rem;
+  --root-scale-large: 112.5%;
+  --root-scale-xl: 125%;
   --tab-bar-height: 3.75rem;
   --touch-target: 2.5rem;
 

@@ -63,74 +63,49 @@
 
 /* Cards */
 
-.card,
-.compactCard {
+.card {
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: var(--space-sm);
   min-width: 0;
+  padding: var(--space-md);
   background: var(--surface-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.card {
-  padding-top: var(--space-md);
-}
-
-.compactCard {
-  gap: var(--space-sm);
-  padding: var(--space-md);
-}
-
-.card:hover,
-.compactCard:hover {
-  border-color: var(--border-field);
 }
 
 .cardHeader {
   display: flex;
   gap: var(--space-sm);
-  align-items: flex-start;
-  min-width: 0;
-}
-
-.card .cardHeader {
-  padding: 0 var(--space-md);
-}
-
-.cardHeading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  align-items: flex-start;
+  align-items: center;
   min-width: 0;
 }
 
 .cardTitle {
-  font-size: var(--font-size-md);
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-lg);
   font-weight: 600;
-}
-
-.compactCard .cardTitle {
-  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
 }
 
 .cardDescription {
   color: var(--text-secondary);
-  font-size: var(--font-size-xs);
-  line-height: 1.45;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
 }
 
-.cardBody {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  padding: var(--space-sm) var(--space-md);
+.status,
+.statusWarning {
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.statusWarning {
+  color: var(--status-warning);
+  font-weight: 600;
 }
 
 .cardActions {
@@ -139,20 +114,14 @@
   gap: var(--space-xs);
   align-items: center;
   margin-top: auto;
-  padding: var(--space-sm) var(--space-md);
-  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--space-sm);
 }
 
 .cardActions > button,
-.compactActions > button,
 .row > button {
   padding-inline: var(--space-sm);
   font-weight: 500;
   white-space: normal;
-}
-
-.cardActions > button {
-  flex: 1 1 auto;
 }
 
 .compactActions {
@@ -332,6 +301,14 @@
 }
 
 .cardSwitch {
+  display: flex;
   flex-shrink: 0;
+  gap: var(--space-xs);
+  align-items: center;
   margin-left: auto;
+}
+
+.switchText {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
 }

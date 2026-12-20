@@ -114,76 +114,81 @@
         ]
       },
       "terms": {
-        "intro": "AREA connects an event to one or more reactions. These terms cover testing the web client as part of the educational project.",
+        "intro": "The rules for using AREA, in plain words.",
         "sections": [
           {
             "id": "access",
-            "title": "Access to the demo",
+            "title": "Using AREA",
             "paragraphs": [
-              "Use fictional information and a test-only password. Do not enter work credentials, sensitive data or information about others. Sign out on shared devices."
+              "AREA is a school project: use it with fictitious data and a password you use nowhere else. Do not enter work credentials, sensitive data or information about other people.",
+              "On a shared computer, remember to sign out."
             ]
           },
           {
             "id": "workflows",
-            "title": "Creating and running workflows",
+            "title": "What a workflow does",
             "paragraphs": [
-              "A trigger starts a workflow. A condition can select a branch. Each reaction uses the fields you configure. Check content and recipients, especially when reusing an earlier result.",
-              "In mock or hybrid mode, saving a workflow schedules no live server action. A successful demo run does not confirm delivery of a message or creation of an external document."
+              "A workflow links an event (for example “an email arrives”) to one or more reactions (for example “save it to Drive”). You choose what it sends and to whom: review it before turning it on.",
+              "In the demo version, saving a workflow triggers nothing real. A success in the history does not prove that a message was sent or a file created."
             ]
           },
           {
             "id": "services",
-            "title": "Third-party services and permissions",
+            "title": "Connected services",
             "paragraphs": [
-              "Only connect accounts you are authorised to use. Check each service’s requested permissions. For live connections, also review access in your provider account.",
-              "Disabling a workflow or revoking a permission does not recall sent messages or remove previously created files."
+              "Only connect accounts you are allowed to use, and check the permissions requested. You can turn a service off or disconnect it at any time from the Services page, and remove access from the provider's own account.",
+              "Turning off a workflow or removing an authorization does not undo messages already sent or files already created."
             ]
           },
           {
             "id": "use",
-            "title": "Permitted use and security",
+            "title": "What is not allowed",
             "paragraphs": [
-              "Do not use AREA for unsolicited messaging, bypassing permissions, collecting data without authorisation or disrupting a service. If unexpected data appears, stop testing and notify the organiser without sharing the content."
+              "Do not use AREA to send unsolicited messages, bypass permissions, collect data without consent or disrupt a service.",
+              "If you see data that is not yours, stop and tell the person running the demo."
             ]
           },
           {
             "id": "availability",
-            "title": "Availability and end of testing",
+            "title": "Availability",
             "paragraphs": [
-              "Development work may reset the demo. Avoid using it for critical tasks. Export tests you want to keep before closing the tab or deleting your account. Protect downloaded files."
+              "AREA is provided as is, with no guarantee of availability. Demo data may be erased at any time."
             ]
           }
         ]
       },
       "notice": {
-        "intro": "AREA is an educational project developed at Epitech in 2026. This notice covers the web client demo.",
+        "intro": "Who is behind AREA and where to find it.",
         "sections": [
           {
             "id": "publisher",
-            "title": "Publisher and publication director",
+            "title": "Who publishes AREA?",
             "paragraphs": [
-              "The project demonstrates a workflow builder. Epitech is named to identify the educational setting. The publisher’s identity, address, contact details and publication director still need confirmation for public release."
+              "AREA is an educational project built at Epitech in 2026 by a team of students. It is not published by a company.",
+              "The publisher's name, address and publication director will be listed here before any public release."
             ]
           },
           {
             "id": "hosting",
-            "title": "Hosting and infrastructure",
+            "title": "Where is it hosted?",
             "paragraphs": [
-              "In a local demo the development machine serves the web client. The hybrid API may run separately. The public host’s name, address and telephone number and the processing locations remain to be provided."
+              "In the demo, the app runs on the team's computer. For a public release, the host's name and contact details will be added here."
             ]
           },
           {
             "id": "ownership",
-            "title": "Content, trademarks and software",
+            "title": "Brands and software",
             "paragraphs": [
-              "Service names and logos identify integrations and remain associated with their respective owners. Their presence does not imply endorsement. Software libraries retain their own licences."
+              "Names and logos of services (GitHub, Google, Discord, Notion…) belong to their owners and only identify the connections. They do not mean these services endorse the project.",
+              "Libraries used keep their own licences."
             ]
           },
           {
             "id": "contact",
-            "title": "Contact and reporting",
+            "title": "Contact us",
             "paragraphs": [
-              "To report a problem, give the demo organiser the page, approximate time and relevant steps. Redact addresses, tokens and personal content from screenshots. No dedicated public contact has been confirmed yet."
+              "To report a problem, tell the team which page, what time and what you were doing. Hide addresses, tokens and personal information on any screenshot.",
+              "No public contact is defined yet: write to the person who gave you access to the demo."
             ]
           }
         ]
@@ -192,10 +197,10 @@
     "backHome": "Back to the home page",
     "updated": "AREA project · Updated 14 December 2026",
     "contents": "Contents",
-    "demo": "Local demo",
+    "demo": "Demo",
     "server": "Server version",
-    "testWarning": "Demo only. Use a fictional email and a unique test password. The demo can store this password in plain text in this tab.",
-    "serverWarning": "Requests go to the configured API. Retention arrangements and operator details remain unconfirmed. Use fictional data only.",
+    "testWarning": "Test version: use fictitious data.",
+    "serverWarning": "Data is sent to the configured server. Use fictitious data.",
     "manage": "Manage my data in settings (sign-in required)",
     "rights": "Understand my rights with the CNIL (in French)",
     "complaint": "File a complaint with the CNIL (in French)",
@@ -399,7 +404,7 @@
     "others": "Other services",
     "noAccount": "No account is connected. Your workflows cannot trigger anything until a service is linked.",
     "status": {
-      "connected": "Connected",
+      "connected": "Connected · {{account}}",
       "expired": "Access expired",
       "notConnected": "Not connected",
       "noAccount": "No account needed",
@@ -423,8 +428,8 @@
     "connect": "Connect {{service}}",
     "connectShort": "Connect",
     "connectWith": "Connect with {{provider}}",
-    "seeActions": "See the actions",
-    "seeActionsOf": "See the actions of {{service}}",
+    "seeActions": "See what it offers",
+    "seeActionsOf": "See what {{service}} offers",
     "connectError": "The connection to {{service}} could not start. Try again.",
     "connectedDone": "{{service}} is connected.",
     "access": {
@@ -471,18 +476,63 @@
       "drive_save_file": "Save a file to Drive",
       "send_email": "Send an email",
       "create_page": "Create a page",
-      "append_to_page": "Append to a page"
+      "append_to_page": "Append to a page",
+      "send_direct_message": "Send a private message"
     },
     "enableOf": "Enable {{service}}",
     "enabledDone": "{{service}} is enabled.",
     "pausedDone": "{{service}} is disabled: its workflows are paused.",
-    "demoAccount": "Demo account",
+    "demoAccount": "demo",
     "connectDialog": {
       "title": "Connect {{service}}",
       "authorize": "Authorize {{service}}",
       "can": "{{service}} will be able to:",
       "local": "The server cannot handle this connection yet: the account is stored in this browser. You can build workflows with it, but they will not run."
-    }
+    },
+    "plannedFields": {
+      "repository": "Repository",
+      "assignee": "Assignee",
+      "label": "Label",
+      "has_attachment": "With attachment",
+      "calendar": "Calendar",
+      "lead_hours": "Warn how many hours before",
+      "folder": "Folder",
+      "name": "File name",
+      "source_message_id": "Source email",
+      "to": "Recipient",
+      "subject": "Subject",
+      "body": "Body",
+      "user": "Person",
+      "content": "Message",
+      "database": "Database",
+      "title": "Title",
+      "properties": "Properties",
+      "page_id": "Page"
+    },
+    "plannedOutputs": {
+      "number": "Number",
+      "title": "Title",
+      "url": "Link",
+      "assignee": "Assignee",
+      "repository": "Repository",
+      "labels": "Labels",
+      "label": "Label",
+      "stargazer": "Person who starred",
+      "stars_count": "Number of stars",
+      "message_id": "Message id",
+      "from": "Sender",
+      "subject": "Subject",
+      "snippet": "Start of the message",
+      "attachment_names": "Attachment names",
+      "event_id": "Event id",
+      "start": "Start",
+      "location": "Location",
+      "file_id": "File id",
+      "page_id": "Page id",
+      "block_id": "Block id"
+    },
+    "switchOn": "On",
+    "switchOff": "Off"
   },
   "oauth": {
     "title": "Connecting to {{service}}",
@@ -510,15 +560,15 @@
     "saveError": "The workflow could not be saved. Try again.",
     "invalid": "The workflow cannot be saved: fix the flagged steps.",
     "invalidServer": "The server refused the workflow: fix the flagged steps.",
-    "needTrigger": "Choose a trigger.",
+    "needTrigger": "Choose what starts the workflow.",
     "needReaction": "Add at least one reaction.",
     "notFound": "This workflow does not exist or was deleted.",
     "catalog": {
-      "chooseTrigger": "Choose a trigger",
+      "chooseTrigger": "Choose what starts the workflow",
       "addStep": "Add an action",
       "filter": "Search a service or an action",
       "logic": "Logic",
-      "condition": "Split into two branches",
+      "condition": "Condition: do one or the other",
       "conditionService": "Condition",
       "noResult": "No result for “{{query}}”.",
       "empty": "No connected service offers this step.",
@@ -531,7 +581,7 @@
       "ifFalse": "If false",
       "editPrefix": "Edit the step",
       "errors": "has errors",
-      "if": "If",
+      "if": "When",
       "then": "Then",
       "yes": "Yes",
       "no": "No",
@@ -551,34 +601,34 @@
       "timerHour": "Enter a value between 0 and 23",
       "label": "Step settings",
       "close": "Close the step settings",
-      "triggerOf": "{{service}}, trigger",
+      "triggerOf": "{{service}}, event",
       "reactionOf": "{{service}}, reaction",
-      "keys": "Keys available at this step",
-      "keysNone": "No key: the trigger is the first step.",
+      "keys": "Information from the previous step",
+      "keysNone": "None: this is the first step.",
       "insert": "Insert",
       "keysHelp": "A key puts in the field the value published by an earlier step.",
       "publishes": "This step publishes {{keys}}.",
       "onMissing": "If a value is missing at run time",
       "onMissingOptions": {
-        "fail": "Stop the run and mark it as failed",
+        "fail": "Stop and mark as failed",
         "skip": "Skip this step and go on",
         "empty": "Replace it with an empty text"
       },
       "delete": "Delete this step",
-      "changeTrigger": "Change the trigger",
+      "changeTrigger": "Change the event",
       "required": "This field is required.",
       "unknownKey": "{{key}} is not published by any earlier step. The workflow cannot be saved while it stays in this field.",
-      "conditionTitle": "Split into two branches",
-      "conditionLeft": "Compared value",
-      "conditionLeftPlaceholder": "Choose a key",
+      "conditionTitle": "Condition: do one or the other",
+      "conditionLeft": "Information to check",
+      "conditionLeftPlaceholder": "Choose an information",
       "conditionOperator": "Comparison",
-      "conditionRight": "Expected value",
+      "conditionRight": "Must be",
       "conditionHelp": "The reactions of the “If true” branch run when the comparison is true, those of “If false” otherwise. Both branches end the workflow.",
       "deleteCondition": "Delete the condition",
       "deleteConditionTitle": "Delete the condition?",
       "deleteConditionText_one": "The reaction placed in its branches will be deleted too.",
       "deleteConditionText_other": "The {{count}} reactions placed in its branches will be deleted too.",
-      "fromTrigger": "Trigger {{service}}"
+      "fromTrigger": "Event {{service}}"
     },
     "info": {
       "title": "Description",

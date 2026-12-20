@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { ButtonLink } from '@/components/ui/Button'
 import { demoMode } from '@/demo'
 import styles from './NotFound.module.css'
 
@@ -55,9 +54,6 @@ export function LegalDocument({ title, section }: { title: string; section: 'pri
             )}
           </section>
         ))}
-        <ButtonLink to="/" variant="secondary">
-          {t('legal.backHome')}
-        </ButtonLink>
       </div>
     </article>
   )

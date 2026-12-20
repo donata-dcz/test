@@ -5,9 +5,7 @@ import { validationErrors } from '@/api/client'
 import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { Icon } from '@/components/ui/Icon'
-import { cx } from '@/utils/cx'
 import { Notice } from '@/components/ui/Notice'
-import { StatusBadge } from '@/components/ui/StatusBadge'
 import type { CatalogService } from '@/features/services/types'
 import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '@/features/workflows/types'
@@ -154,26 +152,15 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
   const panel = inspector(true)
   const time = (iso: string) =>
     new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
-  const checks = [
-    { key: 'trigger', done: Boolean(state.trigger) },
-    {
-      key: 'reaction',
-      done:
-        state.reactions.length +
-          (state.condition ? state.condition.if_true.length + state.condition.if_false.length : 0) >
-        0,
-    },
-    { key: 'name', done: Boolean(state.name.trim()) },
-  ]
   const status = state.dirty ? (
-    <StatusBadge tone="warning" label={t('builder.unsaved')} />
+    <span className={styles.unsavedText}>{t('builder.unsaved')}</span>
   ) : savedAt ? (
     <span className={styles.saved}>
       <Icon name="check" size={16} />
       {t('builder.savedAt', { time: time(savedAt) })}
     </span>
   ) : workflow ? null : (
-    <StatusBadge tone="neutral" label={t('builder.draft')} />
+    <span className={styles.unsavedText}>{t('builder.draft')}</span>
   )
   return (
     <div className={styles.builder}>
@@ -229,14 +216,6 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
                 onChange={(event) => dispatch({ type: 'info', field: 'description', value: event.target.value })}
               />
             </div>
-            <ul className={styles.checks} aria-label={t('builder.footer.checks')}>
-              {checks.map((check) => (
-                <li key={check.key} className={cx(styles.check, check.done && styles.checkDone)}>
-                  <Icon name={check.done ? 'circle-check' : 'circle'} size={16} />
-                  {t(`builder.footer.${check.key}`)}
-                </li>
-              ))}
-            </ul>
             <Button icon="check" loading={saving} onClick={() => void save()}>
               {t('builder.save')}
             </Button>
