@@ -13,9 +13,10 @@ export interface AccountMenuProps {
   email: string
   onSignOut: () => void
   onSavePreferences: (preferences: { language?: Language; theme?: ThemePreference }) => void
+  placement?: 'top' | 'side'
 }
 
-export function AccountAvatar({ username, email, onSignOut, onSavePreferences }: AccountMenuProps) {
+export function AccountAvatar({ username, email, onSignOut, onSavePreferences, placement = 'top' }: AccountMenuProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const panelId = useId()
@@ -48,7 +49,7 @@ export function AccountAvatar({ username, email, onSignOut, onSavePreferences }:
   }, [open])
 
   return (
-    <div className={styles.account} ref={wrapRef}>
+    <div className={styles.account} ref={wrapRef} data-placement={placement}>
       <button
         ref={buttonRef}
         type="button"
@@ -58,7 +59,18 @@ export function AccountAvatar({ username, email, onSignOut, onSavePreferences }:
         aria-label={t('nav.account', { name: username, initials: initials(username) })}
         onClick={() => setOpen((current) => !current)}
       >
-        <span aria-hidden="true">{initials(username)}</span>
+        {placement === 'side' ? (
+          <>
+            <span className={styles.avatarInitials} aria-hidden="true">
+              {initials(username)}
+            </span>
+            <span className={styles.avatarName} aria-hidden="true">
+              {username}
+            </span>
+          </>
+        ) : (
+          <span aria-hidden="true">{initials(username)}</span>
+        )}
       </button>
       <div id={panelId} className={styles.panel} hidden={!open}>
         <div className={styles.identity}>

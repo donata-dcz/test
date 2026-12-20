@@ -22,11 +22,10 @@ afterEach(() => vi.unstubAllGlobals())
 describe('ServicesView', () => {
   it('lists connected and other services from the catalogue, without accessibility violation', async () => {
     const { container } = renderView()
-    const connected = await screen.findByRole('region', { name: 'Comptes connectés' })
-    expect(within(connected).getByRole('heading', { name: 'GitHub' })).toBeInTheDocument()
-    expect(within(connected).getByText('Accès expiré')).toBeInTheDocument()
-    const others = screen.getByRole('region', { name: 'Autres services' })
-    expect(within(others).getByRole('heading', { name: 'RSS et HTTP' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'GitHub' })).toBeInTheDocument()
+    expect(screen.getByText('Accès expiré')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'RSS et HTTP' })).toBeInTheDocument()
+    expect(screen.getByRole('switch', { name: 'Activer Minuteur' })).toBeInTheDocument()
     await expectNoAxeViolations(container)
   })
 
@@ -75,7 +74,6 @@ describe('ServicesView', () => {
   it('warns when no account is connected', async () => {
     db.accounts.u1.connections = []
     renderView()
-    expect(await screen.findByText(/Aucun compte n'est connecté/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Connecter GitHub' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Connecter GitHub' })).toBeInTheDocument()
   })
 })

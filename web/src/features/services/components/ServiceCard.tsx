@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
-import { StatusBadge } from '@/components/ui/StatusBadge'
-import { formatDate } from '@/utils/format'
+import { Switch } from '@/components/ui/Switch'
 import type { CatalogService, Connection } from '../types'
 import { ConnectButton } from './ConnectButton'
 import { ServiceIcon } from './ServiceIcon'
@@ -10,42 +9,59 @@ import styles from './Services.module.css'
 interface ServiceCardProps {
   service: CatalogService
   connection?: Connection
-  compact?: boolean
+  enabled: boolean
   connecting: boolean
   onConnect: () => void
   onShowAccess: () => void
   onDisconnect: () => void
   onShowActions: () => void
+  onToggle: (enabled: boolean) => void
 }
 
 export function ServiceCard({
   service,
   connection,
-  compact,
+  enabled,
   connecting,
   onConnect,
   onShowAccess,
   onDisconnect,
   onShowActions,
+  onToggle,
 }: ServiceCardProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const titleId = `service-${service.name}`
+  const expired = connection?.status === 'expired'
+  const connected = connection?.status === 'connected'
 
-  let badge = null
-  let body = null
-  let actions = null
-  if (connection?.status === 'connected') {
-    badge = <StatusBadge tone="success" label={t('services.status.connected')} />
-    body = (
-      <>
-        <p>{t('services.account', { account: connection.account })}</p>
-        <p>
-          {connection.workflows.length
-            ? t('services.usedBy', { count: connection.workflows.length })
-            : t('services.usedByNone')}
-        </p>
-      </>
-    )
+  let status = t(service.auth === 'none' ? 'services.status.noAccount' : 'services.status.notConnected')
+  if (connected) status = t('services.status.connected', { account: connection.account })
+  if (expired) status = t('services.status.expired')
+
+  const seeActions = (
+    <Button
+      variant="secondary"
+      icon="bolt"
+      onClick={onShowActions}
+      aria-label={t('services.seeActionsOf', { service: service.title })}
+    >
+      {t('services.seeActions')}
+    </Button>
+  )
+  const disconnect = (
+    <Button
+      variant="secondary"
+      danger
+      icon="logout"
+      onClick={onDisconnect}
+      aria-label={t('services.disconnectOf', { service: service.title })}
+    >
+      {t('services.disconnect')}
+    </Button>
+  )
+
+  let actions
+  if (connected)
     actions = (
       <>
         <Button
@@ -55,27 +71,10 @@ export function ServiceCard({
         >
           {t('services.seeAccess')}
         </Button>
-        <Button
-          variant="secondary"
-          danger
-          icon="logout"
-          onClick={onDisconnect}
-          aria-label={t('services.disconnectOf', { service: service.title })}
-        >
-          {t('services.disconnect')}
-        </Button>
+        {disconnect}
       </>
     )
-  } else if (connection?.status === 'expired') {
-    badge = <StatusBadge tone="warning" label={t('services.status.expired')} />
-    body = (
-      <p>
-        {t('services.expiredText', {
-          count: connection.workflows.length,
-          date: formatDate(connection.expired_at ?? connection.connected_at, i18n.language),
-        })}
-      </p>
-    )
+  else if (expired)
     actions = (
       <>
         <Button
@@ -85,57 +84,35 @@ export function ServiceCard({
         >
           {t('services.reconnect')}
         </Button>
-        <Button
-          variant="secondary"
-          danger
-          icon="logout"
-          onClick={onDisconnect}
-          aria-label={t('services.disconnectOf', { service: service.title })}
-        >
-          {t('services.disconnect')}
-        </Button>
+        {disconnect}
       </>
     )
-  } else {
-    const noAccount = service.auth === 'none'
-    badge = compact ? null : (
-      <StatusBadge tone="neutral" label={t(noAccount ? 'services.status.noAccount' : 'services.status.notConnected')} />
+  else if (service.auth === 'none') actions = seeActions
+  else
+    actions = (
+      <>
+        <ConnectButton service={service} pending={connecting} onConnect={onConnect} />
+        {seeActions}
+      </>
     )
-    body = compact ? null : <p>{service.description}</p>
-    actions = noAccount ? (
-      <Button
-        variant="secondary"
-        icon="bolt"
-        fullWidth
-        onClick={onShowActions}
-        aria-label={t('services.seeActionsOf', { service: service.title })}
-      >
-        {t('services.seeActions')}
-      </Button>
-    ) : (
-      <ConnectButton service={service} pending={connecting} onConnect={onConnect} fullWidth={compact} />
-    )
-  }
 
   return (
-    <article className={compact ? styles.compactCard : styles.card} aria-labelledby={titleId}>
+    <article className={styles.card} aria-labelledby={titleId}>
       <header className={styles.cardHeader}>
-        <ServiceIcon service={service.name} iconSize={compact ? 20 : 22} />
-        <div className={styles.cardHeading}>
-          <h3 id={titleId} className={styles.cardTitle}>
-            {service.title}
-          </h3>
-          {compact ? (
-            <p className={styles.cardDescription}>
-              {service.auth === 'none' ? t('services.status.noAccount') : service.description}
-            </p>
-          ) : (
-            badge
-          )}
-        </div>
+        <ServiceIcon service={service.name} iconSize={22} />
+        <h2 id={titleId} className={styles.cardTitle}>
+          {service.title}
+        </h2>
+        {!expired && (
+          <label className={styles.cardSwitch}>
+            <span className={styles.switchText}>{t(enabled ? 'services.switchOn' : 'services.switchOff')}</span>
+            <Switch checked={enabled} onChange={onToggle} label={t('services.enableOf', { service: service.title })} />
+          </label>
+        )}
       </header>
-      {body && <div className={styles.cardBody}>{body}</div>}
-      <div className={compact ? styles.compactActions : styles.cardActions}>{actions}</div>
+      <p className={styles.cardDescription}>{service.description}</p>
+      <p className={expired ? styles.statusWarning : styles.status}>{status}</p>
+      <div className={styles.cardActions}>{actions}</div>
     </article>
   )
 }

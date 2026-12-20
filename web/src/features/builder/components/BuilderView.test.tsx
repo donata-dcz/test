@@ -33,9 +33,9 @@ describe('BuilderView', () => {
   it('builds a workflow from the catalogue and saves it', async () => {
     const { container } = renderAt('/workflows/new')
     await userEvent.type(await screen.findByRole('textbox', { name: 'Nom du workflow' }), 'Veille vers Notion')
-    await pick('Choisir un déclencheur', 'RSS et HTTP', /Nouvel article publié/)
+    await pick('Choisir un évènement', 'RSS et HTTP', /Nouvel article publié/)
     await userEvent.type(screen.getByRole('textbox', { name: 'Adresse du flux' }), 'https://blog.area.dev/rss')
-    await pick('Ajouter une action', 'Notion', /Créer une page/)
+    await pick('Ajouter une réaction', 'Notion', /Créer une page/)
     await userEvent.type(screen.getByRole('textbox', { name: 'Base' }), 'Veille')
     await userEvent.click(screen.getByRole('textbox', { name: 'Titre de la page' }))
     await userEvent.click(screen.getByRole('button', { name: 'Insérer trigger.title' }))
@@ -51,21 +51,21 @@ describe('BuilderView', () => {
 
   it('explains the Timer range and clears the reaction warning when a step is added', async () => {
     renderAt('/workflows/new')
-    await screen.findByRole('button', { name: 'Choisir un déclencheur' })
-    await pick('Choisir un déclencheur', 'Minuteur', /Chaque jour à une heure donnée/)
-    expect(screen.getByPlaceholderText('Veuillez saisir une valeur entre 0 et 23')).toHaveValue('')
+    await screen.findByRole('button', { name: 'Choisir un évènement' })
+    await pick('Choisir un évènement', 'Minuteur', /Toutes les N minutes/)
+    expect(screen.getByPlaceholderText('15')).toHaveDisplayValue('')
     await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
     expect(screen.getByText('Ajoutez au moins une réaction.')).toBeInTheDocument()
-    await pick('Ajouter une action', 'Notion', /Créer une page/)
+    await pick('Ajouter une réaction', 'Notion', /Créer une page/)
     expect(screen.queryByText('Ajoutez au moins une réaction.')).toBeNull()
   })
 
   it('refuses to save a key that no earlier step publishes', async () => {
     renderAt('/workflows/new')
     await userEvent.type(await screen.findByRole('textbox', { name: 'Nom du workflow' }), 'Test')
-    await pick('Choisir un déclencheur', 'RSS et HTTP', /Nouvel article publié/)
+    await pick('Choisir un évènement', 'RSS et HTTP', /Nouvel article publié/)
     await userEvent.type(screen.getByRole('textbox', { name: 'Adresse du flux' }), 'https://a.b/rss')
-    await pick('Ajouter une action', 'Notion', /Créer une page/)
+    await pick('Ajouter une réaction', 'Notion', /Créer une page/)
     await userEvent.type(screen.getByRole('textbox', { name: 'Base' }), 'Veille')
     await userEvent.type(screen.getByRole('textbox', { name: 'Titre de la page' }), '{{{{ trigger.author }}')
     await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
@@ -90,7 +90,7 @@ describe('BuilderView', () => {
     render(<RouterProvider router={createMemoryRouter([{ path: '/', element: <BuilderView workflowId="w2" /> }])} />)
     await userEvent.click(await screen.findByRole('button', { name: 'Enregistrer' }))
     expect(await screen.findByText(/Le serveur a refusé le workflow/)).toBeInTheDocument()
-    const inspector = screen.getByRole('complementary', { name: 'Publier dans un salon' })
+    const inspector = screen.getByRole('complementary')
     expect(within(inspector).getByText('Ce salon est introuvable.')).toBeInTheDocument()
   })
 

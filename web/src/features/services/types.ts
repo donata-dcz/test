@@ -25,6 +25,8 @@ export interface CatalogService {
   description: string
   auth: 'oauth2' | 'none'
   provider?: string
+  /** Shown on the Services page but not offered by the server yet. */
+  planned?: boolean
   actions: CatalogItem[]
   reactions: CatalogItem[]
 }
@@ -45,4 +47,8 @@ export interface Connection {
   denied: string[]
   token_refreshed_at: string | null
   manage_url: string | null
+  /** false when the person paused the service; absent means enabled. */
+  enabled?: boolean
+  /** Account kept in this browser only (the server cannot connect this service yet). */
+  local?: boolean
 }

@@ -1,4 +1,5 @@
 import { apiRequest } from './client'
+import { localAccounts } from '@/features/services/localAccounts'
 import type { About, Connection } from '@/features/services/types'
 
 export const servicesApi = {
@@ -13,7 +14,12 @@ export const servicesApi = {
     }
     return about
   },
-  connections: (signal?: AbortSignal) => apiRequest<Connection[]>('/services/connections', { signal }),
+  async connections(signal?: AbortSignal): Promise<Connection[]> {
+    const remote = await apiRequest<Connection[]>('/services/connections', { signal })
+    const local = localAccounts.connections().filter((item) => !remote.some((other) => other.service === item.service))
+    return [...remote, ...local].map((item) => ({ ...item, enabled: !localAccounts.isPaused(item.service) }))
+  },
+  setEnabled: (service: string, enabled: boolean) => Promise.resolve(localAccounts.setEnabled(service, enabled)),
   connect: (service: string, signal?: AbortSignal) =>
     apiRequest<{ authorization_url: string }>(`/services/${encodeURIComponent(service)}/connect`, {
       method: 'POST',
@@ -24,6 +30,9 @@ export const servicesApi = {
       method: 'POST',
       body: { code, state },
     }),
-  disconnect: (service: string) =>
-    apiRequest<void>(`/services/${encodeURIComponent(service)}/connection`, { method: 'DELETE' }),
+  async disconnect(service: string) {
+    if (localAccounts.isLocal(service)) return localAccounts.remove(service)
+    localAccounts.setEnabled(service, true)
+    return apiRequest<void>(`/services/${encodeURIComponent(service)}/connection`, { method: 'DELETE' })
+  },
 }

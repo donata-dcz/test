@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -33,10 +33,10 @@ describe('FastAPI catalogue and health', () => {
       ),
     )
     renderApp('/workflows', { signedIn: true })
-    await screen.findByText('Serveur ou base de données indisponible')
+    await screen.findByText(/Serveur ou base de données indisponible/)
     expect(await screen.findByRole('link', { name: 'Factures Gmail vers Drive' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
-    expect(await screen.findByText('Serveur et base de données disponibles')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText(/Serveur ou base de données indisponible/)).toBeNull())
   })
 
   it('allows retry when the catalogue is empty', async () => {
@@ -46,6 +46,6 @@ describe('FastAPI catalogue and health', () => {
     renderApp('/services', { signedIn: true })
     await screen.findByText('Aucun service disponible pour le moment.')
     await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
-    expect(await screen.findByRole('button', { name: 'Voir les actions de Minuteur' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Voir ce que permet Minuteur' })).toBeInTheDocument()
   })
 })

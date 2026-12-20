@@ -49,141 +49,146 @@
     "project": "AREA project, Epitech 2026",
     "documents": {
       "privacy": {
-        "intro": "This policy explains how AREA uses information to run your automations, where it is stored and how you can control it.",
+        "intro": "What AREA does with your information, where it is kept and how you control it.",
         "sections": [
           {
             "id": "controller",
-            "title": "Who controls your data?",
+            "title": "Who looks after your data?",
             "paragraphs": [
-              "AREA is an educational project developed at Epitech. Each deployment must identify who decides why and how data is processed. The school is not automatically the controller.",
-              "The controller’s identity, contact details and any data protection officer’s contact details have yet to be confirmed. Ask the person hosting your demo for assistance."
+              "AREA is an educational project built at Epitech. For each installation, the person hosting it decides what is collected and why: they are the data controller, not the school.",
+              "Their contact details are not filled in yet. Until then, send your questions to the person who gave you access to the demo."
             ]
           },
           {
             "id": "purposes",
-            "title": "What data is used and why?",
+            "title": "What data, and what for?",
             "paragraphs": [
-              "Account and sign-in. Registration by email requires a username, email address and password. Without them the form cannot create an account. A session identifier restores access. The demo counts failed sign-ins to limit repeated attempts.",
-              "Automations. You choose services, triggers, conditions, reactions and their content. A page title or recipient may identify someone. History shows timestamps, outcomes, errors and sometimes step content to help explain a run.",
-              "Personalisation. Language and theme choices are optional. The site works with default settings."
+              "Account: username, email and password, to sign you in and find your space again.",
+              "Workflows: the services, triggers, actions and messages you set up, so they can run. A page title or a recipient can identify someone.",
+              "History: the time, result and errors of each run, to understand what happened.",
+              "Preferences: language and theme, optional."
             ]
           },
           {
             "id": "basis",
-            "title": "What is the legal basis?",
+            "title": "Why may we use it?",
             "paragraphs": [
-              "The controller must determine and document a basis for each purpose before using real personal data. These bases have not yet been validated for this demo.",
-              "Contract performance can only cover processing necessary for the requested service. Access security may qualify as a legitimate interest after balancing it against individual rights. Accepting the terms does not give consent for other purposes."
+              "Running the service relies on the contract you accept when you create an account. Nothing else is collected without your agreement.",
+              "Before real personal data is used, whoever hosts AREA must document the legal basis for each use. That work has not been done for this demo: use fictitious data only."
             ]
           },
           {
             "id": "storage",
-            "title": "Cookies, storage and retention",
+            "title": "Where is it stored, and for how long?",
             "paragraphs": [
-              "In mock and hybrid modes the tab holds the session and test database (area.mock.session and area.mock.db). Signing out ends the session but leaves the test database available. A temporary marker (area.logoutPending) can allow an interrupted sign-out to be retried.",
-              "This data normally expires when the tab session ends. Browser recovery can restore it. On a shared device, close AREA tabs and clear site data in the browser. This can also erase other local test accounts.",
-              "Language (area.language) and theme (area.theme) remain on the device until changed or local data is cleared. System mode removes the theme preference. The demo web client includes no advertising trackers.",
-              "The 30-day history filter limits what you see. It does not guarantee deletion at that point. Server retention periods for accounts, logs, backups and any cookies remain to be confirmed."
+              "In this browser: your session, language and theme, and the service accounts you connect in demo mode. Signing out ends the session, not the rest. To erase everything, clear this site's data in your browser.",
+              "On the server: your account, workflows and their history. Retention periods are not defined yet. The history's “30 days” filter limits what you see, not what is kept.",
+              "No advertising trackers are used."
             ]
           },
           {
             "id": "sharing",
-            "title": "Recipients and transfers outside Europe",
+            "title": "Who receives my data?",
             "paragraphs": [
-              "The demo simulates accounts and service connections. In hybrid mode the browser also contacts the API for the catalogue and availability. The server may receive technical information such as the IP address, time and requested resource.",
-              "With live integrations the selected service may receive fields sent by your workflow. Check permissions and destinations before activation. Providers, hosting countries, any transfers outside the European Economic Area and related safeguards remain to be documented for each deployment."
+              "When a workflow runs, the service you chose (Discord, GitHub, Google, Notion…) receives what the workflow sends it. Check permissions and destination before enabling a workflow.",
+              "If the server is hosted outside the European Union, your data is transferred there. The host and safeguards must be stated for each installation."
             ]
           },
           {
             "id": "controls",
-            "title": "Access, correct or delete my data",
+            "title": "How do I view, correct or delete it?",
             "paragraphs": [
-              "Open Profile in Settings to correct your username or email. Under Personal data, the demo JSON export includes your profile, workflows and run summaries. It excludes the account password and detailed run steps.",
-              "You can also delete the test account after confirmation. This removes associated records from the active simulated database. Downloaded files and copies held by third parties must be handled separately."
+              "Settings > Profile: change your username and email.",
+              "Settings > Personal data: export your profile, workflows and a summary of runs as JSON, or delete your account. Deleting removes your workflows and history and revokes access to connected services.",
+              "Files you already exported and copies held by third parties are not erased by this."
             ]
           },
           {
             "id": "requests",
-            "title": "Exercise my rights and file a complaint",
+            "title": "What are my rights?",
             "paragraphs": [
-              "The GDPR provides rights of access and rectification. Depending on the applicable conditions, you can request erasure, restriction or portability and object to certain processing. You can withdraw consent at any time for future processing.",
-              "Tell the controller which account and request are involved, without sending your password. If there is reasonable doubt, the controller may request information needed to verify your identity.",
-              "A response is normally due within one month. Complexity or the number of requests may justify two additional months. You must be told why within the first month. You can complain to a supervisory authority, including the CNIL in France."
+              "You can ask for access to your data, correction, erasure, portability, or object to some processing. Say which account is concerned, and never send your password.",
+              "An answer is due within one month, extendable by two months for complex requests. If you disagree, you can contact the CNIL."
             ]
           }
         ]
       },
       "terms": {
-        "intro": "AREA connects an event to one or more reactions. These terms cover testing the web client as part of the educational project.",
+        "intro": "The rules for using AREA, in plain words.",
         "sections": [
           {
             "id": "access",
-            "title": "Access to the demo",
+            "title": "Using AREA",
             "paragraphs": [
-              "Use fictional information and a test-only password. Do not enter work credentials, sensitive data or information about others. Sign out on shared devices."
+              "AREA is a school project: use it with fictitious data and a password you use nowhere else. Do not enter work credentials, sensitive data or information about other people.",
+              "On a shared computer, remember to sign out."
             ]
           },
           {
             "id": "workflows",
-            "title": "Creating and running workflows",
+            "title": "What a workflow does",
             "paragraphs": [
-              "A trigger starts a workflow. A condition can select a branch. Each reaction uses the fields you configure. Check content and recipients, especially when reusing an earlier result.",
-              "In mock or hybrid mode, saving a workflow schedules no live server action. A successful demo run does not confirm delivery of a message or creation of an external document."
+              "A workflow links an event (for example “an email arrives”) to one or more reactions (for example “save it to Drive”). You choose what it sends and to whom: review it before turning it on.",
+              "In the demo version, saving a workflow triggers nothing real. A success in the history does not prove that a message was sent or a file created."
             ]
           },
           {
             "id": "services",
-            "title": "Third-party services and permissions",
+            "title": "Connected services",
             "paragraphs": [
-              "Only connect accounts you are authorised to use. Check each service’s requested permissions. For live connections, also review access in your provider account.",
-              "Disabling a workflow or revoking a permission does not recall sent messages or remove previously created files."
+              "Only connect accounts you are allowed to use, and check the permissions requested. You can turn a service off or disconnect it at any time from the Services page, and remove access from the provider's own account.",
+              "Turning off a workflow or removing an authorization does not undo messages already sent or files already created."
             ]
           },
           {
             "id": "use",
-            "title": "Permitted use and security",
+            "title": "What is not allowed",
             "paragraphs": [
-              "Do not use AREA for unsolicited messaging, bypassing permissions, collecting data without authorisation or disrupting a service. If unexpected data appears, stop testing and notify the organiser without sharing the content."
+              "Do not use AREA to send unsolicited messages, bypass permissions, collect data without consent or disrupt a service.",
+              "If you see data that is not yours, stop and tell the person running the demo."
             ]
           },
           {
             "id": "availability",
-            "title": "Availability and end of testing",
+            "title": "Availability",
             "paragraphs": [
-              "Development work may reset the demo. Avoid using it for critical tasks. Export tests you want to keep before closing the tab or deleting your account. Protect downloaded files."
+              "AREA is provided as is, with no guarantee of availability. Demo data may be erased at any time."
             ]
           }
         ]
       },
       "notice": {
-        "intro": "AREA is an educational project developed at Epitech in 2026. This notice covers the web client demo.",
+        "intro": "Who is behind AREA and where to find it.",
         "sections": [
           {
             "id": "publisher",
-            "title": "Publisher and publication director",
+            "title": "Who publishes AREA?",
             "paragraphs": [
-              "The project demonstrates a workflow builder. Epitech is named to identify the educational setting. The publisher’s identity, address, contact details and publication director still need confirmation for public release."
+              "AREA is an educational project built at Epitech in 2026 by a team of students. It is not published by a company.",
+              "The publisher's name, address and publication director will be listed here before any public release."
             ]
           },
           {
             "id": "hosting",
-            "title": "Hosting and infrastructure",
+            "title": "Where is it hosted?",
             "paragraphs": [
-              "In a local demo the development machine serves the web client. The hybrid API may run separately. The public host’s name, address and telephone number and the processing locations remain to be provided."
+              "In the demo, the app runs on the team's computer. For a public release, the host's name and contact details will be added here."
             ]
           },
           {
             "id": "ownership",
-            "title": "Content, trademarks and software",
+            "title": "Brands and software",
             "paragraphs": [
-              "Service names and logos identify integrations and remain associated with their respective owners. Their presence does not imply endorsement. Software libraries retain their own licences."
+              "Names and logos of services (GitHub, Google, Discord, Notion…) belong to their owners and only identify the connections. They do not mean these services endorse the project.",
+              "Libraries used keep their own licences."
             ]
           },
           {
             "id": "contact",
-            "title": "Contact and reporting",
+            "title": "Contact us",
             "paragraphs": [
-              "To report a problem, give the demo organiser the page, approximate time and relevant steps. Redact addresses, tokens and personal content from screenshots. No dedicated public contact has been confirmed yet."
+              "To report a problem, tell the team which page, what time and what you were doing. Hide addresses, tokens and personal information on any screenshot.",
+              "No public contact is defined yet: write to the person who gave you access to the demo."
             ]
           }
         ]
@@ -192,10 +197,10 @@
     "backHome": "Back to the home page",
     "updated": "AREA project · Updated 14 December 2026",
     "contents": "Contents",
-    "demo": "Local demo",
+    "demo": "Demo",
     "server": "Server version",
-    "testWarning": "Demo only. Use a fictional email and a unique test password. The demo can store this password in plain text in this tab.",
-    "serverWarning": "Requests go to the configured API. Retention arrangements and operator details remain unconfirmed. Use fictional data only.",
+    "testWarning": "Test version: use fictitious data.",
+    "serverWarning": "Data is sent to the configured server. Use fictitious data.",
     "manage": "Manage my data in settings (sign-in required)",
     "rights": "Understand my rights with the CNIL (in French)",
     "complaint": "File a complaint with the CNIL (in French)",
@@ -335,13 +340,9 @@
   },
   "workflows": {
     "title": "My workflows",
-    "summary": "{{total}} workflows, {{active}} of them active",
-    "summaryMobile": "{{active}} active out of {{total}}, {{failures}} failure in 24 h",
     "search": "Search for a workflow",
-    "searchPlaceholder": "Search by name or by service",
-    "searchPlaceholderMobile": "Search for a workflow",
+    "searchPlaceholder": "Search",
     "all": "All workflows",
-    "healthOk": "Server and database available",
     "healthDegraded": "Server or database unavailable",
     "columns": {
       "name": "Name",
@@ -376,28 +377,25 @@
       "error": "The deletion did not succeed. Try again."
     },
     "empty": {
-      "summary": "No workflow yet.",
       "title": "Create your first workflow",
-      "text": "A workflow links an event to one or more actions. For example: when an invoice arrives in Gmail, save it in Drive and then tell the team on Discord.",
-      "connect": "Connect a service",
-      "steps": "Getting started",
-      "step1": "Connect a service",
-      "step1Text": "Gmail, GitHub, Discord and the others are connected from the Services page.",
-      "step2": "Choose a trigger",
-      "step2Text": "The event that will start the workflow, for example a new email.",
-      "step3": "Add reactions",
-      "step3Text": "What should happen next, in the order you want.",
-      "done": "Done"
+      "text": "A workflow links an event to an action.",
+      "connect": "Connect a service"
     },
     "runsThisWeek_one": "run this week",
     "runsThisWeek_other": "runs this week",
     "failures24h_one": "failure in 24 h",
     "failures24h_other": "failures in 24 h",
-    "new": "New workflow"
+    "new": "New workflow",
+    "filter": {
+      "label": "Filter",
+      "all": "All",
+      "active": "Active",
+      "failed": "Failed"
+    }
   },
   "services": {
     "title": "Services",
-    "intro": "Connect the accounts your workflows can use. AREA receives limited access through OAuth2, never sees your passwords, and encrypts the tokens it keeps. You can remove an access at any time.",
+    "intro": "Connect the accounts your workflows can use.",
     "emptyCatalog": "No services are available yet.",
     "introShort": "Connect the accounts your workflows can use.",
     "summary": "{{active}} active accounts, {{expired}} to reconnect.",
@@ -406,10 +404,12 @@
     "others": "Other services",
     "noAccount": "No account is connected. Your workflows cannot trigger anything until a service is linked.",
     "status": {
-      "connected": "Connected",
+      "connected": "Connected · {{account}}",
       "expired": "Access expired",
       "notConnected": "Not connected",
-      "noAccount": "No account needed"
+      "noAccount": "No account needed",
+      "soon": "Coming soon",
+      "paused": "Disabled"
     },
     "account": "Account {{account}}",
     "usedBy_one": "Used by {{count}} workflow",
@@ -428,8 +428,8 @@
     "connect": "Connect {{service}}",
     "connectShort": "Connect",
     "connectWith": "Connect with {{provider}}",
-    "seeActions": "See the actions",
-    "seeActionsOf": "See the actions of {{service}}",
+    "seeActions": "See what it offers",
+    "seeActionsOf": "See what {{service}} offers",
     "connectError": "The connection to {{service}} could not start. Try again.",
     "connectedDone": "{{service}} is connected.",
     "access": {
@@ -460,7 +460,79 @@
       "create": "Create a workflow"
     },
     "summaryAllActive": "{{active}} active accounts.",
-    "summaryShortAllActive": "{{active}} active"
+    "summaryShortAllActive": "{{active}} active",
+    "planned": {
+      "github": "GitHub issues, stars and repositories.",
+      "google": "Gmail, Calendar and Drive.",
+      "notion": "Notion pages and databases."
+    },
+    "plannedItems": {
+      "issue_assigned": "An issue is assigned to me",
+      "issue_labeled": "An issue gets a label",
+      "repo_starred": "A repository is starred",
+      "create_issue": "Create an issue",
+      "email_received": "An email arrives",
+      "calendar_event_upcoming": "An event is coming up",
+      "drive_save_file": "Save a file to Drive",
+      "send_email": "Send an email",
+      "create_page": "Create a page",
+      "append_to_page": "Append to a page",
+      "send_direct_message": "Send a private message"
+    },
+    "enableOf": "Enable {{service}}",
+    "enabledDone": "{{service}} is enabled.",
+    "pausedDone": "{{service}} is disabled: its workflows are paused.",
+    "demoAccount": "demo",
+    "connectDialog": {
+      "title": "Connect {{service}}",
+      "authorize": "Authorize {{service}}",
+      "can": "{{service}} will be able to:",
+      "local": "The server cannot handle this connection yet: the account is stored in this browser. You can build workflows with it, but they will not run."
+    },
+    "plannedFields": {
+      "repository": "Repository",
+      "assignee": "Assignee",
+      "label": "Label",
+      "has_attachment": "With attachment",
+      "calendar": "Calendar",
+      "lead_hours": "Warn how many hours before",
+      "folder": "Folder",
+      "name": "File name",
+      "source_message_id": "Source email",
+      "to": "Recipient",
+      "subject": "Subject",
+      "body": "Body",
+      "user": "Person",
+      "content": "Message",
+      "database": "Database",
+      "title": "Title",
+      "properties": "Properties",
+      "page_id": "Page"
+    },
+    "plannedOutputs": {
+      "number": "Number",
+      "title": "Title",
+      "url": "Link",
+      "assignee": "Assignee",
+      "repository": "Repository",
+      "labels": "Labels",
+      "label": "Label",
+      "stargazer": "Person who starred",
+      "stars_count": "Number of stars",
+      "message_id": "Message id",
+      "from": "Sender",
+      "subject": "Subject",
+      "snippet": "Start of the message",
+      "attachment_names": "Attachment names",
+      "event_id": "Event id",
+      "start": "Start",
+      "location": "Location",
+      "file_id": "File id",
+      "page_id": "Page id",
+      "block_id": "Block id"
+    },
+    "switchOn": "On",
+    "switchOff": "Off"
   },
   "oauth": {
     "title": "Connecting to {{service}}",
@@ -488,15 +560,15 @@
     "saveError": "The workflow could not be saved. Try again.",
     "invalid": "The workflow cannot be saved: fix the flagged steps.",
     "invalidServer": "The server refused the workflow: fix the flagged steps.",
-    "needTrigger": "Choose a trigger.",
+    "needTrigger": "Choose what starts the workflow.",
     "needReaction": "Add at least one reaction.",
     "notFound": "This workflow does not exist or was deleted.",
     "catalog": {
-      "chooseTrigger": "Choose a trigger",
+      "chooseTrigger": "Choose what starts the workflow",
       "addStep": "Add an action",
       "filter": "Search a service or an action",
       "logic": "Logic",
-      "condition": "Split into two branches",
+      "condition": "Condition: do one or the other",
       "conditionService": "Condition",
       "noResult": "No result for “{{query}}”.",
       "empty": "No connected service offers this step.",
@@ -509,7 +581,7 @@
       "ifFalse": "If false",
       "editPrefix": "Edit the step",
       "errors": "has errors",
-      "if": "If",
+      "if": "When",
       "then": "Then",
       "yes": "Yes",
       "no": "No",
@@ -529,34 +601,34 @@
       "timerHour": "Enter a value between 0 and 23",
       "label": "Step settings",
       "close": "Close the step settings",
-      "triggerOf": "{{service}}, trigger",
+      "triggerOf": "{{service}}, event",
       "reactionOf": "{{service}}, reaction",
-      "keys": "Keys available at this step",
-      "keysNone": "No key: the trigger is the first step.",
+      "keys": "Information from the previous step",
+      "keysNone": "None: this is the first step.",
       "insert": "Insert",
       "keysHelp": "A key puts in the field the value published by an earlier step.",
       "publishes": "This step publishes {{keys}}.",
       "onMissing": "If a value is missing at run time",
       "onMissingOptions": {
-        "fail": "Stop the run and mark it as failed",
+        "fail": "Stop and mark as failed",
         "skip": "Skip this step and go on",
         "empty": "Replace it with an empty text"
       },
       "delete": "Delete this step",
-      "changeTrigger": "Change the trigger",
+      "changeTrigger": "Change the event",
       "required": "This field is required.",
       "unknownKey": "{{key}} is not published by any earlier step. The workflow cannot be saved while it stays in this field.",
-      "conditionTitle": "Split into two branches",
-      "conditionLeft": "Compared value",
-      "conditionLeftPlaceholder": "Choose a key",
+      "conditionTitle": "Condition: do one or the other",
+      "conditionLeft": "Information to check",
+      "conditionLeftPlaceholder": "Choose an information",
       "conditionOperator": "Comparison",
-      "conditionRight": "Expected value",
+      "conditionRight": "Must be",
       "conditionHelp": "The reactions of the “If true” branch run when the comparison is true, those of “If false” otherwise. Both branches end the workflow.",
       "deleteCondition": "Delete the condition",
       "deleteConditionTitle": "Delete the condition?",
       "deleteConditionText_one": "The reaction placed in its branches will be deleted too.",
       "deleteConditionText_other": "The {{count}} reactions placed in its branches will be deleted too.",
-      "fromTrigger": "Trigger {{service}}"
+      "fromTrigger": "Event {{service}}"
     },
     "info": {
       "title": "Description",
@@ -590,6 +662,21 @@
     "picker": {
       "ifWhich": "If… which service?",
       "thenWhich": "Then… which service?"
+    },
+    "flow": {
+      "up": "Move up",
+      "down": "Move down",
+      "conditionSwitch": "Add a condition",
+      "conditionLabel": "Condition"
+    },
+    "footer": {
+      "checks": "Progress",
+      "trigger": "Trigger",
+      "reaction": "Reaction",
+      "name": "Name"
+    },
+    "panel": {
+      "empty": "Select a step"
     }
   },
   "history": {

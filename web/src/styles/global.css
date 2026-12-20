@@ -129,3 +129,15 @@ kbd {
     animation: none !important;
   }
 }
+
+@media (width >= 1600px) {
+  html {
+    font-size: var(--root-scale-large);
+  }
+}
+
+@media (width >= 2200px) {
+  html {
+    font-size: var(--root-scale-xl);
+  }
+}

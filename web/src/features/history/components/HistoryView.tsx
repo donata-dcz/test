@@ -64,9 +64,7 @@ export function HistoryView() {
   )
   const filtered = Boolean(search || status !== 'all' || period !== '7d' || workflow)
 
-  const plainHeader = (
-    <PageHeader title={t('history.title')} description={isTablet ? t('history.intro') : t('history.introShort')} />
-  )
+  const plainHeader = <PageHeader title={t('history.title')} />
 
   const time = (run: RunSummary, seconds = true) =>
     formatRunTime(

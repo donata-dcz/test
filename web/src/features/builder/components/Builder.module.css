@@ -10,18 +10,10 @@
 /* Header */
 
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-xl);
+  gap: var(--space-sm);
   align-items: center;
-  justify-content: space-between;
-  min-height: 4rem;
-  padding: var(--space-sm) var(--space-xl);
-  background: var(--surface-card);
-  border-bottom: 1px solid var(--border-nav);
+  padding: var(--space-lg) var(--space-2xl) var(--space-sm);
 }
 
 .headerTitles {
@@ -58,12 +50,10 @@
 }
 
 .title {
-  overflow: hidden;
   font-size: var(--font-size-title);
   font-weight: 600;
   letter-spacing: -0.02em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .headerActions {
@@ -111,29 +101,28 @@
   opacity: 1;
 }
 
-
 /* Layout */
 
 .columns {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
   min-height: 0;
+  padding: var(--space-sm) var(--space-2xl) var(--space-4xl);
 }
 
 @media (--wide) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr) minmax(19rem, 23rem);
+  .columns[data-panel='true'] {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 21.5rem);
   }
 }
-
 
 .columnTitle {
   font-size: var(--font-size-lg);
   font-weight: 600;
 }
-
-
 
 .stepIcon {
   display: grid;
@@ -171,7 +160,6 @@
   color: var(--status-danger);
 }
 
-
 .stepId,
 .keyChip {
   flex-shrink: 0;
@@ -188,16 +176,13 @@
   margin-left: auto;
 }
 
-
-
 .inspector {
   position: sticky;
-  top: 5rem;
-  height: calc(100dvh - 5rem);
+  top: var(--space-md);
   padding: var(--space-lg);
-  overflow-y: auto;
   background: var(--surface-card);
-  border-left: 1px solid var(--border-nav);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
 }
 
 .inspectorBody {
@@ -383,11 +368,9 @@ button.keyChip:hover {
 .flow {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   width: 100%;
-  max-width: 28rem;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--page-margin) var(--space-3xl);
+  padding: 0;
 }
 
 .group {
@@ -414,9 +397,10 @@ button.keyChip:hover {
 
 .link {
   flex-shrink: 0;
-  align-self: center;
+  align-self: flex-start;
   width: 2px;
   height: var(--space-lg);
+  margin-left: 2.1875rem;
   background: var(--border-card);
 }
 
@@ -491,12 +475,10 @@ button.keyChip:hover {
 }
 
 .cardValues {
-  overflow: hidden;
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .cardAlert {
@@ -521,15 +503,16 @@ button.keyChip:hover {
 }
 
 .add {
-  display: inline-flex;
+  display: flex;
   gap: var(--space-xs);
   align-items: center;
-  align-self: center;
-  min-height: 2.5rem;
+  justify-content: center;
+  width: 100%;
+  min-height: 4rem;
   padding: 0 var(--space-md);
   background: transparent;
-  border: 1px solid var(--accent-graphic);
-  border-radius: var(--radius-control);
+  border: 1.5px dashed var(--border-field);
+  border-radius: var(--radius-card);
   color: var(--accent-text);
   font-weight: 600;
   cursor: pointer;
@@ -570,7 +553,7 @@ button.keyChip:hover {
   display: flex;
   gap: var(--space-xs);
   align-items: center;
-  align-self: center;
+  align-self: flex-start;
   margin: 0 0 var(--space-xs);
   font-size: var(--font-size-md);
   font-weight: 600;
@@ -681,8 +664,8 @@ button.keyChip:hover {
 }
 
 @media (width <= 48rem) {
-  .header {
-    position: relative;
+  .header,
+  .columns {
     padding-inline: var(--page-margin);
   }
 
@@ -692,9 +675,6 @@ button.keyChip:hover {
 
   .inspector {
     position: static;
-    height: auto;
-    border-top: 1px solid var(--border-nav);
-    border-left: 0;
   }
 }
 
@@ -708,4 +688,92 @@ button.keyChip:hover {
 .center {
   min-width: 0;
   background: var(--bg-page);
+}
+
+/* Prototype additions */
+
+.backLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+}
+
+.backLink:hover {
+  background: var(--surface-track);
+}
+
+.headerStatus {
+  margin-left: auto;
+}
+
+.cardRow {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: center;
+}
+
+.cardActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.conditionToggle {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  margin-block: var(--space-sm);
+  color: var(--text-primary);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-xl);
+  align-items: flex-end;
+  margin-top: var(--space-xl);
+  padding: var(--space-md);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+}
+
+.footerFields {
+  display: grid;
+  flex: 1 1 22rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-md);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.checkDone {
+  color: var(--status-success);
+}
+
+.unsavedText {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
 }

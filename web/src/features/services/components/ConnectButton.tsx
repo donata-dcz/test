@@ -9,9 +9,10 @@ interface ConnectButtonProps {
   onConnect: () => void
   short?: boolean
   fullWidth?: boolean
+  disabled?: boolean
 }
 
-export function ConnectButton({ service, pending, onConnect, short, fullWidth }: ConnectButtonProps) {
+export function ConnectButton({ service, pending, onConnect, short, fullWidth, disabled }: ConnectButtonProps) {
   const { t } = useTranslation()
   const viaProvider = service.provider && service.provider !== service.title
   const label = viaProvider
@@ -22,6 +23,7 @@ export function ConnectButton({ service, pending, onConnect, short, fullWidth }:
       variant="secondary"
       icon={viaProvider && !short ? serviceIcon(service.provider!.toLowerCase()) : undefined}
       loading={pending}
+      disabled={disabled}
       fullWidth={fullWidth}
       aria-label={short ? t('services.connect', { service: service.title }) : undefined}
       onClick={onConnect}

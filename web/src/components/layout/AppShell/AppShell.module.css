@@ -11,8 +11,16 @@
 
 @media (--tablet) {
   .shell {
+    flex-direction: row;
     padding-bottom: 0;
   }
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .mobileHeader {
@@ -60,12 +68,6 @@
   .main {
     padding-top: var(--space-xl);
     padding-bottom: var(--space-2xl);
-  }
-}
-
-@media (--desktop) {
-  .main {
-    padding-top: var(--space-2xl);
   }
 }
 

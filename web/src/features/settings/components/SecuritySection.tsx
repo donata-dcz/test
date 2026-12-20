@@ -102,31 +102,33 @@ export function SecuritySection() {
           }}
         />
       )}
-      <SettingRow
-        divided
-        icon={
-          <span className={styles.rowIcon}>
-            <Icon name="brand-google" size={20} />
-          </span>
-        }
-        label={
-          <>
-            {t('settings.security.google')}
-            <span className={user.oidc ? styles.badgeOn : styles.badgeOff}>
-              {user.oidc ? t('settings.security.linked') : t('settings.security.notLinked')}
+      {user.oidc && (
+        <SettingRow
+          divided
+          icon={
+            <span className={styles.rowIcon}>
+              <Icon name="brand-google" size={20} />
             </span>
-          </>
-        }
-        help={user.oidc ? (hasPassword ? user.oidc.email : t('settings.security.unlinkNeedsPassword')) : undefined}
-        control={
-          user.oidc &&
-          hasPassword && (
-            <Button variant="ghost" onClick={() => setConfirming(true)}>
-              {t('settings.security.unlink')}
-            </Button>
-          )
-        }
-      />
+          }
+          label={
+            <>
+              {t('settings.security.google')}
+              <span className={user.oidc ? styles.badgeOn : styles.badgeOff}>
+                {user.oidc ? t('settings.security.linked') : t('settings.security.notLinked')}
+              </span>
+            </>
+          }
+          help={user.oidc ? (hasPassword ? user.oidc.email : t('settings.security.unlinkNeedsPassword')) : undefined}
+          control={
+            user.oidc &&
+            hasPassword && (
+              <Button variant="secondary" onClick={() => setConfirming(true)}>
+                {t('settings.security.unlink')}
+              </Button>
+            )
+          }
+        />
+      )}
       <div aria-live="polite">
         {result && (
           <Notice tone={result === 'failed' ? 'danger' : 'success'}>

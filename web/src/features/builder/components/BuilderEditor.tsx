@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { Icon } from '@/components/ui/Icon'
 import { Notice } from '@/components/ui/Notice'
-import { StatusBadge } from '@/components/ui/StatusBadge'
 import type { CatalogService } from '@/features/services/types'
 import { workflowsApi } from '@/api/workflows'
 import type { Workflow } from '@/features/workflows/types'
@@ -21,7 +20,7 @@ import {
   validateBuilder,
   type BuilderErrors,
 } from '../builderState'
-import { ConditionInspector, InfoPanel, StepInspector } from './Inspector'
+import { ConditionInspector, StepInspector } from './Inspector'
 import { StepPicker } from './StepPicker'
 import { TextField } from '@/components/ui/TextField'
 import { StepChain } from './StepChain'
@@ -44,7 +43,6 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
   const [notice, setNotice] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null)
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<string | null>(null)
-  const [infoOpen, setInfoOpen] = useState(false)
   const [picking, setPicking] = useState(false)
 
   const justSaved = useRef(false)
@@ -73,10 +71,8 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
   const selectFirstError = (found: BuilderErrors) => {
     const order = ['info', ...stepsOf(state).map((step) => step.id), CONDITION_ID]
     const first = order.find((id) => found[id] && Object.keys(found[id]).length)
-    if (first === 'info') {
-      dispatch({ type: 'select', id: null })
-      if (!wide) setInfoOpen(true)
-    } else if (first) dispatch({ type: 'select', id: first })
+    if (first === 'info') dispatch({ type: 'select', id: null })
+    else if (first) dispatch({ type: 'select', id: first })
   }
 
   async function save() {
@@ -153,70 +149,34 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
         onClose={withClose ? close : undefined}
       />
     ) : null
-  const infoPanel = (inDialog: boolean) => (
-    <InfoPanel
-      inDialog={inDialog}
-      description={state.description}
-      onChange={(field, value) => dispatch({ type: 'info', field, value })}
-    />
-  )
-
+  const panel = inspector(true)
   const time = (iso: string) =>
     new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
   const status = state.dirty ? (
-    <StatusBadge tone="warning" label={t('builder.unsaved')} />
+    <span className={styles.unsavedText}>{t('builder.unsaved')}</span>
   ) : savedAt ? (
     <span className={styles.saved}>
       <Icon name="check" size={16} />
       {t('builder.savedAt', { time: time(savedAt) })}
     </span>
   ) : workflow ? null : (
-    <StatusBadge tone="neutral" label={t('builder.draft')} />
+    <span className={styles.unsavedText}>{t('builder.draft')}</span>
   )
   return (
     <div className={styles.builder}>
       <header className={styles.header}>
-        <div className={styles.headerTitles}>
-          <nav aria-label={t('common.breadcrumb')}>
-            <ol className={styles.breadcrumb}>
-              <li>
-                <Link to="/workflows">{t('nav.workflows')}</Link>
-              </li>
-              <li aria-current="page">{workflow ? t('builder.crumbEdit') : t('builder.crumbNew')}</li>
-            </ol>
-          </nav>
-          <h1 className="visuallyHidden">{state.name.trim() || workflow?.name || t('builder.newTitle')}</h1>
-        </div>
-        <div className={styles.nameField}>
-          <TextField
-            label={t('builder.info.name')}
-            name="name"
-            required
-            value={state.name}
-            placeholder={t('builder.info.namePlaceholder')}
-            error={errors.info?.name}
-            onChange={(event) => {
-              dispatch({ type: 'info', field: 'name', value: event.target.value })
-              clearError('info', 'name')
-            }}
-          />
-        </div>
-        <div className={styles.headerActions}>
-          <span aria-live="polite">{status}</span>
-          {!wide && (
-            <Button variant="secondary" icon="settings" onClick={() => setInfoOpen(true)}>
-              {t('builder.infoButton')}
-            </Button>
-          )}
-          <Button loading={saving} onClick={() => void save()}>
-            {t('builder.save')}
-          </Button>
-        </div>
+        <Link to="/workflows" className={styles.backLink} aria-label={t('nav.workflows')} title={t('nav.workflows')}>
+          <Icon name="arrow-left" size={18} />
+        </Link>
+        <h1 className={styles.title}>{state.name.trim() || workflow?.name || t('builder.newTitle')}</h1>
+        <span className={styles.headerStatus} aria-live="polite">
+          {status}
+        </span>
       </header>
       <div className={styles.notice} data-open={Boolean(notice)} aria-live="assertive">
         <div>{notice && <Notice tone={notice.tone}>{notice.text}</Notice>}</div>
       </div>
-      <div className={styles.columns}>
+      <div className={styles.columns} data-panel={wide && Boolean(panel)}>
         <div className={styles.center}>
           <StepChain
             state={state}
@@ -227,11 +187,43 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
               dispatch({ type: 'target', target })
               setPicking(true)
             }}
+            onMove={(id, direction) => dispatch({ type: 'move', id, direction })}
+            onRemove={(id) => dispatch({ type: 'remove', id })}
+            onCondition={(on) => {
+              if (on) dispatch({ type: 'addCondition' })
+              else dispatch({ type: 'remove', id: CONDITION_ID })
+            }}
           />
+          <div className={styles.footer}>
+            <div className={styles.footerFields}>
+              <TextField
+                label={t('builder.info.name')}
+                name="name"
+                required
+                value={state.name}
+                placeholder={t('builder.info.namePlaceholder')}
+                error={errors.info?.name}
+                onChange={(event) => {
+                  dispatch({ type: 'info', field: 'name', value: event.target.value })
+                  clearError('info', 'name')
+                }}
+              />
+              <TextField
+                label={t('builder.info.description')}
+                name="description"
+                value={state.description}
+                placeholder={t('builder.info.descriptionPlaceholder')}
+                onChange={(event) => dispatch({ type: 'info', field: 'description', value: event.target.value })}
+              />
+            </div>
+            <Button icon="check" loading={saving} onClick={() => void save()}>
+              {t('builder.save')}
+            </Button>
+          </div>
         </div>
-        {wide && (
+        {wide && panel && (
           <aside className={styles.inspector} aria-labelledby="inspector-title">
-            {inspector(true) ?? infoPanel(false)}
+            {panel}
           </aside>
         )}
       </div>
@@ -265,14 +257,6 @@ export function BuilderEditor({ workflow, catalog, usable }: BuilderEditorProps)
             actions={<Button onClick={close}>{t('common.close')}</Button>}
           >
             {inspector(false)}
-          </Dialog>
-          <Dialog
-            open={infoOpen}
-            onClose={() => setInfoOpen(false)}
-            title={t('builder.info.title')}
-            actions={<Button onClick={() => setInfoOpen(false)}>{t('common.close')}</Button>}
-          >
-            {infoPanel(true)}
           </Dialog>
         </>
       )}
