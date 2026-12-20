@@ -46,6 +46,6 @@ describe('FastAPI catalogue and health', () => {
     renderApp('/services', { signedIn: true })
     await screen.findByText('Aucun service disponible pour le moment.')
     await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
-    expect(await screen.findByRole('button', { name: 'Voir ce que permet Minuteur' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Désactiver Minuteur' })).toBeInTheDocument()
   })
 })

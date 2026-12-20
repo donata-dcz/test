@@ -1,6 +1,4 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Notice } from '@/components/ui/Notice'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useAuth } from '@/features/auth'
 import { useTheme } from '@/hooks/useTheme'
@@ -15,14 +13,14 @@ export function DisplaySection() {
   const { t, i18n } = useTranslation()
   const { updateUser } = useAuth()
   const { preference, setPreference } = useTheme()
-  const [failed, setFailed] = useState(false)
 
   async function save(preferences: { language?: Language; theme?: ThemePreference }) {
-    setFailed(false)
+    // Langue et thème sont déjà gardés dans ce navigateur : si le serveur ne
+    // peut pas les enregistrer, ce n'est pas bloquant.
     try {
       updateUser(await settingsApi.update({ preferences }))
     } catch {
-      setFailed(true)
+      /* conservé localement */
     }
   }
 
@@ -58,11 +56,6 @@ export function DisplaySection() {
           />
         }
       />
-      {failed && (
-        <Notice tone="danger" live="assertive">
-          {t('settings.saveError')}
-        </Notice>
-      )}
     </SettingsCard>
   )
 }

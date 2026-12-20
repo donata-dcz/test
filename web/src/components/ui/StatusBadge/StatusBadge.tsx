@@ -8,10 +8,5 @@ export interface StatusBadgeProps {
 }
 
 export function StatusBadge({ tone, label, className }: StatusBadgeProps) {
-  return (
-    <span className={cx(styles.badge, styles[tone], className)}>
-      <span className={styles.dot} aria-hidden="true" />
-      {label}
-    </span>
-  )
+  return <span className={cx(styles.badge, styles[tone], className)}>{label}</span>
 }

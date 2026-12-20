@@ -45,18 +45,23 @@
 .document h2 {
   margin-bottom: var(--space-xs);
   font-family: var(--font-sans);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-card-title);
   font-weight: 600;
 }
 
 .document p {
+  max-width: 44rem;
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  line-height: 1.65;
+}
+
+.document header p {
   color: var(--text-secondary);
-  line-height: 1.6;
 }
 
 .document header,
-.document section,
-.summary {
+.document section {
   display: grid;
   gap: var(--space-sm);
   overflow-wrap: anywhere;
@@ -75,17 +80,6 @@
 
 .date {
   font-size: var(--font-size-sm);
-}
-
-.summary {
-  padding: var(--space-md);
-  border-radius: var(--radius-card);
-  background: var(--surface-panel);
-  border: var(--border-width) solid var(--border-card);
-}
-
-.summary p {
-  margin: 0;
 }
 
 .toc {
@@ -131,8 +125,7 @@
     align-items: start;
   }
 
-  .document header,
-  .summary {
+  .document header {
     grid-column: 1 / -1;
   }
 

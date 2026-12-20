@@ -33,6 +33,7 @@ export function StepPicker({
   const [serviceName, setServiceName] = useState<string | null>(null)
   const kind = mode === 'trigger' ? 'actions' : 'reactions'
   const available = services.filter((service) => service[kind].length > 0)
+  const unavailable = services.filter((service) => service[kind].length === 0)
   const service = available.find((entry) => entry.name === serviceName)
 
   const close = () => {
@@ -85,6 +86,19 @@ export function StepPicker({
                       <Icon name={serviceIcon(entry.name)} size={24} />
                     </span>
                     <b>{entry.title}</b>
+                  </button>
+                </li>
+              ))}
+              {unavailable.map((entry) => (
+                <li key={entry.name}>
+                  <button type="button" className={styles.bubble} disabled>
+                    <span className={styles.tile} aria-hidden="true">
+                      <Icon name={serviceIcon(entry.name)} size={24} />
+                    </span>
+                    <b>{entry.title}</b>
+                    <span className={styles.bubbleNote}>
+                      {t(mode === 'trigger' ? 'builder.picker.noEvent' : 'builder.picker.noReaction')}
+                    </span>
                   </button>
                 </li>
               ))}

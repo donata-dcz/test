@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { demoMode } from '@/demo'
 import styles from './NotFound.module.css'
 
 interface Section {
@@ -20,10 +19,6 @@ export function LegalDocument({ title, section }: { title: string; section: 'pri
         <h1 className={styles.title}>{title}</h1>
         <p>{t(`${key}.intro`)}</p>
       </header>
-      <aside className={styles.summary}>
-        <strong>{t(demoMode ? 'legal.demo' : 'legal.server')}</strong>
-        <p>{t(demoMode ? 'legal.testWarning' : 'legal.serverWarning')}</p>
-      </aside>
       <nav aria-label={t('legal.contents')} className={styles.toc}>
         <ol className={styles.contents}>
           {sections.map(({ id, title }) => (

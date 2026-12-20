@@ -8,6 +8,5 @@ export const NAV_ITEMS: { to: string; label: string; shortLabel: string; icon: I
 ]
 
 export function initials(username: string): string {
-  const parts = username.split(/[\s._-]+/).filter(Boolean)
-  return (parts.length > 1 ? parts[0][0] + parts[1][0] : username.slice(0, 2)).toUpperCase()
+  return (Array.from(username.trim())[0] ?? '?').toUpperCase()
 }

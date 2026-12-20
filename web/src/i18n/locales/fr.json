@@ -45,7 +45,7 @@
     "privacy": "Confidentialité",
     "terms": "Conditions d'utilisation",
     "notice": "Mentions légales",
-    "cookies": "AREA utilise le stockage du navigateur pour la session et vos préférences de langue et d’affichage.",
+    "cookies": "AREA garde dans votre navigateur votre session, votre langue et votre thème.",
     "project": "Projet AREA, Epitech 2026",
     "documents": {
       "privacy": {
@@ -404,12 +404,14 @@
     "others": "Autres services",
     "noAccount": "Aucun compte n'est connecté. Vos workflows ne peuvent rien déclencher tant qu'un service n'est pas relié.",
     "status": {
-      "connected": "Connecté · {{account}}",
+      "connected": "Connecté : {{account}}",
       "expired": "Accès expiré",
       "notConnected": "Non connecté",
       "noAccount": "Aucun compte requis",
       "soon": "Bientôt",
-      "paused": "Désactivé"
+      "paused": "Désactivé",
+      "on": "Activé",
+      "off": "Désactivé"
     },
     "account": "Compte {{account}}",
     "usedBy_one": "Utilisé par {{count}} workflow",
@@ -532,7 +534,11 @@
       "block_id": "Identifiant du bloc"
     },
     "switchOn": "Activé",
-    "switchOff": "Désactivé"
+    "switchOff": "Désactivé",
+    "activate": "Activer",
+    "deactivate": "Désactiver",
+    "activateOf": "Activer {{service}}",
+    "deactivateOf": "Désactiver {{service}}"
   },
   "oauth": {
     "title": "Connexion à {{service}}",
@@ -660,8 +666,10 @@
       "confirm": "Quitter sans enregistrer"
     },
     "picker": {
-      "ifWhich": "Si… quel service ?",
-      "thenWhich": "Alors… quel service ?"
+      "ifWhich": "Quand… quel service ?",
+      "thenWhich": "Alors… quel service ?",
+      "noEvent": "Aucun évènement",
+      "noReaction": "Aucune réaction"
     },
     "flow": {
       "up": "Monter",
@@ -820,8 +828,8 @@
       "title": "Données personnelles",
       "text": "Vos droits d'accès, de portabilité et d'effacement (RGPD, articles 15, 17 et 20).",
       "kept": "Ce que nous conservons",
-      "keptText": "Profil, préférences, workflows, connexions aux services et historique disponible.",
-      "register": "Consulter la politique de confidentialité",
+      "keptText": "Nous conservons votre profil, vos préférences, vos workflows, vos connexions aux services et votre historique. Pour en savoir plus, consultez la <privacy>{{link}}</privacy>.",
+      "register": "politique de confidentialité",
       "export": "Exporter mes données",
       "exportText": "La démo inclut le profil, les workflows et le résumé des exécutions au format JSON.",
       "exportButton": "Exporter en JSON",

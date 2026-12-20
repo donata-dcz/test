@@ -25,20 +25,8 @@ describe('ServicesView', () => {
     expect(await screen.findByRole('heading', { name: 'GitHub' })).toBeInTheDocument()
     expect(screen.getByText('Accès expiré')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'RSS et HTTP' })).toBeInTheDocument()
-    expect(screen.getByRole('switch', { name: 'Activer Minuteur' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Désactiver Minuteur' })).toBeInTheDocument()
     await expectNoAxeViolations(container)
-  })
-
-  it('shows the access given to a service', async () => {
-    renderView()
-    await userEvent.click(await screen.findByRole('button', { name: 'Voir les accès de Google' }))
-    const dialog = screen.getByRole('dialog', { name: 'Accès donnés à Google' })
-    expect(within(dialog).getByText('gmail.readonly')).toBeInTheDocument()
-    expect(within(dialog).getByText('Voir votre mot de passe Google')).toBeInTheDocument()
-    expect(within(dialog).getByRole('link', { name: /Gérer sur Google/ })).toHaveAttribute(
-      'href',
-      'https://myaccount.google.com/permissions',
-    )
   })
 
   it('disconnects a service after confirmation and lists the paused workflows', async () => {
@@ -62,11 +50,9 @@ describe('ServicesView', () => {
 
   it('shows one row per service with a single action on a phone', async () => {
     const { container } = renderView(null)
-    expect(await screen.findByRole('button', { name: 'Gérer Discord' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Déconnecter Discord' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reconnecter GitHub' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Gérer Discord' }))
-    const dialog = screen.getByRole('dialog', { name: 'Accès donnés à Discord' })
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Déconnecter' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Déconnecter Discord' }))
     expect(screen.getByRole('dialog', { name: /^Déconnecter Discord\s\?$/ })).toBeInTheDocument()
     await expectNoAxeViolations(container)
   })

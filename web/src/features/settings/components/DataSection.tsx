@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
@@ -29,14 +29,15 @@ export function DataSection() {
   }
 
   return (
-    <SettingsCard section="data" title={t('settings.data.title')} text={t('settings.data.text')} icon="braces">
+    <SettingsCard section="data" title={t('settings.data.title')} text={t('settings.data.text')} icon="file-text">
       <SettingRow
         label={t('settings.data.kept')}
-        help={t('settings.data.keptText')}
-        control={
-          <Link to="/legal/privacy" className={styles.link}>
-            {t('settings.data.register')}
-          </Link>
+        help={
+          <Trans
+            i18nKey="settings.data.keptText"
+            values={{ link: t('settings.data.register') }}
+            components={{ privacy: <Link to="/legal/privacy" className={styles.link} /> }}
+          />
         }
       />
       <SettingRow

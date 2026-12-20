@@ -13,15 +13,13 @@ import { useCatalog } from '../hooks/useCatalog'
 import { localAccounts } from '../localAccounts'
 import { useConnectService } from '../hooks/useConnectService'
 import type { CatalogService, Connection } from '../types'
-import { AccessDialog } from './AccessDialog'
-import { ActionsDialog } from './ActionsDialog'
 import { ConnectDialog } from './ConnectDialog'
 import { DisconnectDialog } from './DisconnectDialog'
 import { ServiceCard } from './ServiceCard'
 import { ServiceRow } from './ServiceRow'
 import styles from './Services.module.css'
 
-type Opened = { kind: 'access' | 'disconnect' | 'actions' | 'connect'; service: string } | null
+type Opened = { kind: 'disconnect' | 'connect'; service: string } | null
 
 export function ServicesView() {
   const { t } = useTranslation()
@@ -94,10 +92,7 @@ export function ServicesView() {
         return next
       })
     },
-    onShowAccess: () => setOpened({ kind: 'access', service: service.name }),
-    onManage: () => setOpened({ kind: 'access', service: service.name }),
     onDisconnect: () => setOpened({ kind: 'disconnect', service: service.name }),
-    onShowActions: () => setOpened({ kind: 'actions', service: service.name }),
   })
 
   const openedService = find(opened?.service)
@@ -135,12 +130,6 @@ export function ServicesView() {
         </ul>
       )}
 
-      <AccessDialog
-        service={opened?.kind === 'access' ? openedService : undefined}
-        connection={opened?.kind === 'access' ? openedConnection : undefined}
-        onClose={() => setOpened(null)}
-        onDisconnect={isTablet ? undefined : () => setOpened(opened && { kind: 'disconnect', service: opened.service })}
-      />
       <DisconnectDialog
         service={opened?.kind === 'disconnect' ? openedService : undefined}
         connection={opened?.kind === 'disconnect' ? openedConnection : undefined}
@@ -165,7 +154,6 @@ export function ServicesView() {
           connections.reload()
         }}
       />
-      <ActionsDialog service={opened?.kind === 'actions' ? openedService : undefined} onClose={() => setOpened(null)} />
     </>
   )
 }

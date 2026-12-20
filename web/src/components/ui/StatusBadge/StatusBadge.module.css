@@ -4,37 +4,24 @@
   display: inline-flex;
   gap: 0.375rem;
   align-items: center;
-  padding: var(--space-2xs) 0.625rem;
-  border-radius: var(--radius-badge);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   line-height: normal;
   white-space: nowrap;
 }
 
-.dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  background: currentcolor;
-  border-radius: var(--radius-full);
-}
-
 .success {
-  background: var(--status-success-bg);
   color: var(--status-success);
 }
 
 .danger {
-  background: var(--status-danger-bg);
   color: var(--status-danger);
 }
 
 .warning {
-  background: var(--status-warning-bg);
   color: var(--status-warning);
 }
 
 .neutral {
-  background: var(--surface-track);
-  color: var(--text-soft);
+  color: var(--text-secondary);
 }
