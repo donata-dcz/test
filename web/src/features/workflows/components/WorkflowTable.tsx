@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable'
-import { Icon } from '@/components/ui/Icon'
 import { Menu } from '@/components/ui/Menu'
 import { ServiceChain } from '@/components/ui/ServicePill'
 import { Switch } from '@/components/ui/Switch'
@@ -42,7 +41,6 @@ export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, 
     <Link className={styles.historyLink} to={`/history?workflow=${encodeURIComponent(workflow.id)}`}>
       <span className="visuallyHidden">{t('workflows.historyOf', { name: workflow.name })} </span>
       <LastRun workflow={workflow} compact={compact} />
-      <Icon name="chevron-right" size={16} />
     </Link>
   )
 
@@ -102,16 +100,6 @@ export function WorkflowTable({ workflows, serviceTitles, pendingIds, onToggle, 
           </div>
         </div>
       )}
-      footer={
-        <>
-          <span>{t('workflows.sortedBy')}</span>
-          <Link to="/history" className={styles.fullHistory}>
-            <Icon name="history" size={18} />
-            {t('workflows.fullHistory')}
-            <Icon name="arrow-right" size={16} />
-          </Link>
-        </>
-      }
     />
   )
 }

@@ -23,9 +23,10 @@
   }
 
   .links li + li::before {
-    content: '·' / '';
-    padding-inline: var(--space-sm);
-    color: var(--text-soft);
+    content: '';
+    height: 1rem;
+    margin-inline: var(--space-sm);
+    border-inline-start: var(--border-width, 1px) solid var(--border-default);
   }
 }
 
@@ -73,5 +74,11 @@
 }
 
 .footer > p {
-  max-width: 34rem;
+  white-space: nowrap;
+}
+
+@media (width < 48rem) {
+  .footer > p {
+    white-space: normal;
+  }
 }

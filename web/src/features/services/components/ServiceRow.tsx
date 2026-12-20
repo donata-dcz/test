@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
-import { Switch } from '@/components/ui/Switch'
 import type { CatalogService, Connection } from '../types'
 import { ConnectButton } from './ConnectButton'
 import { ServiceIcon } from './ServiceIcon'
@@ -12,8 +11,7 @@ interface ServiceRowProps {
   enabled: boolean
   connecting: boolean
   onConnect: () => void
-  onManage: () => void
-  onShowActions: () => void
+  onDisconnect: () => void
   onToggle: (enabled: boolean) => void
 }
 
@@ -23,19 +21,23 @@ export function ServiceRow({
   enabled,
   connecting,
   onConnect,
-  onManage,
-  onShowActions,
+  onDisconnect,
   onToggle,
 }: ServiceRowProps) {
   const { t } = useTranslation()
   const expired = connection?.status === 'expired'
+  const usable = service.auth === 'none' || connection?.status === 'connected'
   let status = t(service.auth === 'none' ? 'services.status.noAccount' : 'services.status.notConnected')
   let action
   if (connection?.status === 'connected') {
     status = t('services.status.connected', { account: connection.account })
     action = (
-      <Button variant="secondary" onClick={onManage} aria-label={t('services.manageOf', { service: service.title })}>
-        {t('services.manage')}
+      <Button
+        variant="secondary"
+        onClick={onDisconnect}
+        aria-label={t('services.disconnectOf', { service: service.title })}
+      >
+        {t('services.disconnect')}
       </Button>
     )
   } else if (expired) {
@@ -50,15 +52,7 @@ export function ServiceRow({
       </Button>
     )
   } else if (service.auth === 'none') {
-    action = (
-      <Button
-        variant="secondary"
-        onClick={onShowActions}
-        aria-label={t('services.seeActionsOf', { service: service.title })}
-      >
-        {t('services.seeActions')}
-      </Button>
-    )
+    action = null
   } else {
     action = <ConnectButton service={service} pending={connecting} onConnect={onConnect} short />
   }
@@ -67,10 +61,18 @@ export function ServiceRow({
       <ServiceIcon service={service.name} />
       <span className={styles.rowText}>
         <span className={styles.rowTitle}>{service.title}</span>
-        <span className={styles.rowStatus}>{status}</span>
+        <span className={styles.rowStatus}>
+          {usable ? `${t(enabled ? 'services.status.on' : 'services.status.off')}, ${status}` : status}
+        </span>
       </span>
-      {!expired && (
-        <Switch checked={enabled} onChange={onToggle} label={t('services.enableOf', { service: service.title })} />
+      {usable && (
+        <Button
+          variant="secondary"
+          onClick={() => onToggle(!enabled)}
+          aria-label={t(enabled ? 'services.deactivateOf' : 'services.activateOf', { service: service.title })}
+        >
+          {t(enabled ? 'services.deactivate' : 'services.activate')}
+        </Button>
       )}
       {action}
     </li>

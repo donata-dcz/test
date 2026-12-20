@@ -30,7 +30,7 @@ const ICONS: Record<SettingsSection, IconName> = {
   profile: 'user',
   display: 'sun',
   security: 'lock',
-  data: 'braces',
+  data: 'file-text',
   session: 'logout',
 }
 

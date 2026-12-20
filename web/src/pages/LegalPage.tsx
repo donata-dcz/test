@@ -15,7 +15,7 @@ export function LegalPage() {
   useDocumentTitle(key ? t(key) : '')
   if (!key) return <NotFoundPage />
   return (
-    <CenteredLayout wide footer={<LegalLinks />}>
+    <CenteredLayout wide plain footer={<LegalLinks />}>
       <LegalDocument title={t(key)} section={document as keyof typeof DOCUMENTS} />
     </CenteredLayout>
   )

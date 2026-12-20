@@ -777,3 +777,13 @@ button.keyChip:hover {
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
 }
+
+.bubble:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bubbleNote {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}

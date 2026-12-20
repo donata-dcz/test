@@ -37,7 +37,7 @@
     "settingsShort": "Settings",
     "createWorkflow": "Create a workflow",
     "home": "Area, go to my workflows",
-    "account": "{{initials}}, account of {{name}}",
+    "account": "{{name}}, account",
     "display": "Display"
   },
   "legal": {
@@ -45,7 +45,7 @@
     "privacy": "Privacy",
     "terms": "Terms of use",
     "notice": "Legal notice",
-    "cookies": "AREA uses browser storage for your session, language and display preferences.",
+    "cookies": "AREA keeps your session, language and theme in your browser.",
     "project": "AREA project, Epitech 2026",
     "documents": {
       "privacy": {
@@ -404,12 +404,14 @@
     "others": "Other services",
     "noAccount": "No account is connected. Your workflows cannot trigger anything until a service is linked.",
     "status": {
-      "connected": "Connected · {{account}}",
+      "connected": "Connected : {{account}}",
       "expired": "Access expired",
       "notConnected": "Not connected",
       "noAccount": "No account needed",
       "soon": "Coming soon",
-      "paused": "Disabled"
+      "paused": "Disabled",
+      "on": "On",
+      "off": "Off"
     },
     "account": "Account {{account}}",
     "usedBy_one": "Used by {{count}} workflow",
@@ -532,7 +534,11 @@
       "block_id": "Block id"
     },
     "switchOn": "On",
-    "switchOff": "Off"
+    "switchOff": "Off",
+    "activate": "Turn on",
+    "deactivate": "Turn off",
+    "activateOf": "Turn on {{service}}",
+    "deactivateOf": "Turn off {{service}}"
   },
   "oauth": {
     "title": "Connecting to {{service}}",
@@ -660,8 +666,10 @@
       "confirm": "Leave without saving"
     },
     "picker": {
-      "ifWhich": "If… which service?",
-      "thenWhich": "Then… which service?"
+      "ifWhich": "When… which service?",
+      "thenWhich": "Then… which service?",
+      "noEvent": "No event",
+      "noReaction": "No reaction"
     },
     "flow": {
       "up": "Move up",
@@ -820,8 +828,8 @@
       "title": "Personal data",
       "text": "Your rights of access, portability and erasure (GDPR, articles 15, 17 and 20).",
       "kept": "What we keep",
-      "keptText": "Profile, preferences, workflows, service connections and available history.",
-      "register": "Read the privacy policy",
+      "keptText": "We keep your profile, preferences, workflows, service connections and history. To learn more, read the <privacy>{{link}}</privacy>.",
+      "register": "privacy policy",
       "export": "Export my data",
       "exportText": "The demo includes your profile, workflows and run summaries in JSON.",
       "exportButton": "Export as JSON",

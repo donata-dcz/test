@@ -1,14 +1,14 @@
 .notice {
   display: flex;
   gap: var(--space-sm);
-  align-items: flex-start;
+  align-items: center;
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-card);
   font-size: var(--font-size-md);
 }
 
 .icon {
-  margin-top: 0.0625rem;
+  flex-shrink: 0;
 }
 
 .content {

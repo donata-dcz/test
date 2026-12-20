@@ -8,11 +8,12 @@ import styles from './CenteredLayout.module.css'
 
 interface CenteredLayoutProps {
   wide?: boolean
+  plain?: boolean
   children: ReactNode
   footer?: ReactNode
 }
 
-export function CenteredLayout({ children, footer, wide }: CenteredLayoutProps) {
+export function CenteredLayout({ children, footer, wide, plain }: CenteredLayoutProps) {
   const { t } = useTranslation()
   return (
     <div className={styles.layout}>
@@ -23,7 +24,7 @@ export function CenteredLayout({ children, footer, wide }: CenteredLayoutProps) 
         <PreferenceSwitch />
       </header>
       <main id="contenu" className={styles.main} tabIndex={-1}>
-        <div className={cx(styles.card, wide && styles.wide)}>{children}</div>
+        <div className={cx(styles.card, wide && styles.wide, plain && styles.plain)}>{children}</div>
       </main>
       {footer && <footer className={styles.footer}>{footer}</footer>}
     </div>

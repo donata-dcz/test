@@ -37,7 +37,7 @@ describe('Account journey', () => {
     expect(await settingsApi.exportData()).toMatchObject({ workflows: [], runs: [] })
     expect(db.accounts.u1.workflows).toHaveLength(5)
 
-    await userEvent.click(screen.getByRole('button', { name: 'CA, compte de camille' }))
+    await userEvent.click(screen.getByRole('button', { name: 'C, compte de camille' }))
     await userEvent.click(screen.getByRole('button', { name: 'Se déconnecter' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Connexion' })).toBeInTheDocument()
     expect(sessionStorage.getItem('area.mock.session')).toBeNull()
@@ -118,7 +118,7 @@ describe('Account journey', () => {
       }),
     )
     const { router } = renderApp('/settings', { signedIn: true })
-    await userEvent.click(await screen.findByRole('button', { name: 'DT, compte de deniz.test' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'D, compte de deniz.test' }))
     await userEvent.dblClick(screen.getAllByRole('button', { name: 'Se déconnecter' })[0])
     await screen.findByRole('heading', { name: 'Déconnexion non confirmée' })
     expect(calls).toBe(1)

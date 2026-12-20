@@ -31,7 +31,7 @@ const setup = (mode: 'trigger' | 'reaction', services = catalog) => {
 describe('StepPicker', () => {
   it('shows service bubbles, then the triggers of the chosen service', async () => {
     const onPick = setup('trigger')
-    const dialog = await screen.findByRole('dialog', { name: 'Si… quel service ?' })
+    const dialog = await screen.findByRole('dialog', { name: 'Quand… quel service ?' })
     await userEvent.click(within(dialog).getByRole('button', { name: 'RSS et HTTP' }))
     await userEvent.click(within(dialog).getByRole('button', { name: /Nouvel article publié/ }))
     expect(onPick).toHaveBeenCalledOnce()

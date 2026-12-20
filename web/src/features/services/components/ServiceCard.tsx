@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
-import { Switch } from '@/components/ui/Switch'
 import type { CatalogService, Connection } from '../types'
 import { ConnectButton } from './ConnectButton'
 import { ServiceIcon } from './ServiceIcon'
@@ -12,9 +11,7 @@ interface ServiceCardProps {
   enabled: boolean
   connecting: boolean
   onConnect: () => void
-  onShowAccess: () => void
   onDisconnect: () => void
-  onShowActions: () => void
   onToggle: (enabled: boolean) => void
 }
 
@@ -24,9 +21,7 @@ export function ServiceCard({
   enabled,
   connecting,
   onConnect,
-  onShowAccess,
   onDisconnect,
-  onShowActions,
   onToggle,
 }: ServiceCardProps) {
   const { t } = useTranslation()
@@ -34,20 +29,22 @@ export function ServiceCard({
   const expired = connection?.status === 'expired'
   const connected = connection?.status === 'connected'
 
+  const usable = service.auth === 'none' || connected
   let status = t(service.auth === 'none' ? 'services.status.noAccount' : 'services.status.notConnected')
   if (connected) status = t('services.status.connected', { account: connection.account })
   if (expired) status = t('services.status.expired')
+  if (usable) status = `${t(enabled ? 'services.status.on' : 'services.status.off')}, ${status}`
 
-  const seeActions = (
+  const toggle = (
     <Button
-      variant="secondary"
-      icon="bolt"
-      onClick={onShowActions}
-      aria-label={t('services.seeActionsOf', { service: service.title })}
+      variant={enabled ? 'secondary' : 'primary'}
+      onClick={() => onToggle(!enabled)}
+      aria-label={t(enabled ? 'services.deactivateOf' : 'services.activateOf', { service: service.title })}
     >
-      {t('services.seeActions')}
+      {t(enabled ? 'services.deactivate' : 'services.activate')}
     </Button>
   )
+
   const disconnect = (
     <Button
       variant="secondary"
@@ -64,13 +61,7 @@ export function ServiceCard({
   if (connected)
     actions = (
       <>
-        <Button
-          variant="secondary"
-          onClick={onShowAccess}
-          aria-label={t('services.seeAccessOf', { service: service.title })}
-        >
-          {t('services.seeAccess')}
-        </Button>
+        {toggle}
         {disconnect}
       </>
     )
@@ -87,14 +78,8 @@ export function ServiceCard({
         {disconnect}
       </>
     )
-  else if (service.auth === 'none') actions = seeActions
-  else
-    actions = (
-      <>
-        <ConnectButton service={service} pending={connecting} onConnect={onConnect} />
-        {seeActions}
-      </>
-    )
+  else if (service.auth === 'none') actions = toggle
+  else actions = <ConnectButton service={service} pending={connecting} onConnect={onConnect} />
 
   return (
     <article className={styles.card} aria-labelledby={titleId}>
@@ -103,12 +88,6 @@ export function ServiceCard({
         <h2 id={titleId} className={styles.cardTitle}>
           {service.title}
         </h2>
-        {!expired && (
-          <label className={styles.cardSwitch}>
-            <span className={styles.switchText}>{t(enabled ? 'services.switchOn' : 'services.switchOff')}</span>
-            <Switch checked={enabled} onChange={onToggle} label={t('services.enableOf', { service: service.title })} />
-          </label>
-        )}
       </header>
       <p className={styles.cardDescription}>{service.description}</p>
       <p className={expired ? styles.statusWarning : styles.status}>{status}</p>

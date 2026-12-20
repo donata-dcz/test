@@ -72,3 +72,12 @@
   border-radius: var(--radius-control);
   text-decoration: none;
 }
+
+@media (--tablet) {
+  .card.plain {
+    max-width: 62rem;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+}

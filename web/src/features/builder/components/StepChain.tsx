@@ -59,7 +59,7 @@ export function StepChain({ state, catalog, errors, onSelect, onAdd, onMove, onR
                 {item?.description ?? step.name}
               </span>
               <span className={styles.cardService}>{titleOf(step.service)}</span>
-              {values.length > 0 && <span className={styles.cardValues}>{values.join(' · ')}</span>}
+              {values.length > 0 && <span className={styles.cardValues}>{values.join(', ')}</span>}
             </span>
             {alert(invalid)}
           </button>
