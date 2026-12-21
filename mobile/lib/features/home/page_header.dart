@@ -11,7 +11,6 @@ class PageHeader extends StatelessWidget {
     required this.english,
     this.onRefresh,
     this.subtitle,
-    this.eyebrow,
     super.key,
   });
 
@@ -19,7 +18,6 @@ class PageHeader extends StatelessWidget {
   final bool english;
   final VoidCallback? onRefresh;
   final String? subtitle;
-  final String? eyebrow;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +27,6 @@ class PageHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (eyebrow != null) Eyebrow(eyebrow!),
           PageHeading(
             title,
             trailing: onRefresh == null

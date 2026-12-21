@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/format.dart';
 import '../../core/i18n.dart';
 import '../../core/theme/area_theme.dart';
+import '../../core/theme/tokens.dart';
 import '../../core/widgets/form.dart';
 import '../../core/widgets/layout.dart';
 import '../../data/api.dart';
@@ -69,7 +70,6 @@ class SettingsPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(kPageMargin, 16, kPageMargin, 24),
       children: [
-        Eyebrow(tr(english, 'Paramètres', 'Settings')),
         PageHeading(tr(english, 'Paramètres', 'Settings')),
         const SizedBox(height: 6),
         Text(
@@ -78,7 +78,9 @@ class SettingsPage extends StatelessWidget {
             'Votre compte, la langue de l’interface et l’apparence.',
             'Your account, the interface language and the appearance.',
           ),
-          style: textTheme.bodyMedium,
+          style: textTheme.bodyMedium?.copyWith(
+            color: context.tokens.textSecondary,
+          ),
         ),
         SectionLabel(tr(english, 'Profil', 'Profile')),
         AreaCard(
@@ -90,7 +92,7 @@ class SettingsPage extends StatelessWidget {
                 session.displayName.isEmpty
                     ? tr(english, 'Compte', 'Account')
                     : session.displayName,
-                style: textTheme.titleSmall,
+                style: textTheme.titleMedium,
               ),
               if (session.email.isNotEmpty &&
                   session.email != session.displayName)

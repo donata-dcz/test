@@ -11,11 +11,19 @@ import '../data/backend.dart';
 import '../data/preferences.dart';
 import '../features/auth/auth_flow.dart';
 import '../features/home/area_home.dart';
+import 'splash.dart';
 
 class AreaApp extends StatefulWidget {
-  const AreaApp({super.key, this.backendFactory = ApiBackend.create});
+  const AreaApp({
+    super.key,
+    this.backendFactory = ApiBackend.create,
+    this.splashDuration = const Duration(milliseconds: 1000),
+  });
 
   final BackendFactory backendFactory;
+
+  /// Minimum time the logo is shown while the app starts.
+  final Duration splashDuration;
 
   @override
   State<AreaApp> createState() => _AreaAppState();
@@ -28,6 +36,7 @@ class _AreaAppState extends State<AreaApp> {
   late bool _english = _deviceLanguageIsEnglish();
   AreaSession? _session;
   bool _sessionChanged = false;
+  bool _ready = false;
 
   String _serverAddress = kDebugMode ? 'http://10.0.2.2:8080' : '';
   late AreaBackend _backend = widget.backendFactory(_serverAddress, null);
@@ -42,12 +51,15 @@ class _AreaAppState extends State<AreaApp> {
   }
 
   Future<void> _restorePreferences() async {
+    final minimum = Future<void>.delayed(widget.splashDuration);
     final serverAddress = await MobilePreferences.readServerAddress();
     final language = await MobilePreferences.readLanguage();
     final theme = await MobilePreferences.readTheme();
     final rawSession = await MobilePreferences.readSession();
+    await minimum;
     if (!mounted) return;
     setState(() {
+      _ready = true;
       if (serverAddress != null && serverAddress.isNotEmpty) {
         _serverAddress = serverAddress;
       }
@@ -153,7 +165,9 @@ class _AreaAppState extends State<AreaApp> {
           ),
         ),
       ),
-      home: session != null
+      home: !_ready
+          ? const AreaSplash()
+          : session != null
           ? AreaHome(
               english: _english,
               themeMode: _themeMode,

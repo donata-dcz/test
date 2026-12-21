@@ -112,9 +112,9 @@ class WorkflowDetailPage extends StatelessWidget {
                       children: [
                         for (var i = 0; i < workflow.services.length; i++)
                           _StructureStep(
-                            marker: i == 0 ? 'A' : '$i',
+                            marker: '${i + 1}',
                             role: i == 0
-                                ? tr(english, 'Déclencheur', 'Trigger')
+                                ? tr(english, 'Évènement', 'Event')
                                 : tr(english, 'Réaction', 'Reaction'),
                             service: workflow.services[i],
                             last: i == workflow.services.length - 1,

@@ -54,4 +54,21 @@ void main() {
       expect(check('https://example.com:0').error, ServerAddressError.port);
     });
   });
+
+  group('password and email rules shared with the web', () {
+    test('a password needs 12 characters, a digit and a special character', () {
+      expect(isStrongPassword('Password123!'), isTrue);
+      expect(isStrongPassword('Password1234'), isFalse);
+      expect(isStrongPassword('Password!!!!!'), isFalse);
+      expect(isStrongPassword('Pass1!'), isFalse);
+      final c = passwordCriteria('abc');
+      expect((c.length, c.digit, c.special), (false, false, false));
+    });
+
+    test('emails need an at sign and a dotted domain', () {
+      expect(isEmail('nom@domaine.fr'), isTrue);
+      expect(isEmail('nom@domaine'), isFalse);
+      expect(isEmail('nom domaine@x.fr'), isFalse);
+    });
+  });
 }

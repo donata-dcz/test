@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../../core/i18n.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/validation.dart';
 import '../../core/widgets/form.dart';
+import '../../core/widgets/language_toggle.dart';
 import '../../core/widgets/layout.dart';
 import '../../core/widgets/state.dart';
 import '../../data/api.dart';
 import '../../data/backend.dart';
 import 'auth_scaffold.dart';
+import 'login_page.dart' show ServerRow;
+import 'password_criteria.dart';
 import 'password_field.dart';
 import 'server_address_page.dart';
 
@@ -16,10 +21,15 @@ class RegisterPage extends StatefulWidget {
     required this.serverAddress,
     required this.backend,
     required this.onServerChanged,
+    required this.onLanguageChanged,
     required this.onRegistered,
     required this.onLogin,
+    this.initialEmail = '',
     super.key,
   });
+
+  final ValueChanged<bool> onLanguageChanged;
+  final String initialEmail;
 
   final bool english;
   final String serverAddress;
@@ -37,7 +47,17 @@ class _RegisterPageState extends State<RegisterPage> {
   final _username = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
+  final _confirm = TextEditingController();
   bool _submitting = false;
+  bool _terms = false;
+  bool _termsError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _email.text = widget.initialEmail;
+    _password.addListener(() => setState(() {}));
+  }
 
   bool get _en => widget.english;
 
@@ -46,8 +66,17 @@ class _RegisterPageState extends State<RegisterPage> {
     _username.dispose();
     _email.dispose();
     _password.dispose();
+    _confirm.dispose();
     super.dispose();
   }
+
+  void _openServerDialog() => openServerAddressPage(
+    context,
+    english: _en,
+    current: widget.serverAddress,
+    onSaved: widget.onServerChanged,
+    backLabel: tr(_en, 'Créer un compte', 'Create an account'),
+  );
 
   Future<void> _submit() async {
     if (_submitting) return;
@@ -69,7 +98,9 @@ class _RegisterPageState extends State<RegisterPage> {
       );
       return;
     }
-    if (!_formKey.currentState!.validate()) return;
+    final valid = _formKey.currentState!.validate();
+    setState(() => _termsError = !_terms);
+    if (!valid || !_terms) return;
     setState(() => _submitting = true);
     final email = _email.text.trim();
     try {
@@ -108,13 +139,25 @@ class _RegisterPageState extends State<RegisterPage> {
     }
   }
 
+  Widget _help(TextTheme textTheme, String text) => Padding(
+    padding: const EdgeInsets.only(top: 6),
+    child: Text(text, style: textTheme.bodySmall),
+  );
+
   @override
   Widget build(BuildContext context) {
     final en = _en;
     final textTheme = Theme.of(context).textTheme;
     return AuthScaffold(
       children: [
-        const Align(alignment: Alignment.centerLeft, child: AreaBrand()),
+        Row(
+          children: [
+            const Expanded(
+              child: Align(alignment: Alignment.centerLeft, child: AreaBrand()),
+            ),
+            LanguageToggle(english: en, onChanged: widget.onLanguageChanged),
+          ],
+        ),
         const SizedBox(height: 28),
         Semantics(
           header: true,
@@ -132,6 +175,21 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
           style: textTheme.bodyMedium,
         ),
+        const SizedBox(height: 4),
+        Text(
+          tr(
+            en,
+            'Les champs marqués d’un astérisque (*) sont obligatoires.',
+            'Fields marked with an asterisk (*) are required.',
+          ),
+          style: textTheme.bodySmall,
+        ),
+        const SizedBox(height: 16),
+        ServerRow(
+          english: en,
+          address: widget.serverAddress,
+          onChange: _openServerDialog,
+        ),
         const SizedBox(height: 24),
         Form(
           key: _formKey,
@@ -145,13 +203,21 @@ class _RegisterPageState extends State<RegisterPage> {
                   autofillHints: const [AutofillHints.newUsername],
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
-                  validator: (value) => (value ?? '').trim().length >= 3
+                  validator: (value) => (value ?? '').trim().isNotEmpty
                       ? null
                       : tr(
                           en,
-                          'Au moins 3 caractères.',
-                          'At least 3 characters.',
+                          'Ce champ est obligatoire.',
+                          'This field is required.',
                         ),
+                ),
+              ),
+              _help(
+                textTheme,
+                tr(
+                  en,
+                  'Affiché dans l’application et dans vos notifications.',
+                  'Shown in the app and in your notifications.',
                 ),
               ),
               const SizedBox(height: 16),
@@ -163,13 +229,21 @@ class _RegisterPageState extends State<RegisterPage> {
                   autofillHints: const [AutofillHints.email],
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
-                  validator: (value) => (value ?? '').contains('@')
+                  validator: (value) => isEmail(value ?? '')
                       ? null
                       : tr(
                           en,
-                          'Saisissez une adresse email valide.',
-                          'Enter a valid email address.',
+                          'Saisissez une adresse email valide, par exemple nom@domaine.fr.',
+                          'Enter a valid email address, for example name@domain.com.',
                         ),
+                ),
+              ),
+              _help(
+                textTheme,
+                tr(
+                  en,
+                  'Un lien de confirmation y sera envoyé.',
+                  'A confirmation link will be sent there.',
                 ),
               ),
               const SizedBox(height: 16),
@@ -180,21 +254,86 @@ class _RegisterPageState extends State<RegisterPage> {
                   english: en,
                   newPassword: true,
                   onSubmitted: _submit,
-                  validator: (value) => (value ?? '').length >= 12
+                  validator: (value) => isStrongPassword(value ?? '')
                       ? null
                       : tr(
                           en,
-                          'Au moins 12 caractères.',
-                          'At least 12 characters.',
+                          'Le mot de passe doit contenir au moins 12 caractères, dont un chiffre et un caractère spécial.',
+                          'The password must have at least 12 characters, including a digit and a special character.',
                         ),
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
+              PasswordCriteria(password: _password.text, english: en),
+              const SizedBox(height: 16),
+              LabeledField(
+                label: tr(
+                  en,
+                  'Confirmer le mot de passe *',
+                  'Confirm password *',
+                ),
+                child: PasswordField(
+                  controller: _confirm,
+                  english: en,
+                  newPassword: true,
+                  validator: (value) {
+                    if ((value ?? '').isEmpty) {
+                      return tr(
+                        en,
+                        'Ce champ est obligatoire.',
+                        'This field is required.',
+                      );
+                    }
+                    return value == _password.text
+                        ? null
+                        : tr(
+                            en,
+                            'Les deux mots de passe ne correspondent pas.',
+                            'The two passwords do not match.',
+                          );
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
               Text(
-                tr(en, '12 caractères minimum.', 'Minimum 12 characters.'),
+                tr(
+                  en,
+                  'Votre pseudo, votre email et votre mot de passe servent uniquement à créer et retrouver votre compte.',
+                  'Your username, email and password are only used to create and find your account.',
+                ),
                 style: textTheme.bodySmall,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _terms,
+                onChanged: (value) => setState(() {
+                  _terms = value ?? false;
+                  if (_terms) _termsError = false;
+                }),
+                title: Text(
+                  tr(
+                    en,
+                    'J’accepte les conditions d’utilisation',
+                    'I accept the terms of use',
+                  ),
+                  style: textTheme.bodyMedium,
+                ),
+                subtitle: _termsError
+                    ? Text(
+                        tr(
+                          en,
+                          'Acceptez les conditions d’utilisation pour créer un compte.',
+                          'Accept the terms of use to create an account.',
+                        ),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: context.tokens.danger,
+                        ),
+                      )
+                    : null,
+              ),
+              const SizedBox(height: 16),
               AreaButton(
                 label: tr(en, 'Créer mon compte', 'Create my account'),
                 onPressed: _submit,

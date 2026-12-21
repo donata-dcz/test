@@ -42,7 +42,6 @@ class _HistoryPageState extends State<HistoryPage> {
           children: [
             PageHeader(
               title: tr(en, 'Historique', 'History'),
-              eyebrow: tr(en, 'Historique', 'History'),
               english: en,
               onRefresh: controller.loadExecutions,
               subtitle: tr(

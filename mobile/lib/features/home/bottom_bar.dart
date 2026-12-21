@@ -15,15 +15,15 @@ class AreaBottomBar extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _icons = <IconData>[
-    Icons.account_tree_outlined,
-    Icons.hub_outlined,
+    Icons.bolt_outlined,
+    Icons.apps_outlined,
     Icons.history_rounded,
     Icons.tune_rounded,
   ];
 
   static const _selectedIcons = <IconData>[
-    Icons.account_tree_rounded,
-    Icons.hub_rounded,
+    Icons.bolt_rounded,
+    Icons.apps_rounded,
     Icons.history_rounded,
     Icons.tune_rounded,
   ];

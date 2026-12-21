@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/i18n.dart';
 import '../../core/theme/area_theme.dart';
 import '../../core/widgets/form.dart';
+import '../../core/widgets/language_toggle.dart';
 import '../../core/widgets/layout.dart';
 import '../../core/widgets/state.dart';
 import '../../data/api.dart';
@@ -11,8 +12,8 @@ import 'auth_scaffold.dart';
 import 'password_field.dart';
 import 'server_address_page.dart';
 
-class _ServerRow extends StatelessWidget {
-  const _ServerRow({
+class ServerRow extends StatelessWidget {
+  const ServerRow({
     required this.english,
     required this.address,
     required this.onChange,
@@ -172,13 +173,9 @@ class _LoginPageState extends State<LoginPage> {
             const Expanded(
               child: Align(alignment: Alignment.centerLeft, child: AreaBrand()),
             ),
-            TextButton(
-              onPressed: () => widget.onLanguageChanged(!en),
-              child: Semantics(
-                label: tr(en, 'Passer en anglais', 'Switch to French'),
-                excludeSemantics: true,
-                child: Text(en ? 'Français' : 'English'),
-              ),
+            LanguageToggle(
+              english: en,
+              onChanged: widget.onLanguageChanged,
             ),
           ],
         ),
@@ -276,7 +273,7 @@ class _LoginPageState extends State<LoginPage> {
           ],
         ),
         const SizedBox(height: 28),
-        _ServerRow(
+        ServerRow(
           english: en,
           address: widget.serverAddress,
           onChange: _openServerDialog,

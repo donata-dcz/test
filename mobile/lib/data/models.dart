@@ -151,6 +151,9 @@ class ServiceConnection {
     required this.connected,
     required this.expired,
     required this.detail,
+    this.enabled = true,
+    this.noAccount = false,
+    this.account = '',
   });
 
   final String id;
@@ -158,6 +161,34 @@ class ServiceConnection {
   final bool connected;
   final bool expired;
   final String detail;
+
+  /// Whether the user lets workflows use this service.
+  final bool enabled;
+
+  /// Services such as the timer never need an account.
+  final bool noAccount;
+
+  /// Account shown next to a connected service.
+  final String account;
+
+  /// Ready to be used in a workflow once enabled.
+  bool get usable => noAccount || (connected && !expired);
+
+  ServiceConnection copyWith({
+    bool? connected,
+    bool? expired,
+    bool? enabled,
+    String? account,
+  }) => ServiceConnection(
+    id: id,
+    name: name,
+    connected: connected ?? this.connected,
+    expired: expired ?? this.expired,
+    detail: detail,
+    enabled: enabled ?? this.enabled,
+    noAccount: noAccount,
+    account: account ?? this.account,
+  );
 
   factory ServiceConnection.fromJson(Map<String, dynamic> json) {
     final status = _text(json['status']).toLowerCase();
@@ -167,6 +198,61 @@ class ServiceConnection {
       connected: json['connected'] == true || status == 'connected',
       expired: json['expired'] == true || status == 'expired',
       detail: _text(json['detail'] ?? json['description']),
+      account: _text(json['account']),
     );
   }
+}
+
+/// The six services of the AREA subject, in the order of the web client.
+const _catalog = <(String, String, bool, List<String>)>[
+  ('timer', 'Minuteur', true, ['timer', 'minuteur']),
+  ('rss', 'RSS et HTTP', true, ['rss', 'http']),
+  ('discord', 'Discord', true, ['discord']),
+  ('github', 'GitHub', false, ['github']),
+  ('google', 'Google', false, ['google', 'gmail', 'drive', 'calendar']),
+  ('notion', 'Notion', false, ['notion']),
+];
+
+/// Completes the services sent by the server with the ones that are planned
+/// but not handled by it yet, so every service can be seen and switched.
+List<ServiceConnection> mergeServices(
+  List<ServiceConnection> remote, {
+  Set<String> localAccounts = const {},
+  Set<String> paused = const {},
+}) {
+  final used = <ServiceConnection>{};
+  final merged = <ServiceConnection>[];
+  for (final (id, name, noAccount, keys) in _catalog) {
+    final matches = [
+      for (final item in remote)
+        if (keys.any(
+          (key) =>
+              item.id.toLowerCase().contains(key) ||
+              item.name.toLowerCase().contains(key),
+        ))
+          item,
+    ];
+    used.addAll(matches);
+    final local = localAccounts.contains(id);
+    merged.add(
+      ServiceConnection(
+        id: id,
+        name: name,
+        noAccount: noAccount,
+        connected: local || matches.any((item) => item.connected),
+        expired: !local && matches.any((item) => item.expired),
+        detail: '',
+        enabled: !paused.contains(id),
+        account: local
+            ? 'demo'
+            : matches
+                  .map((item) => item.account)
+                  .firstWhere((a) => a.isNotEmpty, orElse: () => ''),
+      ),
+    );
+  }
+  for (final item in remote) {
+    if (!used.contains(item)) merged.add(item);
+  }
+  return merged;
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/i18n.dart';
 import '../../core/widgets/form.dart';
+import '../../core/widgets/language_toggle.dart';
 import '../../core/widgets/layout.dart';
 import 'auth_scaffold.dart';
 
@@ -10,12 +11,16 @@ class ConfirmationPage extends StatelessWidget {
     required this.english,
     required this.email,
     required this.onBack,
+    required this.onChangeEmail,
+    required this.onLanguageChanged,
     super.key,
   });
 
   final bool english;
   final String email;
   final VoidCallback onBack;
+  final VoidCallback onChangeEmail;
+  final ValueChanged<bool> onLanguageChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +28,14 @@ class ConfirmationPage extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return AuthScaffold(
       children: [
-        const Align(alignment: Alignment.centerLeft, child: AreaBrand()),
+        Row(
+          children: [
+            const Expanded(
+              child: Align(alignment: Alignment.centerLeft, child: AreaBrand()),
+            ),
+            LanguageToggle(english: en, onChanged: onLanguageChanged),
+          ],
+        ),
         const SizedBox(height: 28),
         Semantics(
           header: true,
@@ -45,6 +57,12 @@ class ConfirmationPage extends StatelessWidget {
         AreaButton(
           label: tr(en, 'Retour à la connexion', 'Back to sign in'),
           onPressed: onBack,
+        ),
+        const SizedBox(height: 12),
+        AreaButton(
+          label: tr(en, 'Modifier l’adresse email', 'Change email address'),
+          secondary: true,
+          onPressed: onChangeEmail,
         ),
       ],
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/i18n.dart';
+import '../../core/theme/area_theme.dart';
 import '../../core/widgets/layout.dart';
 import '../../core/widgets/state.dart';
 import '../../data/controller.dart';
@@ -21,7 +22,9 @@ String plural(
     ? tr(en, '$n $frOne', '$n $enOne')
     : tr(en, '$n $frMany', '$n $enMany');
 
-class WorkflowsPage extends StatelessWidget {
+enum _Filter { all, active, failed }
+
+class WorkflowsPage extends StatefulWidget {
   const WorkflowsPage({
     required this.controller,
     required this.english,
@@ -30,6 +33,22 @@ class WorkflowsPage extends StatelessWidget {
 
   final DataController controller;
   final bool english;
+
+  @override
+  State<WorkflowsPage> createState() => _WorkflowsPageState();
+}
+
+class _WorkflowsPageState extends State<WorkflowsPage> {
+  _Filter _filter = _Filter.all;
+
+  DataController get controller => widget.controller;
+  bool get english => widget.english;
+
+  bool _matches(Workflow workflow) => switch (_filter) {
+    _Filter.all => true,
+    _Filter.active => workflow.enabled,
+    _Filter.failed => workflow.lastStatus == RunStatus.failed,
+  };
 
   Future<void> _toggle(
     BuildContext context,
@@ -54,12 +73,8 @@ class WorkflowsPage extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        final workflows = controller.workflows;
-        final active = workflows.where((w) => w.enabled).length;
-        final subtitle = workflows.isEmpty
-            ? null
-            : '${plural(english, workflows.length, 'workflow', 'workflows', 'workflow', 'workflows')} · '
-                  '${plural(english, active, 'actif', 'actifs', 'active', 'active')}';
+        final all = controller.workflows;
+        final workflows = [for (final w in all) if (_matches(w)) w];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -67,20 +82,54 @@ class WorkflowsPage extends StatelessWidget {
               title: tr(english, 'Mes workflows', 'My workflows'),
               english: english,
               onRefresh: controller.loadWorkflows,
-              subtitle: subtitle,
             ),
+            if (all.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  kPageMargin,
+                  0,
+                  kPageMargin,
+                  12,
+                ),
+                child: SegmentedButton<_Filter>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: _Filter.all,
+                      label: Text(tr(english, 'Tous', 'All')),
+                    ),
+                    ButtonSegment(
+                      value: _Filter.active,
+                      label: Text(tr(english, 'Actifs', 'Active')),
+                    ),
+                    ButtonSegment(
+                      value: _Filter.failed,
+                      label: Text(tr(english, 'En échec', 'Failed')),
+                    ),
+                  ],
+                  selected: {_filter},
+                  onSelectionChanged: (value) =>
+                      setState(() => _filter = value.first),
+                ),
+              ),
             Expanded(
               child: buildListBody(
                 english: english,
                 state: controller.workflowsState,
                 error: controller.workflowsError,
                 isEmpty: workflows.isEmpty,
-                emptyMessage: tr(
-                  english,
-                  'Aucun workflow pour le moment. Créez-en un depuis le client web.',
-                  'No workflows yet. Create one from the web client.',
-                ),
-                emptyIcon: Icons.account_tree_outlined,
+                emptyMessage: all.isEmpty
+                    ? tr(
+                        english,
+                        'Aucun workflow pour le moment. Créez-en un depuis le client web.',
+                        'No workflows yet. Create one from the web client.',
+                      )
+                    : tr(
+                        english,
+                        'Aucun workflow dans ce filtre.',
+                        'No workflow matches this filter.',
+                      ),
+                emptyIcon: Icons.bolt_outlined,
                 onRefresh: controller.loadWorkflows,
                 children: () => [
                   AreaCard(

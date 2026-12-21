@@ -48,8 +48,14 @@ class DataController extends ChangeNotifier {
     hasData: executions.isNotEmpty,
   );
 
+  final Set<String> _paused = {};
+  final Set<String> _localAccounts = {};
+
+  List<ServiceConnection> _merge(List<ServiceConnection> remote) =>
+      mergeServices(remote, localAccounts: _localAccounts, paused: _paused);
+
   Future<void> loadServices() => _load<List<ServiceConnection>>(
-    fetch: repository.services,
+    fetch: () async => _merge(await repository.services()),
     store: (value) => services = value,
     status: (state, error) {
       servicesState = state;
@@ -97,6 +103,55 @@ class DataController extends ChangeNotifier {
       if (!_disposed) notifyListeners();
       return error;
     }
+  }
+
+  /// Switching a service is kept on this device, the server has no endpoint
+  /// for it yet.
+  void setServiceEnabled(String id, bool enabled) {
+    if (enabled) {
+      _paused.remove(id);
+    } else {
+      _paused.add(id);
+    }
+    _updateService(id, (service) => service.copyWith(enabled: enabled));
+  }
+
+  /// Planned services are linked with a demo account on this device.
+  void connectService(String id) {
+    _localAccounts.add(id);
+    _updateService(
+      id,
+      (service) => service.copyWith(
+        connected: true,
+        expired: false,
+        account: 'demo',
+      ),
+    );
+  }
+
+  void disconnectService(String id) {
+    _localAccounts.remove(id);
+    _paused.remove(id);
+    _updateService(
+      id,
+      (service) => service.copyWith(
+        connected: false,
+        expired: false,
+        enabled: true,
+        account: '',
+      ),
+    );
+  }
+
+  void _updateService(
+    String id,
+    ServiceConnection Function(ServiceConnection) change,
+  ) {
+    services = [
+      for (final service in services)
+        if (service.id == id) change(service) else service,
+    ];
+    if (!_disposed) notifyListeners();
   }
 
   List<Execution> executionsOf(String workflowId) => [

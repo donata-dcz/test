@@ -111,4 +111,41 @@ void main() {
       expect(cookieFromHeaders({}), isNull);
     });
   });
+
+  group('mergeServices', () {
+    test('lists the six services even when the server sends none', () {
+      final services = mergeServices(const []);
+      expect(services.map((s) => s.name), [
+        'Minuteur',
+        'RSS et HTTP',
+        'Discord',
+        'GitHub',
+        'Google',
+        'Notion',
+      ]);
+      expect(services.first.usable, isTrue);
+      expect(services.last.connected, isFalse);
+    });
+
+    test('keeps what the server knows and applies local choices', () {
+      final services = mergeServices(
+        const [
+          ServiceConnection(
+            id: 'gmail',
+            name: 'Gmail',
+            connected: true,
+            expired: false,
+            detail: '',
+          ),
+        ],
+        localAccounts: {'github'},
+        paused: {'timer'},
+      );
+      ServiceConnection byId(String id) =>
+          services.firstWhere((s) => s.id == id);
+      expect(byId('google').connected, isTrue);
+      expect(byId('github').connected, isTrue);
+      expect(byId('timer').enabled, isFalse);
+    });
+  });
 }

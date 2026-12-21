@@ -9,7 +9,10 @@ import 'package:mobile/features/settings/settings_page.dart';
 /// network and never depend on a hard-wired account in the release app.
 void main() {
   Widget buildApp(DemoBackend backend) =>
-      AreaApp(backendFactory: (address, session) => backend);
+      AreaApp(
+        backendFactory: (address, session) => backend,
+        splashDuration: Duration.zero,
+      );
 
   Finder navTab(String label) => find.descendant(
     of: find.byType(AreaBottomBar),
@@ -32,7 +35,10 @@ void main() {
   testWidgets('the offline demo accepts any account and needs no server', (
     tester,
   ) async {
-    await tester.pumpWidget(AreaApp(backendFactory: DemoBackend.createOpen));
+    await tester.pumpWidget(AreaApp(
+        backendFactory: DemoBackend.createOpen,
+        splashDuration: Duration.zero,
+      ));
     await tester.pumpAndSettle();
 
     await tester.enterText(
@@ -88,7 +94,7 @@ void main() {
     await tester.pumpWidget(buildApp(DemoBackend()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(TextButton, 'Français'));
+    await tester.tap(find.text('FR'));
     await tester.pumpAndSettle();
 
     expect(find.text('Connexion'), findsWidgets);
@@ -161,8 +167,8 @@ void main() {
     await tester.tap(workflow);
     await tester.pumpAndSettle();
 
-    expect(find.text('STRUCTURE (READ ONLY)'), findsOneWidget);
-    expect(find.text('Trigger'), findsOneWidget);
+    expect(find.text('Structure (read only)'), findsOneWidget);
+    expect(find.text('Event'), findsOneWidget);
     expect(find.text('Gmail'), findsOneWidget);
   });
 

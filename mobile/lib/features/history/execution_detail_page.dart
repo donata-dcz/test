@@ -19,8 +19,8 @@ class ExecutionDetailPage extends StatelessWidget {
   final bool english;
 
   String _kind(String kind) => switch (kind.toLowerCase()) {
-    'trigger' => tr(english, 'Déclencheur', 'Trigger'),
-    'reaction' => tr(english, 'Réaction', 'Reaction'),
+    'trigger' || 'event' => tr(english, 'Évènement', 'Event'),
+    'action' || 'reaction' => tr(english, 'Réaction', 'Reaction'),
     'condition' => tr(english, 'Condition', 'Condition'),
     _ => kind,
   };
