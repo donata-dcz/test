@@ -40,6 +40,11 @@ class _AuthFlowState extends State<AuthFlow> {
       page = ConfirmationPage(
         english: widget.english,
         email: _email,
+        onLanguageChanged: widget.onLanguageChanged,
+        onChangeEmail: () => setState(() {
+          _confirmation = false;
+          _registering = true;
+        }),
         onBack: () => setState(() {
           _confirmation = false;
           _registering = false;
@@ -51,6 +56,8 @@ class _AuthFlowState extends State<AuthFlow> {
         serverAddress: widget.serverAddress,
         backend: widget.backend,
         onServerChanged: widget.onServerChanged,
+        onLanguageChanged: widget.onLanguageChanged,
+        initialEmail: _email,
         onRegistered: (email) => setState(() {
           _email = email;
           _confirmation = true;

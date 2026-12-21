@@ -29,34 +29,17 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final (fg, bg) = switch (kind) {
-      BadgeKind.success => (t.success, t.successBg),
-      BadgeKind.danger => (t.danger, t.dangerBg),
-      BadgeKind.warning => (t.warning, t.warningBg),
-      BadgeKind.neutral => (t.textSecondary, t.page),
+    final fg = switch (kind) {
+      BadgeKind.success => t.success,
+      BadgeKind.danger => t.danger,
+      BadgeKind.warning => t.warning,
+      BadgeKind.neutral => t.textSecondary,
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: bg,
-        border: kind == BadgeKind.neutral ? Border.all(color: t.border) : null,
-        borderRadius: BorderRadius.circular(kRadiusBadge),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ExcludeSemantics(
-            child: Icon(icon ?? defaultIcon(kind), size: 14, color: fg),
-          ),
-          const SizedBox(width: 5),
-          Flexible(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.labelMedium
-                  ?.copyWith(color: fg, height: 1.3),
-            ),
-          ),
-        ],
+    return Text(
+      label,
+      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+        color: fg,
+        height: 1.3,
       ),
     );
   }

@@ -52,3 +52,20 @@ ServerAddressResult validateServerAddress(
   }
   return ServerAddressResult.valid(text.replaceAll(RegExp(r'/+$'), ''));
 }
+
+const passwordMinLength = 12;
+
+bool isEmail(String value) =>
+    RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value.trim());
+
+/// The three rules shared with the web client.
+({bool length, bool digit, bool special}) passwordCriteria(String password) => (
+  length: password.length >= passwordMinLength,
+  digit: RegExp(r'\d').hasMatch(password),
+  special: RegExp(r'[^\p{L}\p{N}\s]', unicode: true).hasMatch(password),
+);
+
+bool isStrongPassword(String password) {
+  final c = passwordCriteria(password);
+  return c.length && c.digit && c.special;
+}

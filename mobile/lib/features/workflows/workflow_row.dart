@@ -40,7 +40,7 @@ class WorkflowRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(workflow.title, style: textTheme.titleSmall),
+                      Text(workflow.title, style: textTheme.titleMedium),
                       if (workflow.description.isNotEmpty) ...[
                         const SizedBox(height: 2),
                         Text(workflow.description, style: textTheme.bodySmall),

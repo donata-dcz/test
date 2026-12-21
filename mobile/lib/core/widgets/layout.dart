@@ -19,7 +19,10 @@ class PageHeading extends StatelessWidget {
             header: true,
             child: Text(
               text,
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.2,
+              ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -44,35 +47,13 @@ class SectionLabel extends StatelessWidget {
     return Semantics(
       header: true,
       child: Padding(
-        padding: const EdgeInsets.only(top: 22, bottom: 8),
+        padding: const EdgeInsets.only(top: 28, bottom: 10),
         child: Text(
-          text.toUpperCase(),
+          text,
           style: Theme.of(context)
               .textTheme
-              .labelSmall
-              ?.copyWith(letterSpacing: 0.8, fontWeight: FontWeight.w600),
-        ),
-      ),
-    );
-  }
-}
-
-class Eyebrow extends StatelessWidget {
-  const Eyebrow(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 7),
-        child: Text(
-          text.toUpperCase(),
-          style: areaMono(context, size: 10).copyWith(
-            letterSpacing: 1.1,
-            color: context.tokens.textSecondary,
-          ),
+              .titleLarge
+              ?.copyWith(fontWeight: FontWeight.w600),
         ),
       ),
     );
