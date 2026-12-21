@@ -17,6 +17,7 @@ class ServerRow extends StatelessWidget {
     required this.english,
     required this.address,
     required this.onChange,
+    super.key,
   });
 
   final bool english;

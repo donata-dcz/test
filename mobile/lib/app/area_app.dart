@@ -17,7 +17,7 @@ class AreaApp extends StatefulWidget {
   const AreaApp({
     super.key,
     this.backendFactory = ApiBackend.create,
-    this.splashDuration = const Duration(milliseconds: 1000),
+    this.splashDuration = const Duration(seconds: 3),
   });
 
   final BackendFactory backendFactory;
@@ -37,6 +37,7 @@ class _AreaAppState extends State<AreaApp> {
   AreaSession? _session;
   bool _sessionChanged = false;
   bool _ready = false;
+  bool _showSplash = true;
 
   String _serverAddress = kDebugMode ? 'http://10.0.2.2:8080' : '';
   late AreaBackend _backend = widget.backendFactory(_serverAddress, null);
@@ -56,34 +57,49 @@ class _AreaAppState extends State<AreaApp> {
     final language = await MobilePreferences.readLanguage();
     final theme = await MobilePreferences.readTheme();
     final rawSession = await MobilePreferences.readSession();
+
     await minimum;
+
     if (!mounted) return;
+
     setState(() {
       _ready = true;
+
       if (serverAddress != null && serverAddress.isNotEmpty) {
         _serverAddress = serverAddress;
       }
+
       if (language != null) _english = language == 'en';
+
       _themeMode = switch (theme) {
         'light' => ThemeMode.light,
         'dark' => ThemeMode.dark,
         _ => ThemeMode.system,
       };
+
       if (!_sessionChanged && rawSession != null && rawSession.isNotEmpty) {
         _session = AreaSession.fromJsonString(rawSession);
       }
+
       _backend = widget.backendFactory(_serverAddress, _session);
     });
+  }
+
+  void _finishSplash() {
+    if (!mounted) return;
+    setState(() => _showSplash = false);
   }
 
   Future<void> _setServerAddress(String address) async {
     _sessionChanged = true;
     final previous = _backend;
+
     setState(() {
       _serverAddress = address;
       _session = null;
       _backend = widget.backendFactory(address, null);
     });
+
     unawaited(previous.logout());
     await MobilePreferences.writeServerAddress(address);
     await MobilePreferences.clearSession();
@@ -96,6 +112,7 @@ class _AreaAppState extends State<AreaApp> {
 
   Future<void> _setTheme(ThemeMode themeMode) async {
     setState(() => _themeMode = themeMode);
+
     await MobilePreferences.writeTheme(switch (themeMode) {
       ThemeMode.light => 'light',
       ThemeMode.dark => 'dark',
@@ -105,24 +122,30 @@ class _AreaAppState extends State<AreaApp> {
 
   Future<void> _signIn(AreaSession session) async {
     _sessionChanged = true;
+
     setState(() {
       _session = session;
       _backend = widget.backendFactory(_serverAddress, session);
     });
+
     await MobilePreferences.writeSession(session.toJsonString());
   }
 
   Future<void> _signOut({bool expired = false}) async {
     _sessionChanged = true;
     final previous = _backend;
+
     setState(() {
       _session = null;
       _backend = widget.backendFactory(_serverAddress, null);
     });
+
     unawaited(previous.logout());
     await MobilePreferences.clearSession();
+
     if (expired) {
       final english = _english;
+
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _messengerKey.currentState?.showSnackBar(
           SnackBar(
@@ -139,9 +162,49 @@ class _AreaAppState extends State<AreaApp> {
     }
   }
 
+  Widget _buildDestination() {
+    final session = _session;
+
+    final destination = session != null
+        ? AreaHome(
+            key: const ValueKey('area-home'),
+            english: _english,
+            themeMode: _themeMode,
+            serverAddress: _serverAddress,
+            session: session,
+            repository: _backend.repository,
+            onLanguageChanged: _setLanguage,
+            onThemeChanged: _setTheme,
+            onServerChanged: _setServerAddress,
+            onSignOut: _signOut,
+            onSessionExpired: () => _signOut(expired: true),
+          )
+        : AuthFlow(
+            key: const ValueKey('auth-flow'),
+            english: _english,
+            serverAddress: _serverAddress,
+            backend: _backend,
+            onLanguageChanged: _setLanguage,
+            onServerChanged: _setServerAddress,
+            onAuthenticated: _signIn,
+          );
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 600),
+      curve: Curves.easeInOut,
+      builder: (context, opacity, child) {
+        return Opacity(
+          opacity: opacity,
+          child: child,
+        );
+      },
+      child: destination,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final session = _session;
     return MaterialApp(
       title: 'AREA',
       debugShowCheckedModeBanner: false,
@@ -165,29 +228,12 @@ class _AreaAppState extends State<AreaApp> {
           ),
         ),
       ),
-      home: !_ready
-          ? const AreaSplash()
-          : session != null
-          ? AreaHome(
-              english: _english,
-              themeMode: _themeMode,
-              serverAddress: _serverAddress,
-              session: session,
-              repository: _backend.repository,
-              onLanguageChanged: _setLanguage,
-              onThemeChanged: _setTheme,
-              onServerChanged: _setServerAddress,
-              onSignOut: _signOut,
-              onSessionExpired: () => _signOut(expired: true),
+      home: _showSplash
+          ? AreaSplash(
+              fadingOut: _ready,
+              onFadeOutComplete: _finishSplash,
             )
-          : AuthFlow(
-              english: _english,
-              serverAddress: _serverAddress,
-              backend: _backend,
-              onLanguageChanged: _setLanguage,
-              onServerChanged: _setServerAddress,
-              onAuthenticated: _signIn,
-            ),
+          : _buildDestination(),
     );
   }
 }
