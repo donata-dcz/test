@@ -37,6 +37,7 @@ nav:
       - Features and services: project/FeaturesAndServices.md
       - Project Organization: project/Organization.md
       - AREAs and workflows: project/Areas.md
+      - Post Mortem: project/PostMortem.md
       - Technical decisions:
         - Web client: project/technical-choices/Web.md
         - Application server: project/technical-choices/Server.md
@@ -49,9 +50,12 @@ nav:
       - Web accessibility audit: developer/WebAccessibilityAudit.md
       - Connectors: developer/Connectors.md
       - Hooks: developer/Hooks.md
+      - Health and dependency scanning: developer/HealthAndDependencies.md
+      - Secrets: developer/Secrets.md
     - Decision records:
       - "0001: Web client stack": adr/0001-web-client-stack.md
       - "0002: Workflow builder form": adr/0002-workflow-builder-form.md
+      - "0003: Workflow engine": adr/0003-workflow-engine.md
 
 markdown_extensions:
   - admonition

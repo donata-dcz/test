@@ -19,19 +19,14 @@ class PageHeading extends StatelessWidget {
             header: true,
             child: Text(
               text,
-              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
+              style: Theme.of(context).textTheme.headlineLarge
+                  ?.copyWith(fontWeight: FontWeight.w700, height: 1.2),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: 8),
-          trailing!,
-        ],
+        if (trailing != null) ...[const SizedBox(width: 8), trailing!],
       ],
     );
   }
@@ -50,9 +45,7 @@ class SectionLabel extends StatelessWidget {
         padding: const EdgeInsets.only(top: 28, bottom: 10),
         child: Text(
           text,
-          style: Theme.of(context)
-              .textTheme
-              .titleLarge
+          style: Theme.of(context).textTheme.titleLarge
               ?.copyWith(fontWeight: FontWeight.w600),
         ),
       ),
@@ -78,10 +71,7 @@ class AreaCard extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(kRadiusCard - 1),
-        child: Material(
-          color: Colors.transparent,
-          child: child,
-        ),
+        child: Material(color: Colors.transparent, child: child),
       ),
     );
   }
@@ -108,10 +98,8 @@ class AreaBrand extends StatelessWidget {
           SizedBox(width: size * 0.4),
           Text(
             'Area',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontSize: size,
-              height: 1.1,
-            ),
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(fontSize: size, height: 1.1),
           ),
         ],
       ),

@@ -4,6 +4,7 @@ Without SMTP_USER and SMTP_PASSWORD nothing is sent: the link is printed in the
 server logs instead, so that the project runs without any account.
 """
 
+import asyncio
 import logging
 import smtplib
 import ssl
@@ -33,10 +34,27 @@ It is valid for 24 hours. If you did not create an account, ignore this email.
 )
 
 
+def smtp_configured() -> bool:
+    settings = get_settings()
+    return bool(settings.smtp_user and settings.smtp_password.get_secret_value())
+
+
+async def smtp_is_up() -> bool:
+    """The SMTP server accepts connections. Nothing is sent and no login is tried."""
+    settings = get_settings()
+    try:
+        _, writer = await asyncio.open_connection(settings.smtp_host, settings.smtp_port)
+        writer.close()
+        await writer.wait_closed()
+    except OSError:
+        return False
+    return True
+
+
 def send_confirmation(email: str, username: str, link: str, language: Language) -> None:
     """Runs after the response (background task): a failure is logged, never raised."""
     settings = get_settings()
-    if not settings.smtp_user or not settings.smtp_password.get_secret_value():
+    if not smtp_configured():
         print("Confirmation link for " + email + ": " + link, flush=True)
         return
     try:

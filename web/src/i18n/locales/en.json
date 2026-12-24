@@ -238,7 +238,14 @@
       "unconfirmed": "Confirm your email address first: the link is in your mailbox.",
       "oidcFailed": "Signing in with Google did not succeed. Try again or use your password.",
       "emailExample": "you@example.com",
-      "passwordExample": "Your password"
+      "passwordExample": "Your password",
+      "oidcReasons": {
+        "email_in_use": "An AREA account already exists with this address. Sign in with your password, then link Google in the settings.",
+        "email_not_verified": "Google did not confirm this email address, so it cannot be used to sign in.",
+        "denied": "You refused access on Google. Try again or use your password.",
+        "expired": "The sign-in took too long. Try again.",
+        "not_configured": "Sign-in with Google is not set up on this server."
+      }
     },
     "register": {
       "title": "Create an account",
@@ -822,7 +829,18 @@
       "unlinkNeedsPassword": "Set a password first: without it, you could no longer sign in.",
       "unlinked": "Google account unlinked.",
       "unlinkError": "Unlinking failed. Try again in a moment.",
-      "unlinkPassword": "Your password"
+      "unlinkPassword": "Your password",
+      "link": "Link",
+      "linkHelp": "Then sign in with one click using your Google account.",
+      "linkedDone": "Your Google account is linked.",
+      "linkErrors": {
+        "already_linked": "This Google account is already linked to another AREA account, or you already linked one.",
+        "email_not_verified": "Google did not confirm this account's email address.",
+        "denied": "You refused access on Google.",
+        "expired": "The operation took too long. Try again.",
+        "not_signed_in": "Your session expired. Sign in again and retry.",
+        "default": "Linking Google did not work. Try again."
+      }
     },
     "data": {
       "title": "Personal data",

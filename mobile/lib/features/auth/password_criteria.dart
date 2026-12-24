@@ -4,7 +4,6 @@ import '../../core/i18n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/validation.dart';
 
-/// Live checklist and strength bar, same rules as the web client.
 class PasswordCriteria extends StatelessWidget {
   const PasswordCriteria({
     required this.password,
@@ -20,7 +19,10 @@ class PasswordCriteria extends StatelessWidget {
     final t = context.tokens;
     final c = passwordCriteria(password);
     final items = [
-      (c.length, tr(english, 'Au moins 12 caractères', 'At least 12 characters')),
+      (
+        c.length,
+        tr(english, 'Au moins 12 caractères', 'At least 12 characters'),
+      ),
       (c.digit, tr(english, 'Au moins un chiffre', 'At least one digit')),
       (
         c.special,

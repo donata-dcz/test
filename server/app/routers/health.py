@@ -1,17 +1,22 @@
+import asyncio
+from collections.abc import Awaitable
 from typing import Literal
 
-from fastapi import APIRouter, Response, status
+from fastapi import APIRouter, Request, Response, status
 from pydantic import BaseModel
 
 from app.db import database_is_up
+from app.mail import smtp_configured, smtp_is_up
 
 router = APIRouter(tags=["health"])
 
-CheckState = Literal["ok", "down"]
+TIMEOUT = 3.0  # seconds each check has to answer
+
+CheckState = Literal["ok", "down", "disabled"]
 
 
 class HealthResponse(BaseModel):
-    status: CheckState
+    status: Literal["ok", "down"]
     checks: dict[str, CheckState]
 
 
@@ -20,11 +25,43 @@ class HealthResponse(BaseModel):
     response_model=HealthResponse,
     responses={503: {"model": HealthResponse, "description": "A dependency is down"}},
 )
-async def healthz(response: Response) -> HealthResponse:
+async def healthz(request: Request, response: Response) -> HealthResponse:
+    """One state per dependency. "disabled": turned off by the settings, not a failure."""
+    background = request.app.state.background
+    database, smtp = await asyncio.gather(_database(), _smtp())
     checks: dict[str, CheckState] = {
-        "database": "ok" if await database_is_up() else "down",
+        "database": database,
+        "scheduler": _task(background.get("scheduler")),
+        "runner": _task(background.get("runner")),
+        "smtp": smtp,
     }
-    healthy = all(state == "ok" for state in checks.values())
+    healthy = "down" not in checks.values()
     if not healthy:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return HealthResponse(status="ok" if healthy else "down", checks=checks)
+
+
+async def _database() -> CheckState:
+    return "ok" if await _within(database_is_up()) else "down"
+
+
+async def _smtp() -> CheckState:
+    if not smtp_configured():
+        return "disabled"
+    return "ok" if await _within(smtp_is_up()) else "down"
+
+
+def _task(task: asyncio.Task | None) -> CheckState:
+    """The scheduler and the runner loop until the server stops: a finished one has crashed."""
+    if task is None:
+        return "disabled"
+    return "down" if task.done() else "ok"
+
+
+async def _within(check: Awaitable[bool]) -> bool:
+    """A dependency that does not answer in time is down: the probe never hangs."""
+    try:
+        async with asyncio.timeout(TIMEOUT):
+            return await check
+    except TimeoutError:
+        return False

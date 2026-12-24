@@ -30,7 +30,7 @@ cp .env.example .env
 | <http://localhost:8080/openapi.json> | OpenAPI description (the contract with the clients) |
 | <http://localhost:8080/about.json> | Service catalogue, in the subject's format |
 | <http://localhost:8080/services> | Same catalogue, for the clients (labels follow `Accept-Language`) |
-| <http://localhost:8080/healthz> | State of each dependency, `503` if one is down |
+| <http://localhost:8080/healthz> | State of each dependency (see [Health](#health)), `503` if one is down |
 
 ## Database and migrations
 
@@ -61,6 +61,23 @@ Commands, from `server/` with `DATABASE_URL` set:
 
 Review every generated migration before committing it: autogenerate does not
 see renamed columns and may miss changes to CHECK constraints.
+
+## Health
+
+`GET /healthz` gives one state per dependency. Each check has 3 seconds to
+answer, then counts as `down`.
+
+| Check | `ok` when | `disabled` when |
+|-------|-----------|-----------------|
+| `database` | PostgreSQL answers `SELECT 1` | never |
+| `scheduler` | The hook loop is running | `SCHEDULER_ENABLED=false` |
+| `runner` | The loop that executes pending runs is running | `SCHEDULER_ENABLED=false` |
+| `smtp` | The SMTP server accepts a connection (no login, nothing sent) | `SMTP_USER` or `SMTP_PASSWORD` is empty |
+
+The answer is `200` with `status: "ok"`, or `503` with `status: "down"` as soon
+as one check is `down`. The Docker image runs the same request every 30
+seconds (`HEALTHCHECK`): `docker compose ps` shows the server `unhealthy` after
+three failures in a row.
 
 ## Hooks
 

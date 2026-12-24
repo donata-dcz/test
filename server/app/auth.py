@@ -35,13 +35,13 @@ def make_token(user_id: uuid.UUID, purpose: str, hours: int = 24) -> str:
         "purpose": purpose,
         "exp": expires_at,
     }
-    secret_key = get_settings().secret_key
+    secret_key = get_settings().secret_key.get_secret_value()
     return jwt.encode(token_content, secret_key, algorithm="HS256")
 
 
 def read_token(token: str, purpose: str) -> uuid.UUID:
     """The user id inside a token, or 401 if it is invalid, expired or for something else."""
-    secret_key = get_settings().secret_key
+    secret_key = get_settings().secret_key.get_secret_value()
     try:
         token_content = jwt.decode(token, secret_key, algorithms=["HS256"])
     except jwt.PyJWTError:

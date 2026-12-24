@@ -68,10 +68,18 @@ class SettingsPage extends StatelessWidget {
       (session.user['email_confirmed_at'] ?? '').toString(),
     );
     return ListView(
-      padding: const EdgeInsets.fromLTRB(kPageMargin, 16, kPageMargin, 24),
+      padding: const EdgeInsets.fromLTRB(kPageMargin, 20, kPageMargin, 24),
       children: [
-        PageHeading(tr(english, 'Paramètres', 'Settings')),
-        const SizedBox(height: 6),
+        // Same height as the other pages, whose title sits next to a 48px
+        // refresh button.
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: PageHeading(tr(english, 'Paramètres', 'Settings')),
+          ),
+        ),
+        const SizedBox(height: 4),
         Text(
           tr(
             english,

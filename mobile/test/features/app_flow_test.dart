@@ -9,10 +9,7 @@ import 'package:mobile/features/settings/settings_page.dart';
 /// network and never depend on a hard-wired account in the release app.
 void main() {
   Widget buildApp(DemoBackend backend) =>
-      AreaApp(
-        backendFactory: (address, session) => backend,
-        splashDuration: Duration.zero,
-      );
+      AreaApp(backendFactory: (address, session) => backend);
 
   Finder navTab(String label) => find.descendant(
     of: find.byType(AreaBottomBar),
@@ -35,10 +32,7 @@ void main() {
   testWidgets('the offline demo accepts any account and needs no server', (
     tester,
   ) async {
-    await tester.pumpWidget(AreaApp(
-        backendFactory: DemoBackend.createOpen,
-        splashDuration: Duration.zero,
-      ));
+    await tester.pumpWidget(AreaApp(backendFactory: DemoBackend.createOpen));
     await tester.pumpAndSettle();
 
     await tester.enterText(

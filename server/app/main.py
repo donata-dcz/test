@@ -18,15 +18,20 @@ from app.scheduler import Scheduler
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
-    background = []
+    background: dict[str, asyncio.Task] = {}
     if settings.scheduler_enabled:
         scheduler = Scheduler(app.state.registry, get_sessionmaker(), settings.poll_intervals)
         runner = Runner(app.state.registry, get_sessionmaker())
-        background = [asyncio.create_task(scheduler.run()), asyncio.create_task(runner.run())]
+        background = {
+            "scheduler": asyncio.create_task(scheduler.run()),
+            "runner": asyncio.create_task(runner.run()),
+        }
+    # Read by /healthz.
+    app.state.background = background
     yield
-    for task in background:
+    for task in background.values():
         task.cancel()
-    await asyncio.gather(*background, return_exceptions=True)
+    await asyncio.gather(*background.values(), return_exceptions=True)
     await get_engine().dispose()
 
 

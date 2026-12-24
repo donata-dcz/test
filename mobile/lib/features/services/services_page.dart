@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../core/i18n.dart';
+import '../../core/open_url.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/form.dart';
 import '../../core/widgets/layout.dart';
+import '../../core/widgets/state.dart';
+import '../../data/api.dart';
 import '../../data/controller.dart';
 import '../../data/models.dart';
 import '../home/list_body.dart';
 import '../home/page_header.dart';
 
-class ServicesPage extends StatelessWidget {
+class ServicesPage extends StatefulWidget {
   const ServicesPage({
     required this.controller,
     required this.english,
@@ -19,6 +22,33 @@ class ServicesPage extends StatelessWidget {
   final DataController controller;
   final bool english;
 
+  @override
+  State<ServicesPage> createState() => _ServicesPageState();
+}
+
+class _ServicesPageState extends State<ServicesPage>
+    with WidgetsBindingObserver {
+  DataController get controller => widget.controller;
+  bool get english => widget.english;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Back from the browser: the person may have just given access.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) controller.loadServices();
+  }
+
   Future<void> _connect(BuildContext context, ServiceConnection service) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -27,16 +57,25 @@ class ServicesPage extends StatelessWidget {
           tr(english, 'Connecter ${service.name}', 'Connect ${service.name}'),
         ),
         content: Text(
-          tr(
-            english,
-            'Le serveur ne gère pas encore cette connexion. Un compte de '
-                'démonstration sera enregistré sur cet appareil : vos '
-                'workflows pourront l’utiliser, mais ils ne seront pas '
-                'exécutés.',
-            'The server does not handle this connection yet. A demo account '
-                'will be saved on this device: your workflows can use it, but '
-                'they will not run.',
-          ),
+          service.oauth
+              ? tr(
+                  english,
+                  'Vous allez ouvrir la page de ${service.name} dans votre '
+                      'navigateur pour donner l’accès. Revenez ensuite dans '
+                      'l’application.',
+                  'You will open the ${service.name} page in your browser to '
+                      'give access. Then come back to the app.',
+                )
+              : tr(
+                  english,
+                  'Le serveur ne gère pas encore cette connexion. Un compte de '
+                      'démonstration sera enregistré sur cet appareil : vos '
+                      'workflows pourront l’utiliser, mais ils ne seront pas '
+                      'exécutés.',
+                  'The server does not handle this connection yet. A demo '
+                      'account will be saved on this device: your workflows '
+                      'can use it, but they will not run.',
+                ),
         ),
         actions: [
           TextButton(
@@ -50,7 +89,35 @@ class ServicesPage extends StatelessWidget {
         ],
       ),
     );
-    if (confirmed == true) controller.connectService(service.id);
+    if (confirmed != true || !context.mounted) return;
+    try {
+      final url = await controller.connectService(service.id);
+      if (url == null || !context.mounted) return;
+      if (!await openExternalUrl(url) && context.mounted) {
+        showAreaMessage(
+          context,
+          tr(
+            english,
+            'Impossible d’ouvrir le navigateur.',
+            'The browser could not be opened.',
+          ),
+        );
+      }
+    } catch (error) {
+      if (!context.mounted) return;
+      showAreaMessage(
+        context,
+        error is AreaApiException && error.statusCode == 503
+            ? tr(
+                english,
+                'Ce serveur n’a pas de clés ${service.name} : voir la '
+                    'documentation (GOOGLE_CLIENT_ID).',
+                'This server has no ${service.name} keys: see the '
+                    'documentation (GOOGLE_CLIENT_ID).',
+              )
+            : errorMessage(error, english),
+      );
+    }
   }
 
   Future<void> _disconnect(
@@ -68,11 +135,21 @@ class ServicesPage extends StatelessWidget {
           ),
         ),
         content: Text(
-          tr(
-            english,
-            'Les workflows qui utilisent ce service ne pourront plus l’utiliser.',
-            'Workflows that use this service will no longer be able to use it.',
-          ),
+          service.oauth
+              ? tr(
+                  english,
+                  'L’accès sera retiré et les workflows qui utilisent ce '
+                      'service seront mis en pause.',
+                  'Access will be withdrawn and the workflows that use this '
+                      'service will be paused.',
+                )
+              : tr(
+                  english,
+                  'Les workflows qui utilisent ce service ne pourront plus '
+                      'l’utiliser.',
+                  'Workflows that use this service will no longer be able to '
+                      'use it.',
+                ),
         ),
         actions: [
           TextButton(
@@ -86,7 +163,14 @@ class ServicesPage extends StatelessWidget {
         ],
       ),
     );
-    if (confirmed == true) controller.disconnectService(service.id);
+    if (confirmed != true) return;
+    try {
+      await controller.disconnectService(service.id);
+    } catch (error) {
+      if (context.mounted) {
+        showAreaMessage(context, errorMessage(error, english));
+      }
+    }
   }
 
   @override
@@ -224,7 +308,7 @@ class ServiceCard extends StatelessWidget {
     } else if (service.connected && !service.expired) {
       actions = [
         toggle,
-        if (service.account == 'demo')
+        if (service.account == 'demo' || service.oauth)
           AreaButton(
             label: tr(english, 'Déconnecter', 'Disconnect'),
             secondary: true,

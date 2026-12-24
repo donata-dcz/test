@@ -43,10 +43,8 @@ class PageHeader extends StatelessWidget {
               padding: const EdgeInsets.only(right: 8),
               child: Text(
                 subtitle!,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: t.textSecondary,
-                  height: 1.45,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: t.textSecondary, height: 1.45),
               ),
             ),
           ],

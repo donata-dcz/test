@@ -74,7 +74,10 @@ class _WorkflowsPageState extends State<WorkflowsPage> {
       listenable: controller,
       builder: (context, _) {
         final all = controller.workflows;
-        final workflows = [for (final w in all) if (_matches(w)) w];
+        final workflows = [
+          for (final w in all)
+            if (_matches(w)) w,
+        ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

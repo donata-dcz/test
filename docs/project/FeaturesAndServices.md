@@ -22,6 +22,7 @@ The following features are planned for the product, platform, security, and reli
 
 - Keep secrets out of source code, container images, and logs (**SYS-SECRETS**);
   complete verification and evidence (**SYS-SECRETS: finalisation + evidence**).
+  Evidence: [Secrets](../developer/Secrets.md).
 - Secure web and server authentication with redirect allow-lists, OAuth state, PKCE, and rate limiting (**SEC-AUTH: redirect allow list, state, PKCE, rate limiting (web/server)**);
   capture evidence and rehearse the flow (**SEC-AUTH: evidence entries + live rehearsal**).
 - Scan dependencies in CI for the server and both clients (**SEC-DEPS: dependency scanning in CI (server + both clients)**), and provide a health endpoint for each dependency (**SYS-HEALTH: per-dependency health endpoint**).

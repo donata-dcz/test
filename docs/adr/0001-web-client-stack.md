@@ -31,7 +31,7 @@ the client/server boundary.
 
 The three options were prototyped with the same one-screen proof of concept
 (`poc/web/`). The scored comparison is in
-[Technical choices](../developer/TechnicalChoices.md).
+[Web technical choices](../project/technical-choices/Web.md).
 
 ## Decision
 

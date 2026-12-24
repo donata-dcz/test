@@ -13,35 +13,24 @@ const double kRadiusDialog = 8;
 const double kPageMargin = 20;
 const double kMinTarget = 48;
 
-TextStyle _inter(
-  double size,
-  FontWeight weight,
-  Color color,
-) =>
-    TextStyle(
-      fontFamily: _body,
-      fontSize: size,
-      height: 1.5,
-      fontWeight: weight,
-      fontVariations: [FontVariation.weight(weight.value.toDouble())],
-      color: color,
-    );
+TextStyle _inter(double size, FontWeight weight, Color color) => TextStyle(
+  fontFamily: _body,
+  fontSize: size,
+  height: 1.5,
+  fontWeight: weight,
+  fontVariations: [FontVariation.weight(weight.value.toDouble())],
+  color: color,
+);
 
-TextStyle areaMono(
-  BuildContext context, {
-  double size = 13,
-}) =>
-    TextStyle(
-      fontFamily: 'IBMPlexMono',
-      fontSize: size,
-      height: 1.5,
-      color: context.tokens.text,
-    );
+TextStyle areaMono(BuildContext context, {double size = 13}) => TextStyle(
+  fontFamily: 'IBMPlexMono',
+  fontSize: size,
+  height: 1.5,
+  color: context.tokens.text,
+);
 
 ThemeData areaTheme(Brightness brightness) {
-  final t = brightness == Brightness.dark
-      ? AreaTokens.dark
-      : AreaTokens.light;
+  final t = brightness == Brightness.dark ? AreaTokens.dark : AreaTokens.light;
 
   final scheme = ColorScheme(
     brightness: brightness,
@@ -83,10 +72,7 @@ ThemeData areaTheme(Brightness brightness) {
 
   const minButton = Size(64, kMinTarget);
 
-  OutlineInputBorder inputBorder(
-    Color color, [
-    double width = 1,
-  ]) =>
+  OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
       OutlineInputBorder(
         borderRadius: BorderRadius.circular(kRadiusControl),
         borderSide: BorderSide(color: color, width: width),
@@ -103,11 +89,7 @@ ThemeData areaTheme(Brightness brightness) {
     dividerColor: t.border,
     extensions: [t],
 
-    dividerTheme: DividerThemeData(
-      color: t.border,
-      thickness: 1,
-      space: 1,
-    ),
+    dividerTheme: DividerThemeData(color: t.border, thickness: 1, space: 1),
 
     appBarTheme: AppBarTheme(
       backgroundColor: t.page,
@@ -121,10 +103,7 @@ ThemeData areaTheme(Brightness brightness) {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: t.card,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 13,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       hintStyle: _inter(14, FontWeight.w400, t.textSecondary),
       errorStyle: _inter(12, FontWeight.w500, t.danger),
       border: inputBorder(t.controlBorder),
@@ -177,39 +156,28 @@ ThemeData areaTheme(Brightness brightness) {
             : t.textSecondary,
       ),
       trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? t.primary
-            : t.card,
+        (states) => states.contains(WidgetState.selected) ? t.primary : t.card,
       ),
       trackOutlineColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? t.primary
-            : t.controlBorder,
+        (states) =>
+            states.contains(WidgetState.selected) ? t.primary : t.controlBorder,
       ),
     ),
 
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
-        minimumSize: const WidgetStatePropertyAll(
-          Size(64, kMinTarget),
-        ),
+        minimumSize: const WidgetStatePropertyAll(Size(64, kMinTarget)),
         shape: WidgetStatePropertyAll(controlShape),
-        side: WidgetStatePropertyAll(
-          BorderSide(color: t.border),
-        ),
+        side: WidgetStatePropertyAll(BorderSide(color: t.border)),
         backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? t.primary
-              : t.card,
+          (states) =>
+              states.contains(WidgetState.selected) ? t.primary : t.card,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? t.onPrimary
-              : t.text,
+          (states) =>
+              states.contains(WidgetState.selected) ? t.onPrimary : t.text,
         ),
-        textStyle: WidgetStatePropertyAll(
-          _inter(13, FontWeight.w600, t.text),
-        ),
+        textStyle: WidgetStatePropertyAll(_inter(13, FontWeight.w600, t.text)),
       ),
     ),
 
@@ -257,9 +225,7 @@ ThemeData areaTheme(Brightness brightness) {
       shape: controlShape,
     ),
 
-    progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: t.accentText,
-    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: t.accentText),
 
     listTileTheme: ListTileThemeData(
       textColor: t.text,

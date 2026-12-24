@@ -1,0 +1,13 @@
+title = "AREA images"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public values of the base images and CSS class names"
+regexTarget = "match"
+regexes = [
+  '''^KEY=7169605F62C751356D054A26A821E680E5FA6305$''',
+  '''KEY_SHA512="[0-9a-f]{128}"''',
+  '''[A-Za-z]+:`[A-Za-z0-9_-]{6}_[A-Za-z][A-Za-z0-9]*`''',
+]

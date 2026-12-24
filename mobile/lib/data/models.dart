@@ -154,6 +154,7 @@ class ServiceConnection {
     this.enabled = true,
     this.noAccount = false,
     this.account = '',
+    this.oauth = false,
   });
 
   final String id;
@@ -170,6 +171,10 @@ class ServiceConnection {
 
   /// Account shown next to a connected service.
   final String account;
+
+  /// The server connects this service itself, through the OAuth2 page of the
+  /// provider (Google). Other planned services only get a demo account.
+  final bool oauth;
 
   /// Ready to be used in a workflow once enabled.
   bool get usable => noAccount || (connected && !expired);
@@ -188,6 +193,7 @@ class ServiceConnection {
     enabled: enabled ?? this.enabled,
     noAccount: noAccount,
     account: account ?? this.account,
+    oauth: oauth,
   );
 
   factory ServiceConnection.fromJson(Map<String, dynamic> json) {
@@ -199,6 +205,7 @@ class ServiceConnection {
       expired: json['expired'] == true || status == 'expired',
       detail: _text(json['detail'] ?? json['description']),
       account: _text(json['account']),
+      oauth: _text(json['auth']).toLowerCase() == 'oauth2',
     );
   }
 }
@@ -248,6 +255,7 @@ List<ServiceConnection> mergeServices(
             : matches
                   .map((item) => item.account)
                   .firstWhere((a) => a.isNotEmpty, orElse: () => ''),
+        oauth: !local && matches.any((item) => item.oauth),
       ),
     );
   }

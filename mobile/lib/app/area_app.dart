@@ -11,19 +11,11 @@ import '../data/backend.dart';
 import '../data/preferences.dart';
 import '../features/auth/auth_flow.dart';
 import '../features/home/area_home.dart';
-import 'splash.dart';
 
 class AreaApp extends StatefulWidget {
-  const AreaApp({
-    super.key,
-    this.backendFactory = ApiBackend.create,
-    this.splashDuration = const Duration(seconds: 3),
-  });
+  const AreaApp({super.key, this.backendFactory = ApiBackend.create});
 
   final BackendFactory backendFactory;
-
-  /// Minimum time the logo is shown while the app starts.
-  final Duration splashDuration;
 
   @override
   State<AreaApp> createState() => _AreaAppState();
@@ -37,7 +29,6 @@ class _AreaAppState extends State<AreaApp> {
   AreaSession? _session;
   bool _sessionChanged = false;
   bool _ready = false;
-  bool _showSplash = true;
 
   String _serverAddress = kDebugMode ? 'http://10.0.2.2:8080' : '';
   late AreaBackend _backend = widget.backendFactory(_serverAddress, null);
@@ -52,13 +43,10 @@ class _AreaAppState extends State<AreaApp> {
   }
 
   Future<void> _restorePreferences() async {
-    final minimum = Future<void>.delayed(widget.splashDuration);
     final serverAddress = await MobilePreferences.readServerAddress();
     final language = await MobilePreferences.readLanguage();
     final theme = await MobilePreferences.readTheme();
     final rawSession = await MobilePreferences.readSession();
-
-    await minimum;
 
     if (!mounted) return;
 
@@ -83,11 +71,6 @@ class _AreaAppState extends State<AreaApp> {
 
       _backend = widget.backendFactory(_serverAddress, _session);
     });
-  }
-
-  void _finishSplash() {
-    if (!mounted) return;
-    setState(() => _showSplash = false);
   }
 
   Future<void> _setServerAddress(String address) async {
@@ -194,10 +177,7 @@ class _AreaAppState extends State<AreaApp> {
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeInOut,
       builder: (context, opacity, child) {
-        return Opacity(
-          opacity: opacity,
-          child: child,
-        );
+        return Opacity(opacity: opacity, child: child);
       },
       child: destination,
     );
@@ -228,12 +208,9 @@ class _AreaAppState extends State<AreaApp> {
           ),
         ),
       ),
-      home: _showSplash
-          ? AreaSplash(
-              fadingOut: _ready,
-              onFadeOutComplete: _finishSplash,
-            )
-          : _buildDestination(),
+      // Blank page for the few milliseconds it takes to read the saved
+      // settings, so the sign-in screen does not flash before the session.
+      home: _ready ? _buildDestination() : const Scaffold(),
     );
   }
 }

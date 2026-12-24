@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
@@ -8,6 +9,7 @@ import { Notice } from '@/components/ui/Notice'
 import { PasswordField } from '@/components/ui/TextField'
 import { useAuth } from '@/features/auth'
 import { settingsApi } from '@/api/settings'
+import { OIDC_GOOGLE_URL } from '@/api/auth'
 import { passwordAge } from '../passwordAge'
 import { PasswordChangeForm } from './PasswordChangeForm'
 import { SettingRow, SettingsCard } from './SettingsCard'
@@ -23,7 +25,21 @@ export function SecuritySection() {
   const [confirming, setConfirming] = useState(false)
   const [pending, setPending] = useState(false)
   const [passwordError, setPasswordError] = useState<string | undefined>()
+  const [searchParams, setSearchParams] = useSearchParams()
+  // Where Google sent the person back to after linking: `?linked=google` or `?error=oidc&reason=...`.
+  const [linkResult] = useState<{ ok: boolean; reason: string } | null>(() =>
+    searchParams.get('linked') === 'google'
+      ? { ok: true, reason: '' }
+      : searchParams.get('error') === 'oidc'
+        ? { ok: false, reason: searchParams.get('reason') ?? '' }
+        : null,
+  )
   const [result, setResult] = useState<'unlinked' | 'failed' | 'passwordChanged' | null>(null)
+  useEffect(() => {
+    if (searchParams.has('linked') || searchParams.has('error') || searchParams.has('reason')) {
+      setSearchParams({}, { replace: true })
+    }
+  }, [searchParams, setSearchParams])
   if (!user) return null
 
   const hasPassword = user.password_changed_at !== null
@@ -102,34 +118,52 @@ export function SecuritySection() {
           }}
         />
       )}
-      {user.oidc && (
-        <SettingRow
-          divided
-          icon={
-            <span className={styles.rowIcon}>
-              <Icon name="brand-google" size={20} />
+      <SettingRow
+        divided
+        icon={
+          <span className={styles.rowIcon}>
+            <Icon name="brand-google" size={20} />
+          </span>
+        }
+        label={
+          <>
+            {t('settings.security.google')}
+            <span className={user.oidc ? styles.badgeOn : styles.badgeOff}>
+              {user.oidc ? t('settings.security.linked') : t('settings.security.notLinked')}
             </span>
-          }
-          label={
-            <>
-              {t('settings.security.google')}
-              <span className={user.oidc ? styles.badgeOn : styles.badgeOff}>
-                {user.oidc ? t('settings.security.linked') : t('settings.security.notLinked')}
-              </span>
-            </>
-          }
-          help={user.oidc ? (hasPassword ? user.oidc.email : t('settings.security.unlinkNeedsPassword')) : undefined}
-          control={
-            user.oidc &&
+          </>
+        }
+        help={
+          user.oidc
+            ? hasPassword
+              ? user.oidc.email
+              : t('settings.security.unlinkNeedsPassword')
+            : t('settings.security.linkHelp')
+        }
+        control={
+          user.oidc ? (
             hasPassword && (
               <Button variant="secondary" onClick={() => setConfirming(true)}>
                 {t('settings.security.unlink')}
               </Button>
             )
-          }
-        />
-      )}
+          ) : (
+            <ButtonLink to={`${OIDC_GOOGLE_URL}?link=1`} reloadDocument variant="secondary">
+              {t('settings.security.link')}
+            </ButtonLink>
+          )
+        }
+      />
       <div aria-live="polite">
+        {linkResult && (
+          <Notice tone={linkResult.ok ? 'success' : 'danger'}>
+            {linkResult.ok
+              ? t('settings.security.linkedDone')
+              : t(`settings.security.linkErrors.${linkResult.reason}`, {
+                  defaultValue: t('settings.security.linkErrors.default'),
+                })}
+          </Notice>
+        )}
         {result && (
           <Notice tone={result === 'failed' ? 'danger' : 'success'}>
             {t(

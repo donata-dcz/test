@@ -25,7 +25,9 @@ export function LoginForm() {
   const formRef = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Errors>({})
   const [failure, setFailure] = useState<string | null>(
-    searchParams.get('error') === 'oidc' ? t('auth.login.oidcFailed') : null,
+    searchParams.get('error') === 'oidc'
+      ? t(`auth.login.oidcReasons.${searchParams.get('reason') ?? ''}`, { defaultValue: t('auth.login.oidcFailed') })
+      : null,
   )
   const [retryUntil, setRetryUntil] = useState<number | null>(null)
   const [pending, setPending] = useState(false)

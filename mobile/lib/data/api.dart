@@ -89,6 +89,10 @@ class AreaApiClient {
         await http
             .patch(uri, headers: headers, body: encoded)
             .timeout(_timeout),
+      'DELETE' =>
+        await http
+            .delete(uri, headers: headers, body: encoded)
+            .timeout(_timeout),
       _ => throw ArgumentError('Unsupported method $method'),
     };
     if (response.statusCode >= 400) {
@@ -180,6 +184,73 @@ class AreaApiClient {
       for (final json in await _list(path, query: {'limit': '$limit'}))
         if (json is Map<String, dynamic>) Execution.fromJson(json),
     ];
+  }
+
+  /// The services the signed-in user connected (status, account). Never fails
+  /// the list of services: without it they simply all show as not connected.
+  Future<Map<String, Map<String, dynamic>>> listConnections() async {
+    try {
+      return {
+        for (final json in await _list('/services/connections'))
+          if (json is Map<String, dynamic>) (json['service'] ?? '').toString(): json,
+      };
+    } on AreaApiException catch (error) {
+      if (error.statusCode == 401) rethrow;
+      return {};
+    } on Object {
+      return {};
+    }
+  }
+
+  /// The address of the provider where the person agrees to give access.
+  Future<Uri> authorizationUrl(String service) async {
+    final response = await _request(
+      'POST',
+      '/services/${Uri.encodeComponent(service)}/connect',
+      body: {'client': 'mobile'},
+    );
+    final decoded = _decode(response);
+    final url = decoded is Map ? decoded['authorization_url'] : null;
+    final uri = url is String ? Uri.tryParse(url) : null;
+    if (uri == null || uri.scheme != 'https') {
+      throw const FormatException('Invalid authorization address');
+    }
+    return uri;
+  }
+
+  Future<void> disconnectService(String service) async {
+    await _request(
+      'DELETE',
+      '/services/${Uri.encodeComponent(service)}/connection',
+    );
+  }
+
+  /// The page to open in the browser to sign in with Google. [secretHash] is
+  /// the SHA-256 of a secret kept by the app (see [collectGoogleSession]).
+  Uri googleSignInUrl(String secretHash) =>
+      _uri('/auth/oidc/google/login', {'handoff': secretHash});
+
+  /// The session of a Google sign-in finished in the browser, or null while
+  /// the person has not finished yet.
+  Future<AreaSession?> collectGoogleSession(String secret) async {
+    try {
+      final response = await _request(
+        'POST',
+        '/auth/oidc/google/handoff',
+        body: {'secret': secret},
+      );
+      final decoded = _decode(response);
+      if (decoded is! Map<String, dynamic>) return null;
+      final token = decoded['access_token'];
+      return AreaSession(
+        user: decoded,
+        token: token is String ? token : null,
+        cookie: _cookieFrom(response.headers),
+      );
+    } on AreaApiException catch (error) {
+      if (error.statusCode == 404) return null;
+      rethrow;
+    }
   }
 
   Future<List<ServiceConnection>> listServices() async => [

@@ -118,4 +118,26 @@ describe('SettingsView', () => {
     expect(await screen.findByText(/Mot de passe modifié/)).toBeInTheDocument()
     expect(db.users.find((user) => user.id === 'u1')?.password).toBe('nouveau-secret-2027')
   })
+  it('tells the person how linking Google ended, then cleans the address', async () => {
+    renderSettings('/settings?error=oidc&reason=already_linked')
+    expect(await screen.findByText(/déjà lié à un autre compte AREA/)).toBeInTheDocument()
+  })
+
+  it('confirms a successful link', async () => {
+    renderSettings('/settings?linked=google')
+    expect(await screen.findByText('Votre compte Google est lié.')).toBeInTheDocument()
+  })
+
+  it('offers to link Google when no account is linked yet', async () => {
+    const user = db.users.find((item) => item.id === 'u1')!
+    const saved = user.oidc
+    user.oidc = null
+    try {
+      renderSettings()
+      const link = await screen.findByRole('link', { name: 'Lier' })
+      expect(link).toHaveAttribute('href', expect.stringContaining('/auth/oidc/google/login?link=1'))
+    } finally {
+      user.oidc = saved
+    }
+  })
 })

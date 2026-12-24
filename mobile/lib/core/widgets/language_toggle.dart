@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../i18n.dart';
 import '../theme/tokens.dart';
 
-/// FR | EN switch, same look as the one of the web client.
 class LanguageToggle extends StatelessWidget {
   const LanguageToggle({
     required this.english,

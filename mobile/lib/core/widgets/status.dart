@@ -37,10 +37,8 @@ class StatusBadge extends StatelessWidget {
     };
     return Text(
       label,
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-        color: fg,
-        height: 1.3,
-      ),
+      style: Theme.of(context).textTheme.labelMedium
+          ?.copyWith(color: fg, height: 1.3),
     );
   }
 }

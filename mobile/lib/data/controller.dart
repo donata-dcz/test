@@ -116,8 +116,26 @@ class DataController extends ChangeNotifier {
     _updateService(id, (service) => service.copyWith(enabled: enabled));
   }
 
-  /// Planned services are linked with a demo account on this device.
-  void connectService(String id) {
+  ServiceConnection? _service(String id) {
+    for (final service in services) {
+      if (service.id == id) return service;
+    }
+    return null;
+  }
+
+  /// A service the server connects (Google) returns the address where the
+  /// person gives access: the caller opens it in the browser. A planned
+  /// service is linked with a demo account on this device and returns null.
+  /// Throws when the server refuses.
+  Future<Uri?> connectService(String id) async {
+    if (_service(id)?.oauth ?? false) {
+      try {
+        return await repository.authorizationUrl(id);
+      } catch (error) {
+        if (_isUnauthorized(error) && !_disposed) onUnauthorized();
+        rethrow;
+      }
+    }
     _localAccounts.add(id);
     _updateService(
       id,
@@ -127,9 +145,22 @@ class DataController extends ChangeNotifier {
         account: 'demo',
       ),
     );
+    return null;
   }
 
-  void disconnectService(String id) {
+  /// For a service the server connects, the access is withdrawn there too
+  /// (and the workflows using it are paused). Throws when the server refuses.
+  Future<void> disconnectService(String id) async {
+    if (_service(id)?.oauth ?? false) {
+      try {
+        await repository.disconnectService(id);
+      } catch (error) {
+        if (_isUnauthorized(error) && !_disposed) onUnauthorized();
+        rethrow;
+      }
+      await Future.wait([loadServices(), loadWorkflows()]);
+      return;
+    }
     _localAccounts.remove(id);
     _paused.remove(id);
     _updateService(

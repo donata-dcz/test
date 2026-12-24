@@ -238,7 +238,14 @@
       "unconfirmed": "Confirmez d'abord votre adresse email : le lien est dans votre boîte mail.",
       "oidcFailed": "La connexion avec Google n'a pas abouti. Réessayez ou utilisez votre mot de passe.",
       "emailExample": "vous@example.com",
-      "passwordExample": "Votre mot de passe"
+      "passwordExample": "Votre mot de passe",
+      "oidcReasons": {
+        "email_in_use": "Un compte AREA existe déjà avec cette adresse. Connectez-vous avec votre mot de passe, puis liez Google dans les paramètres.",
+        "email_not_verified": "Google n'a pas confirmé cette adresse email : impossible de l'utiliser pour se connecter.",
+        "denied": "Vous avez refusé l'accès sur Google. Réessayez ou utilisez votre mot de passe.",
+        "expired": "La connexion a pris trop de temps. Réessayez.",
+        "not_configured": "La connexion avec Google n'est pas configurée sur ce serveur."
+      }
     },
     "register": {
       "title": "Créer un compte",
@@ -822,7 +829,18 @@
       "unlinkNeedsPassword": "Définissez d'abord un mot de passe : sans lui, vous ne pourriez plus vous connecter.",
       "unlinked": "Compte Google dissocié.",
       "unlinkError": "La dissociation a échoué. Réessayez dans un instant.",
-      "unlinkPassword": "Votre mot de passe"
+      "unlinkPassword": "Votre mot de passe",
+      "link": "Lier",
+      "linkHelp": "Connectez-vous ensuite en un clic avec votre compte Google.",
+      "linkedDone": "Votre compte Google est lié.",
+      "linkErrors": {
+        "already_linked": "Ce compte Google est déjà lié à un autre compte AREA, ou vous en avez déjà lié un.",
+        "email_not_verified": "Google n'a pas confirmé l'adresse email de ce compte.",
+        "denied": "Vous avez refusé l'accès sur Google.",
+        "expired": "L'opération a pris trop de temps. Réessayez.",
+        "not_signed_in": "Votre session a expiré. Reconnectez-vous puis réessayez.",
+        "default": "La liaison avec Google n'a pas abouti. Réessayez."
+      }
     },
     "data": {
       "title": "Données personnelles",

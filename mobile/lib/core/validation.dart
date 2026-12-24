@@ -58,7 +58,6 @@ const passwordMinLength = 12;
 bool isEmail(String value) =>
     RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value.trim());
 
-/// The three rules shared with the web client.
 ({bool length, bool digit, bool special}) passwordCriteria(String password) => (
   length: password.length >= passwordMinLength,
   digit: RegExp(r'\d').hasMatch(password),

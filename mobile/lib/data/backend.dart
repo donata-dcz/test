@@ -1,3 +1,10 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+
+import '../core/open_url.dart';
 import 'api.dart';
 import 'models.dart';
 
@@ -7,6 +14,12 @@ abstract class AreaRepository {
   Future<Workflow> setWorkflowEnabled(String id, bool enabled);
   Future<List<Execution>> executions({String? workflowId});
   Future<List<ServiceConnection>> services();
+
+  /// The page where the person gives access to [service], or null when the
+  /// service is only linked with a demo account on this device.
+  Future<Uri?> authorizationUrl(String service);
+
+  Future<void> disconnectService(String service);
 }
 
 /// Authentication plus the repository for a session.
@@ -25,6 +38,16 @@ abstract class AreaBackend {
 
   /// Whether sign-in and registration need a configured server address.
   bool get needsServerAddress => true;
+
+  /// Whether "Continue with Google" is offered.
+  bool get supportsGoogleSignIn => false;
+
+  /// Signs in with Google in the browser of the phone. Returns null when
+  /// [isCancelled] became true or the person never finished.
+  Future<AreaSession?> googleSignIn({
+    required UrlOpener open,
+    required bool Function() isCancelled,
+  }) async => null;
 }
 
 typedef BackendFactory = AreaBackend Function(
@@ -76,7 +99,59 @@ class ApiBackend implements AreaBackend, AreaRepository {
       _client.listExecutions(workflowId: workflowId);
 
   @override
-  Future<List<ServiceConnection>> services() => _client.listServices();
+  Future<List<ServiceConnection>> services() async {
+    final catalogue = await _client.listServices();
+    final connections = await _client.listConnections();
+    return [
+      for (final service in catalogue)
+        if (connections[service.id] case final connection?)
+          service.copyWith(
+            connected: true,
+            expired: connection['status'] == 'expired',
+            account: (connection['account'] ?? '').toString(),
+          )
+        else
+          service,
+    ];
+  }
+
+  @override
+  Future<Uri?> authorizationUrl(String service) =>
+      _client.authorizationUrl(service);
+
+  @override
+  Future<void> disconnectService(String service) =>
+      _client.disconnectService(service);
+
+  @override
+  bool get supportsGoogleSignIn => true;
+
+  @override
+  Future<AreaSession?> googleSignIn({
+    required UrlOpener open,
+    required bool Function() isCancelled,
+    Duration every = const Duration(seconds: 2),
+    Duration giveUpAfter = const Duration(minutes: 5),
+  }) async {
+    // The secret never leaves the phone: the server only sees its hash, and
+    // hands the session to whoever gives the secret back, once.
+    final random = Random.secure();
+    final secret = base64UrlEncode([
+      for (var i = 0; i < 32; i++) random.nextInt(256),
+    ]);
+    final hash = sha256.convert(utf8.encode(secret)).toString();
+    if (!await open(_client.googleSignInUrl(hash))) {
+      throw const FormatException('The browser could not be opened');
+    }
+    final deadline = DateTime.now().add(giveUpAfter);
+    while (!isCancelled() && DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(every);
+      if (isCancelled()) break;
+      final session = await _client.collectGoogleSession(secret);
+      if (session != null) return session;
+    }
+    return null;
+  }
 }
 
 /// In-memory backend used by widget tests and the offline demo.
@@ -252,6 +327,21 @@ class DemoBackend implements AreaBackend, AreaRepository {
   @override
   Future<List<ServiceConnection>> services() async =>
       List<ServiceConnection>.unmodifiable(_services);
+
+  @override
+  bool get supportsGoogleSignIn => false;
+
+  @override
+  Future<AreaSession?> googleSignIn({
+    required UrlOpener open,
+    required bool Function() isCancelled,
+  }) async => null;
+
+  @override
+  Future<Uri?> authorizationUrl(String service) async => null;
+
+  @override
+  Future<void> disconnectService(String service) async {}
 }
 
 class DemoAuthenticationException implements Exception {

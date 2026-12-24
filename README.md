@@ -134,7 +134,7 @@ your own PostgreSQL.
 |----------|------|
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Database name, user and password. The password is only read when the database is created |
 | `DATABASE_URL` | Connection URL used by the server (built from the three variables above in Docker) |
-| `SECRET_KEY` | Signs the sessions. The default is public: generate your own with `openssl rand -hex 32` outside of local use |
+| `SECRET_KEY` | Signs the sessions, 32 characters or more: generate it with `openssl rand -hex 32`. Not set: a random key at each start, so a restart signs everyone out. A shorter or published key stops the server |
 | `WEB_URL` | Public address of the web client, used in the links sent to users |
 | `CORS_ORIGINS` | Web origins allowed to call the API (JSON list) |
 | `SMTP_USER`, `SMTP_PASSWORD` | Gmail account and Google app password used to send the confirmation email. Without them, the link is printed in the server logs |

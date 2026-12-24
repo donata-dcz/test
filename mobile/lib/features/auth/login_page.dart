@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/i18n.dart';
+import '../../core/open_url.dart';
 import '../../core/theme/area_theme.dart';
 import '../../core/widgets/form.dart';
 import '../../core/widgets/language_toggle.dart';
@@ -88,8 +89,16 @@ class _LoginPageState extends State<LoginPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _submitting = false;
+  bool _googleWaiting = false;
+  bool _googleCancelled = false;
 
   bool get _en => widget.english;
+
+  @override
+  void deactivate() {
+    _googleCancelled = true;
+    super.deactivate();
+  }
 
   @override
   void dispose() {
@@ -105,6 +114,49 @@ class _LoginPageState extends State<LoginPage> {
     onSaved: widget.onServerChanged,
     backLabel: tr(_en, 'Connexion', 'Sign in'),
   );
+
+  /// Google opens in the browser of the phone, the app waits for the end.
+  Future<void> _googleSignIn() async {
+    if (_googleWaiting || _submitting) return;
+    if (widget.serverAddress.isEmpty) {
+      showAreaMessage(
+        context,
+        tr(
+          _en,
+          'Définissez d’abord l’adresse du serveur.',
+          'Set the server address first.',
+        ),
+      );
+      _openServerDialog();
+      return;
+    }
+    setState(() {
+      _googleWaiting = true;
+      _googleCancelled = false;
+    });
+    try {
+      final session = await widget.backend.googleSignIn(
+        open: openExternalUrl,
+        isCancelled: () => _googleCancelled || !mounted,
+      );
+      if (session != null) {
+        widget.onAuthenticated(session);
+      } else if (mounted && !_googleCancelled) {
+        showAreaMessage(
+          context,
+          tr(
+            _en,
+            'La connexion avec Google n’a pas abouti. Réessayez.',
+            'Signing in with Google did not work. Try again.',
+          ),
+        );
+      }
+    } catch (error) {
+      if (mounted) showAreaMessage(context, errorMessage(error, _en));
+    } finally {
+      if (mounted) setState(() => _googleWaiting = false);
+    }
+  }
 
   Future<void> _submit() async {
     if (_submitting) return;
@@ -258,6 +310,29 @@ class _LoginPageState extends State<LoginPage> {
             ],
           ),
         ),
+        if (widget.backend.supportsGoogleSignIn) ...[
+          const SizedBox(height: 12),
+          if (_googleWaiting) ...[
+            Text(
+              tr(
+                en,
+                'Terminez la connexion dans votre navigateur, puis revenez ici.',
+                'Finish signing in in your browser, then come back here.',
+              ),
+              style: textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+            TextButton(
+              onPressed: () => setState(() => _googleCancelled = true),
+              child: Text(tr(en, 'Annuler', 'Cancel')),
+            ),
+          ] else
+            AreaButton(
+              label: tr(en, 'Continuer avec Google', 'Continue with Google'),
+              secondary: true,
+              onPressed: _googleSignIn,
+            ),
+        ],
         const SizedBox(height: 12),
         Wrap(
           alignment: WrapAlignment.center,
