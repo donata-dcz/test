@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from app.models import ServiceConnection, User, Workflow
 from app.models.workflow import steps_from_definition
-from app.routers.connections import list_connections
+from app.routers.connections import connections_of as list_connections
 from tests.postgres import TEST_DATABASE_URL, needs_postgres, upgrade, wipe
 
 

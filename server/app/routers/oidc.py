@@ -77,14 +77,14 @@ def make_flow(state: str, verifier: str, link_user: uuid.UUID | None, handoff: s
         "handoff": handoff,
         "exp": datetime.now(UTC) + timedelta(minutes=FLOW_MINUTES),
     }
-    return jwt.encode(content, get_settings().secret_key, algorithm="HS256")
+    return jwt.encode(content, get_settings().secret_key.get_secret_value(), algorithm="HS256")
 
 
 def read_flow(token: str | None) -> dict | None:
     if not token:
         return None
     try:
-        return jwt.decode(token, get_settings().secret_key, algorithms=["HS256"])
+        return jwt.decode(token, get_settings().secret_key.get_secret_value(), algorithms=["HS256"])
     except jwt.PyJWTError:
         return None
 

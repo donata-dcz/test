@@ -16,7 +16,7 @@ from app.config import get_settings
 from app.db import get_session
 from app.i18n import request_language
 from app.mail import send_confirmation
-from app.models import Credential, User
+from app.models import Credential, Identity, User
 from app.registry.text import Language
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -91,7 +91,12 @@ class UserOut(BaseModel):
     session: SessionInfo
 
 
-def user_response(user: User, credential: Credential | None) -> UserOut:
+async def linked_google(database: AsyncSession, user_id: uuid.UUID) -> Identity | None:
+    search = select(Identity).where(Identity.user_id == user_id, Identity.provider == "google")
+    return await database.scalar(search)
+
+
+def user_response(user: User, credential: Credential | None, identity: Identity | None = None) -> UserOut:
     password_changed_at = None
     if credential is not None:
         password_changed_at = credential.changed_at
@@ -104,7 +109,7 @@ def user_response(user: User, credential: Credential | None) -> UserOut:
         email=user.email,
         email_confirmed_at=user.email_confirmed_at,
         password_changed_at=password_changed_at,
-        oidc=None,
+        oidc={"provider": identity.provider, "email": identity.email} if identity else None,
         preferences=preferences,
         session=session_info,
     )
@@ -204,7 +209,7 @@ async def verify_email(confirmation: TokenBody, response: Response, database: As
         await database.commit()
     credential = await database.get(Credential, user.id)
     set_session_cookie(response, user.id)
-    return user_response(user, credential)
+    return user_response(user, credential, await linked_google(database, user.id))
 
 
 @router.post(
@@ -226,7 +231,7 @@ async def login(login_form: LoginBody, response: Response, database: AsyncSessio
         raise HTTPException(403, "Confirm your email address first.")
 
     token = set_session_cookie(response, user.id)
-    user_out = user_response(user, credential)
+    user_out = user_response(user, credential, await linked_google(database, user.id))
     login_answer = user_out.model_dump()
     login_answer["access_token"] = token
     login_answer["token_type"] = "bearer"
@@ -253,4 +258,4 @@ async def read_session(request: Request, database: AsyncSession = Depends(get_se
     if user is None:
         return {"user": None}
     credential = await database.get(Credential, user.id)
-    return {"user": user_response(user, credential)}
+    return {"user": user_response(user, credential, await linked_google(database, user.id))}

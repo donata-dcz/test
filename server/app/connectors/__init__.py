@@ -7,13 +7,14 @@ The list is static on purpose: no plugin discovery, no third-party code
 loaded at run time.
 """
 
-from app.connectors import discord, rss, timer
+from app.connectors import discord, google, rss, timer
 from app.registry import Registry, Service
 
 CONNECTORS: tuple[Service, ...] = (
     timer.SERVICE,
     discord.SERVICE,
     rss.SERVICE,
+    google.SERVICE,
 )
 
 

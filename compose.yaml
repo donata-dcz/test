@@ -21,8 +21,13 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-area}:${POSTGRES_PASSWORD:-area}@db:5432/${POSTGRES_DB:-area}
       WEB_URL: ${WEB_URL:-http://localhost:8081}
+      # Public address of this server: Google sends the browser back to it.
+      API_URL: ${API_URL:-http://localhost:8080}
       # No value: passed on only when set, otherwise app/config.py decides.
       SECRET_KEY:
+      TOKEN_ENCRYPTION_KEY:
+      GOOGLE_CLIENT_ID:
+      GOOGLE_CLIENT_SECRET:
       CORS_ORIGINS:
       SMTP_HOST:
       SMTP_PORT:

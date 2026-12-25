@@ -77,12 +77,12 @@ def make_state(user_id: uuid.UUID, service: str, client: str, verifier: str) -> 
         "v": crypto.encrypt(verifier).decode(),
         "exp": datetime.now(UTC) + timedelta(minutes=STATE_MINUTES),
     }
-    return jwt.encode(content, get_settings().secret_key, algorithm="HS256")
+    return jwt.encode(content, get_settings().secret_key.get_secret_value(), algorithm="HS256")
 
 
 def read_state(state: str, service: str) -> dict:
     try:
-        content = jwt.decode(state, get_settings().secret_key, algorithms=["HS256"])
+        content = jwt.decode(state, get_settings().secret_key.get_secret_value(), algorithms=["HS256"])
     except jwt.PyJWTError:
         raise HTTPException(400, "Invalid or expired state.")
     if content.get("service") != service:

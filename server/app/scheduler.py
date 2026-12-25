@@ -33,6 +33,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.models import Execution, ExecutionStep, HookEvent, HookState, User, Workflow, WorkflowStep
 from app.models.workflow import definition_from_steps
 from app.registry import Event, NodeContext, NodeError, PollResult, Registry, Service
+from app.tokens import token_for
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -59,6 +60,7 @@ class Claim:
     action: str
     params: dict[str, str]
     language: str
+    owner_id: uuid.UUID | None = None
 
 
 def poll_intervals(registry: Registry, overrides: Mapping[str, int]) -> dict[tuple[str, str], timedelta]:
@@ -141,7 +143,7 @@ class Scheduler:
                 insert(HookState).from_select(["workflow_id", "next_check_at"], new).on_conflict_do_nothing()
             )
             due = (
-                select(HookState, WorkflowStep, User.language)
+                select(HookState, WorkflowStep, User.language, Workflow.owner_id)
                 .join(Workflow, Workflow.id == HookState.workflow_id)
                 .join(WorkflowStep, WorkflowStep.workflow_id == Workflow.id)
                 .join(User, User.id == Workflow.owner_id)
@@ -151,10 +153,10 @@ class Scheduler:
                 .with_for_update(of=HookState, skip_locked=True)
             )
             claims = []
-            for state, trigger, language in (await database.execute(due)).all():
+            for state, trigger, language, owner_id in (await database.execute(due)).all():
                 state.next_check_at = lease
                 claims.append(
-                    Claim(state.workflow_id, lease, state.cursor, service, trigger.name, trigger.params, language)
+                    Claim(state.workflow_id, lease, state.cursor, service, trigger.name, trigger.params, language, owner_id)
                 )
             return claims
 
@@ -177,8 +179,11 @@ class Scheduler:
         if wrong:
             raise NodeError(f"Wrong parameter {wrong[0].field}: {wrong[0].message.en}")
         # A client per poll, so that cookies never pass from one user to another.
+        access_token = None
+        if claim.owner_id is not None:
+            access_token = await token_for(self._sessions, self._registry, claim.owner_id, claim.service, self._clock())
         async with httpx.AsyncClient(verify=self._tls) as http:
-            context = NodeContext(now=self._clock(), http=http, language=claim.language)
+            context = NodeContext(now=self._clock(), http=http, language=claim.language, access_token=access_token)
             try:
                 async with asyncio.timeout(POLL_TIMEOUT):
                     return await action.poll(context, claim.params, claim.cursor)

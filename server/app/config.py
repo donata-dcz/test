@@ -31,6 +31,14 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173", "http://localhost:8081"]
     secret_key: SecretStr = SecretStr("")
     web_url: str = "http://localhost:5173"
+    # Public address of this server: Google sends the browser back to it after sign-in.
+    api_url: str = "http://localhost:8080"
+    # Google OAuth2 (https://console.cloud.google.com/apis/credentials). Without them the
+    # "Sign in with Google" button and the Google service are unavailable.
+    google_client_id: str = ""
+    google_client_secret: SecretStr = SecretStr("")
+    # Key that encrypts the stored service tokens. Empty: derived from SECRET_KEY.
+    token_encryption_key: SecretStr = SecretStr("")
     # Emails. Without a user and a password, links are printed in the logs.
     smtp_host: str = "smtp.gmail.com"
     smtp_port: int = 587

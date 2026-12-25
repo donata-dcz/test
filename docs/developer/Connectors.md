@@ -163,3 +163,32 @@ unset DISCORD_WEBHOOK_URL
 
 The test posts a message in the channel and reads it back. It is skipped when
 the variable is not set. Never commit the URL.
+
+
+## Services with an account (OAuth2): Google
+
+A service declared with `auth="oauth2"` and a `provider` is connected by each
+user once. The connector never handles tokens: the engine puts the owner's
+access token in `context.access_token` just before each call
+(`server/app/tokens.py`).
+
+| Step | Where |
+|------|-------|
+| `POST /services/{service}/connect` returns the Google consent address (PKCE S256, `access_type=offline`) | `server/app/routers/oauth.py` |
+| Google sends the browser back; the web client (or the server, for mobile) posts `code` and `state` | same |
+| Tokens are encrypted (Fernet, key from `TOKEN_ENCRYPTION_KEY` or `SECRET_KEY`) and stored in `service_connections` | `server/app/crypto.py` |
+| Before each poll or step the token is refreshed if it ends within 2 minutes | `server/app/tokens.py` |
+| A refused refresh (`invalid_grant`) sets the connection to `expired`; the node fails with "connect the account again" and is not retried | same |
+| `DELETE /services/{service}/connection` revokes the access at Google, forgets the tokens and pauses the workflows that use the service | `server/app/routers/oauth.py` |
+
+The Google connector asks only `gmail.readonly` (trigger) and `gmail.send`
+(REAction). The person may untick one on Google's screen: the connection
+still works for the other, and `denied` lists what is missing.
+
+**Gmail trigger.** The first poll stores the mailbox `historyId` and returns
+nothing. Each next poll lists `messagesAdded` since then. If Google no longer
+has that history (about a week), the trigger restarts from now. At most 25
+emails are reported per poll.
+
+**Production.** `gmail.readonly` is a restricted scope: until Google verifies
+the app, only the test users listed in the Google Cloud console can connect.

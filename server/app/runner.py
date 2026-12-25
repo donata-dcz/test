@@ -4,7 +4,7 @@ import ssl
 import traceback
 import uuid
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -16,6 +16,7 @@ from app.engine import condition_is_true
 from app.models import Execution, ExecutionStep, User
 from app.registry import NodeContext, NodeError, Registry
 from app.registry.nodes import REFERENCE
+from app.tokens import token_for
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -166,7 +167,7 @@ class Runner:
                 nonlocal position, executed
                 position += 1
                 started = self._clock()
-                status, published, error, given = await self._reaction(context, node, outputs)
+                status, published, error, given = await self._reaction(context, node, outputs, run.owner_id)
                 if status == "success":
                     outputs[node["id"]] = published
                 if status != "skipped":
@@ -227,7 +228,7 @@ class Runner:
             return Outcome("success", None, total, executed)
 
     async def _reaction(
-        self, context: NodeContext, node: dict, outputs: dict
+        self, context: NodeContext, node: dict, outputs: dict, owner_id: uuid.UUID | None = None
     ) -> tuple[str, dict[str, str], str | None, dict[str, str]]:
         """(status, outputs, error, parameters as sent)."""
         on_missing = node.get("on_missing", "fail")
@@ -246,6 +247,9 @@ class Runner:
         if wrong:
             return "failed", {}, f"Wrong parameter {wrong[0].field}: {wrong[0].message.en}", shown
         try:
+            if owner_id is not None:
+                access_token = await token_for(self._sessions, self._registry, owner_id, node["service"], self._clock())
+                context = replace(context, access_token=access_token)
             async with asyncio.timeout(STEP_TIMEOUT):
                 published = await reaction.execute(context, params)
         except TimeoutError:

@@ -14,7 +14,7 @@ from app.config import get_settings
 
 def _fernet() -> Fernet:
     settings = get_settings()
-    secret = settings.token_encryption_key.get_secret_value() or settings.secret_key
+    secret = settings.token_encryption_key.get_secret_value() or settings.secret_key.get_secret_value()
     key = base64.urlsafe_b64encode(hashlib.sha256(secret.encode()).digest())
     return Fernet(key)
 

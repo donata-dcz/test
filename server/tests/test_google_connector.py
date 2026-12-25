@@ -84,6 +84,13 @@ def test_errors_are_classified():
         asyncio.run(EmailReceived().poll(context(lambda r: httpx.Response(200), token=None), {}, {}))
 
 
+def test_a_disabled_gmail_api_is_named_in_the_error():
+    body = {"error": {"code": 403, "status": "PERMISSION_DENIED", "errors": [{"reason": "accessNotConfigured"}]}}
+    with pytest.raises(NodeError) as error:
+        asyncio.run(EmailReceived().poll(context(lambda r: httpx.Response(403, json=body)), {}, {}))
+    assert "not enabled" in str(error.value) and error.value.retryable is False
+
+
 def test_send_email_builds_one_message_and_refuses_bad_recipients():
     sent = {}
 

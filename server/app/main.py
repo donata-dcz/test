@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.connectors import build_registry
 from app.db import get_engine, get_sessionmaker
-from app.routers import about, auth, connections, health, services, workflows
+from app.routers import about, auth, connections, health, oauth, oidc, services, workflows
 from app.runner import Runner
 from app.scheduler import Scheduler
 
@@ -64,6 +64,8 @@ def create_app() -> FastAPI:
     app.include_router(services.router)
     app.include_router(connections.router)
     app.include_router(auth.router)
+    app.include_router(oidc.router)
+    app.include_router(oauth.router)
     app.include_router(workflows.router)
 
     app.add_exception_handler(

@@ -44,15 +44,36 @@ REFERENCE = re.compile(r"\{\{")
 RECONNECT = Text(fr="Reconnectez votre compte Google.", en="Connect your Google account again.")
 
 
+def _reason(response: httpx.Response) -> str:
+    """What Google says went wrong, when it says it (a short text, never the whole body)."""
+    try:
+        error = response.json().get("error", {})
+    except ValueError:
+        return ""
+    if not isinstance(error, dict):
+        return ""
+    reasons = [item.get("reason", "") for item in error.get("errors", []) if isinstance(item, dict)]
+    status = error.get("status", "")
+    return " ".join(part for part in (*reasons, status) if isinstance(part, str) and part)[:100]
+
+
 def _call_failed(response: httpx.Response) -> NodeError:
     status = response.status_code
+    reason = _reason(response)
     if status == 401:
         return NodeError("Google refused the access: connect the account again.")
     if status == 403:
-        return NodeError("Google refused: the access given does not allow this. Connect the account again.")
+        if "accessNotConfigured" in reason or "SERVICE_DISABLED" in reason:
+            return NodeError(
+                "The Gmail API is not enabled in the Google Cloud project: enable it in "
+                "APIs & Services > Library, then wait a few minutes."
+            )
+        if "insufficientPermissions" in reason or "ACCESS_TOKEN_SCOPE_INSUFFICIENT" in reason:
+            return NodeError("Google did not give this access: connect the account again and tick every box.")
+        return NodeError(f"Google refused ({reason or 403}).")
     if status == 429 or status >= 500:
         return NodeError(f"Google answered {status}.", retryable=True)
-    return NodeError(f"Google refused the request ({status}).")
+    return NodeError(f"Google refused the request ({status}{', ' + reason if reason else ''}).")
 
 
 async def _get(context: NodeContext, path: str, params: dict[str, Any] | None = None) -> dict:

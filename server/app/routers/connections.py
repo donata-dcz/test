@@ -11,10 +11,16 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import get_current_user
+from app import google
 from app.db import get_session
+from app.i18n import request_language
 from app.models import ServiceConnection, Workflow, WorkflowStep
+from app.registry.text import Language
 
 router = APIRouter(tags=["connections"])
+
+# Where the person can see and withdraw the access from the provider's side.
+MANAGE_URLS = {"google": "https://myaccount.google.com/permissions"}
 
 
 class WorkflowLink(BaseModel):
@@ -49,8 +55,14 @@ class ConnectionOut(BaseModel):
     summary="Services connected by the signed-in user",
 )
 async def list_connections(
-    user_id: uuid.UUID = Depends(get_current_user), database: AsyncSession = Depends(get_session)
+    user_id: uuid.UUID = Depends(get_current_user),
+    database: AsyncSession = Depends(get_session),
+    language: Language = Depends(request_language),
 ) -> list[ConnectionOut]:
+    return await connections_of(user_id, database, language)
+
+
+async def connections_of(user_id: uuid.UUID, database: AsyncSession, language: Language = "fr") -> list[ConnectionOut]:
     """Services that need no account (timer, RSS, Discord webhook) are never listed."""
     connections_search = (
         select(ServiceConnection).where(ServiceConnection.user_id == user_id).order_by(ServiceConnection.service)
@@ -78,11 +90,13 @@ async def list_connections(
             connected_at=connection.connected_at,
             expired_at=connection.expired_at,
             workflows=workflows_by_service[connection.service],
-            # A readable description will come with the OAuth2 connectors.
-            scopes=[Scope(scope=scope, description=scope) for scope in connection.scopes],
+            scopes=[
+                Scope(scope=scope, description=google.SCOPE_DESCRIPTIONS.get(scope, {}).get(language, scope))
+                for scope in connection.scopes
+            ],
             denied=connection.denied,
             token_refreshed_at=connection.token_refreshed_at,
-            manage_url=None,
+            manage_url=MANAGE_URLS.get(connection.service),
         )
         for connection in connections
     ]
