@@ -71,11 +71,11 @@ jobs:
         run: flutter build apk --release
 
       - name: Prepare Android artifact
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         run: cp build/app/outputs/flutter-apk/app-release.apk build/area-mobile-android.apk
 
       - name: Upload Android artifact
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: area-mobile-android-release

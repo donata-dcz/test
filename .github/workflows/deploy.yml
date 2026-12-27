@@ -1,0 +1,83 @@
+name: Deploy
+
+# Deploys a published release to the target machine, or goes back to an
+# earlier one (run it by hand with the version). The machine only pulls images:
+# it never builds. deploy.sh checks the result and restores the previous
+# release by itself if the check fails.
+# Needs these repository secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY and
+# DEPLOY_KNOWN_HOSTS (output of `ssh-keyscan <host>`). See docs/developer/Deployment.md.
+
+on:
+  release:
+    types: [published]
+
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release to deploy, without the v (1.2.0), or a commit sha"
+        required: true
+
+  pull_request:
+    paths:
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  script:
+    name: Rollback and redeploy tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test deploy.sh with a stand-in for docker
+        run: deploy/test_deploy.sh
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request'
+    needs: script
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    env:
+      VERSION: ${{ github.event.inputs.version || github.event.release.tag_name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the settings
+        run: |
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name is not set"; exit 1; }
+          done
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+
+      - name: Prepare the connection
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          install -m 600 /dev/null ~/.ssh/id
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id
+
+      - name: Deploy
+        run: |
+          VERSION="${VERSION#v}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          TARGET="${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}"
+          SSH="ssh -i $HOME/.ssh/id $TARGET"
+          $SSH 'mkdir -p ~/area-deploy'
+          scp -i ~/.ssh/id deploy/compose.yaml deploy/deploy.sh "$TARGET:area-deploy/"
+          echo "${{ secrets.GITHUB_TOKEN }}" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin"
+          $SSH "cd ~/area-deploy && chmod +x deploy.sh && ./deploy.sh '$VERSION' '$OWNER'"
