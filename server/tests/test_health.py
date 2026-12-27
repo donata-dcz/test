@@ -101,3 +101,9 @@ async def test_smtp_is_up_only_when_the_server_accepts_connections(monkeypatch):
     listener.close()
     await listener.wait_closed()
     assert await mail.smtp_is_up() is False
+
+
+@pytest.mark.anyio
+async def test_the_version_endpoint_names_the_build(monkeypatch):
+    monkeypatch.setattr(health, "get_settings", lambda: Settings(app_version="1.2.3", app_commit="abc1234"))
+    assert (await health.version()).model_dump() == {"version": "1.2.3", "commit": "abc1234"}

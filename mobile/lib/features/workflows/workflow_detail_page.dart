@@ -145,7 +145,6 @@ class WorkflowDetailPage extends StatelessWidget {
                             execution: runs[i],
                             english: english,
                             showWorkflow: false,
-                            controller: controller,
                           ),
                         ],
                       ],

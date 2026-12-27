@@ -1,11 +1,9 @@
 .badge {
+  display: inline;
   font-family: var(--font-sans);
-  letter-spacing: normal;
-  display: inline-flex;
-  gap: 0.375rem;
-  align-items: center;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
   line-height: normal;
   white-space: nowrap;
 }

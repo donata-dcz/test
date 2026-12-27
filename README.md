@@ -1,5 +1,7 @@
 # AREA
 
+[![State of main](https://github.com/EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-17/actions/workflows/images.yml/badge.svg?branch=main)](https://github.com/EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-17/actions/workflows/images.yml?query=branch%3Amain)
+
 AREA connects online services so people can automate tasks across them. Users
 choose the services they use and build workflows that respond to events,
 perform actions, and optionally branch according to a condition.

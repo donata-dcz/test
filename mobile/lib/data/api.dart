@@ -192,7 +192,8 @@ class AreaApiClient {
     try {
       return {
         for (final json in await _list('/services/connections'))
-          if (json is Map<String, dynamic>) (json['service'] ?? '').toString(): json,
+          if (json is Map<String, dynamic>)
+            (json['service'] ?? '').toString(): json,
       };
     } on AreaApiException catch (error) {
       if (error.statusCode == 401) rethrow;

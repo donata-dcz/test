@@ -5,6 +5,7 @@ from typing import Literal
 from fastapi import APIRouter, Request, Response, status
 from pydantic import BaseModel
 
+from app.config import get_settings
 from app.db import database_is_up
 from app.mail import smtp_configured, smtp_is_up
 
@@ -39,6 +40,18 @@ async def healthz(request: Request, response: Response) -> HealthResponse:
     if not healthy:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return HealthResponse(status="ok" if healthy else "down", checks=checks)
+
+
+class VersionResponse(BaseModel):
+    version: str
+    commit: str
+
+
+@router.get("/version", response_model=VersionResponse, summary="Version and commit of the running server")
+async def version() -> VersionResponse:
+    """Matches the running product with a release (the release notes name the commit)."""
+    settings = get_settings()
+    return VersionResponse(version=settings.app_version, commit=settings.app_commit)
 
 
 async def _database() -> CheckState:

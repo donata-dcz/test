@@ -1,3 +1,4 @@
+
 import uuid
 from datetime import UTC, datetime
 from typing import Literal
@@ -9,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import get_current_user
 from app.db import get_session
-from app.models import Workflow, WorkflowStep
+from app.models import Execution, Workflow, WorkflowStep
 from app.models.workflow import definition_from_steps, steps_from_definition
 from app.scheduler import forget_position
 
@@ -120,13 +121,32 @@ async def workflow_response(database: AsyncSession, workflow: Workflow) -> dict:
     steps_search = select(WorkflowStep).where(WorkflowStep.workflow_id == workflow.id)
     steps_result = await database.scalars(steps_search)
     steps = steps_result.all()
+
     workflow_answer = definition_from_steps(workflow, steps)
     workflow_answer["id"] = workflow.id
     workflow_answer["enabled"] = workflow.enabled
     workflow_answer["updated_at"] = workflow.updated_at
     workflow_answer["disabled_at"] = workflow.disabled_at
-    # not in the MVP
-    workflow_answer["last_run"] = None
+
+    # Retrieve the most recent execution of this workflow.
+    last_execution_search = (
+        select(Execution)
+        .where(Execution.workflow_id == workflow.id)
+        .order_by(Execution.created_at.desc())
+        .limit(1)
+    )
+    last_execution = await database.scalar(last_execution_search)
+
+    if last_execution is None:
+        workflow_answer["last_run"] = None
+    else:
+        workflow_answer["last_run"] = {
+            "id": last_execution.id,
+            "status": "running" if last_execution.status == "pending" else last_execution.status,
+            "started_at": last_execution.started_at or last_execution.created_at,
+            "error": last_execution.error,
+        }
+
     return workflow_answer
 
 
@@ -143,10 +163,12 @@ async def list_workflows(user_id: uuid.UUID = Depends(get_current_user), databas
     workflows_search = select(Workflow).where(Workflow.owner_id == user_id)
     workflows_result = await database.scalars(workflows_search)
     workflows = workflows_result.all()
+
     items = []
     for workflow in workflows:
         workflow_answer = await workflow_response(database, workflow)
         items.append(workflow_answer)
+
     # not in the MVP
     stats = {"runs_this_week": 0, "failures_24h": 0}
     return {"items": items, "stats": stats}
@@ -208,6 +230,7 @@ async def replace_workflow(
     ):
         # the position in the old feed means nothing in the new one
         await forget_position(database, workflow.id)
+
     old_steps_removal = delete(WorkflowStep).where(WorkflowStep.workflow_id == workflow.id)
     await database.execute(old_steps_removal)
     save_steps(database, workflow, new_workflow)
@@ -227,11 +250,13 @@ async def enable_workflow(
     if change.enabled and not workflow.enabled:
         # what happened during the pause is not replayed
         await forget_position(database, workflow.id)
+
     workflow.enabled = change.enabled
     if change.enabled:
         workflow.disabled_at = None
     else:
         workflow.disabled_at = datetime.now(UTC)
+
     await database.commit()
     await database.refresh(workflow)
     return await workflow_response(database, workflow)
