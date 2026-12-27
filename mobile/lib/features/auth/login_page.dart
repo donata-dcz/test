@@ -226,10 +226,7 @@ class _LoginPageState extends State<LoginPage> {
             const Expanded(
               child: Align(alignment: Alignment.centerLeft, child: AreaBrand()),
             ),
-            LanguageToggle(
-              english: en,
-              onChanged: widget.onLanguageChanged,
-            ),
+            LanguageToggle(english: en, onChanged: widget.onLanguageChanged),
           ],
         ),
         const SizedBox(height: 28),

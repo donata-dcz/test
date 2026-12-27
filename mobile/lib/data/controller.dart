@@ -139,11 +139,8 @@ class DataController extends ChangeNotifier {
     _localAccounts.add(id);
     _updateService(
       id,
-      (service) => service.copyWith(
-        connected: true,
-        expired: false,
-        account: 'demo',
-      ),
+      (service) =>
+          service.copyWith(connected: true, expired: false, account: 'demo'),
     );
     return null;
   }

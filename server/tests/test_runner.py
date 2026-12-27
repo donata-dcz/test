@@ -140,6 +140,17 @@ async def test_the_condition_chooses_the_branch(world):
     assert [s.node_id for s in steps][-1] == "node_4" and steps[2].output == {"result": "false"}
 
 
+async def test_the_left_side_of_a_condition_is_a_key_path(world):
+    condition = {
+        "id": "cond_1", "left": "trigger.title", "operator": "contains", "right": "release",
+        "if_true": [reaction("node_3", "release")], "if_false": [reaction("node_4", "other")],
+    }
+    run_id = await world.pending([reaction("node_2", "always")], condition, {"title": "Python release"})
+    await world.go()
+    run, steps = await world.run(run_id)
+    assert steps[2].input["left"] == "Python release" and steps[-1].node_id == "node_3"
+
+
 async def test_a_failing_step_stops_the_run(world):
     world.post.error = NodeError("Discord answered 404.")
     run_id = await world.pending([reaction("node_2", "a"), reaction("node_3", "b")])

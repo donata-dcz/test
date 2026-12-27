@@ -81,12 +81,8 @@
   vertical-align: middle;
 }
 
-.failedRow,
-tr:has(.runLink) {
-  position: relative;
-}
-
 .runLink {
+  position: relative;
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
@@ -102,14 +98,6 @@ tr:has(.runLink) {
 
 tr:has(.runLink):hover {
   background: var(--surface-panel);
-}
-
-.failedRow td:first-child {
-  box-shadow: inset 3px 0 0 var(--status-danger);
-}
-
-.failedRow {
-  background: color-mix(in srgb, var(--status-danger-bg) 35%, transparent);
 }
 
 .strong {
@@ -128,10 +116,6 @@ tr:has(.runLink):hover {
   padding: var(--space-md) var(--space-lg);
   color: var(--text-primary);
   text-decoration: none;
-}
-
-.failedCard {
-  box-shadow: inset 3px 0 0 var(--status-danger);
 }
 
 .cardText {

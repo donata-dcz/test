@@ -30,13 +30,15 @@ class _HistoryPageState extends State<HistoryPage> {
   Widget build(BuildContext context) {
     final en = widget.english;
     final controller = widget.controller;
+
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        final all = controller.executions;
-        final shown = _failuresOnly
-            ? all.where((e) => e.status == RunStatus.failed).toList()
-            : all;
+        final executions = controller.executions;
+        final shown = executions
+            .where((e) => !_failuresOnly || e.status == RunStatus.failed)
+            .toList();
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -50,38 +52,14 @@ class _HistoryPageState extends State<HistoryPage> {
                 'Every run of your workflows, kept for 30 days.',
               ),
             ),
-            if (all.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  kPageMargin,
-                  4,
-                  kPageMargin,
-                  8,
-                ),
-                child: SegmentedButton<bool>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: false,
-                      label: Text(tr(en, 'Toutes', 'All')),
-                    ),
-                    ButtonSegment(
-                      value: true,
-                      label: Text(tr(en, 'Échecs', 'Failures')),
-                    ),
-                  ],
-                  selected: {_failuresOnly},
-                  onSelectionChanged: (value) =>
-                      setState(() => _failuresOnly = value.first),
-                ),
-              ),
+            if (executions.isNotEmpty) _filters(en),
             Expanded(
               child: buildListBody(
                 english: en,
                 state: controller.executionsState,
                 error: controller.executionsError,
                 isEmpty: shown.isEmpty,
-                emptyMessage: all.isEmpty
+                emptyMessage: executions.isEmpty
                     ? tr(en, 'Aucune exécution pour le moment.', 'No runs yet.')
                     : tr(
                         en,
@@ -100,7 +78,6 @@ class _HistoryPageState extends State<HistoryPage> {
                             execution: shown[i],
                             english: en,
                             showWorkflow: true,
-                            controller: controller,
                           ),
                         ],
                       ],
@@ -112,6 +89,23 @@ class _HistoryPageState extends State<HistoryPage> {
           ],
         );
       },
+    );
+  }
+
+  Widget _filters(bool en) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(kPageMargin, 4, kPageMargin, 8),
+      child: SegmentedButton<bool>(
+        showSelectedIcon: false,
+        segments: [
+          ButtonSegment(value: false, label: Text(tr(en, 'Toutes', 'All'))),
+          ButtonSegment(value: true, label: Text(tr(en, 'Échecs', 'Failures'))),
+        ],
+        selected: {_failuresOnly},
+        onSelectionChanged: (value) => setState(() {
+          _failuresOnly = value.first;
+        }),
+      ),
     );
   }
 }

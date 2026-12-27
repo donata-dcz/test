@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import re
 import ssl
 import traceback
 import uuid
@@ -33,6 +34,15 @@ class MissingValue(Exception):
     def __init__(self, reference: str) -> None:
         super().__init__(reference)
         self.reference = reference
+
+
+KEY_PATH = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _as_reference(left: str) -> str:
+    """The left side of a condition is a key path (`trigger.subject`), as the contract says;
+    the braced form `{{ trigger.subject }}` is still accepted."""
+    return "{{ " + left + " }}" if KEY_PATH.match(left) else left
 
 
 def fill(text: str, outputs: dict[str, dict[str, str]], on_missing: str) -> str:
@@ -204,7 +214,7 @@ class Runner:
             if not condition:
                 return Outcome("success", None, len(planned), executed)
 
-            left = fill(condition["left"], outputs, "empty")
+            left = fill(_as_reference(condition["left"]), outputs, "empty")
             right = fill(condition["right"], outputs, "empty")
             result = condition_is_true(left, condition["operator"], right)
             position += 1

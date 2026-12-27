@@ -1,8 +1,17 @@
 FROM python:3.12-slim
 
+# Set by the CI image build: the version and the commit the image was built from.
+ARG APP_VERSION=0.1.0
+ARG APP_COMMIT=unknown
+LABEL org.opencontainers.image.title="area-server" \
+      org.opencontainers.image.version=$APP_VERSION \
+      org.opencontainers.image.revision=$APP_COMMIT
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    APP_VERSION=$APP_VERSION \
+    APP_COMMIT=$APP_COMMIT
 
 WORKDIR /app
 

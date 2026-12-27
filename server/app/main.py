@@ -1,3 +1,4 @@
+
 import asyncio
 import logging
 from contextlib import asynccontextmanager
@@ -10,7 +11,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.connectors import build_registry
 from app.db import get_engine, get_sessionmaker
-from app.routers import about, auth, connections, health, oauth, oidc, services, workflows
+from app.routers import (
+    about,
+    auth,
+    connections,
+    health,
+    oauth,
+    oidc,
+    runs,
+    services,
+    workflows,
+)
 from app.runner import Runner
 from app.scheduler import Scheduler
 
@@ -19,26 +30,36 @@ from app.scheduler import Scheduler
 async def lifespan(app: FastAPI):
     settings = get_settings()
     background: dict[str, asyncio.Task] = {}
+
     if settings.scheduler_enabled:
-        scheduler = Scheduler(app.state.registry, get_sessionmaker(), settings.poll_intervals)
+        scheduler = Scheduler(
+            app.state.registry,
+            get_sessionmaker(),
+            settings.poll_intervals,
+        )
         runner = Runner(app.state.registry, get_sessionmaker())
+
         background = {
             "scheduler": asyncio.create_task(scheduler.run()),
             "runner": asyncio.create_task(runner.run()),
         }
-    # Read by /healthz.
+
     app.state.background = background
     yield
+
     for task in background.values():
         task.cancel()
-    await asyncio.gather(*background.values(), return_exceptions=True)
+
+    await asyncio.gather(
+        *background.values(),
+        return_exceptions=True,
+    )
     await get_engine().dispose()
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
 
-    # httpx logs full URLs at INFO, and a webhook URL is a secret.
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
     app = FastAPI(
@@ -47,7 +68,6 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    # Built before serving: a wrong connector declaration stops the start-up.
     app.state.registry = build_registry()
 
     app.add_middleware(
@@ -67,6 +87,7 @@ def create_app() -> FastAPI:
     app.include_router(oidc.router)
     app.include_router(oauth.router)
     app.include_router(workflows.router)
+    app.include_router(runs.router)
 
     app.add_exception_handler(
         RequestValidationError,

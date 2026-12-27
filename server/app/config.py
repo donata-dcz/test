@@ -23,6 +23,8 @@ class Settings(BaseSettings):
 
     app_name: str = "AREA server"
     app_version: str = "0.1.0"
+    # Commit this server was built from (set by the image build, see docs/developer/Releases.md).
+    app_commit: str = "unknown"
     port: int = 8080
     database_url: str = Field(
         default="postgresql+asyncpg://area:area@localhost:5432/area",

@@ -5,7 +5,6 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { Icon } from '@/components/ui/Icon'
 import { LoadError } from '@/components/ui/LoadError'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -53,6 +52,7 @@ export function HistoryView() {
   const commitSearch = useEffectEvent((value: string) => {
     if (value !== search) update({ q: value || null })
   })
+
   useEffect(() => {
     const timer = window.setTimeout(() => commitSearch(typed.trim()), 300)
     return () => window.clearTimeout(timer)
@@ -62,8 +62,8 @@ export function HistoryView() {
     (signal) => historyApi.list({ search, status, period, page, workflow }, signal),
     [search, status, period, page, workflow, i18n.language],
   )
-  const filtered = Boolean(search || status !== 'all' || period !== '7d' || workflow)
 
+  const filtered = Boolean(search || status !== 'all' || period !== '7d' || workflow)
   const plainHeader = <PageHeader title={t('history.title')} />
 
   const time = (run: RunSummary, seconds = true) =>
@@ -111,13 +111,6 @@ export function HistoryView() {
       header: t('history.columns.status'),
       render: (run) => <StatusBadge tone={RUN_TONES[run.status]} label={t(`status.${run.status}`)} />,
     },
-    {
-      key: 'open',
-      header: t('history.columns.run'),
-      hideHeader: true,
-      className: styles.chevronColumn,
-      render: () => <Icon name="chevron-right" size={18} />,
-    },
   ]
 
   const statusSelect = (
@@ -130,6 +123,7 @@ export function HistoryView() {
       onChange={(value) => update({ status: value === 'all' ? null : value })}
     />
   )
+
   const periodSelect = (
     <Select
       variant="pill"
@@ -140,6 +134,7 @@ export function HistoryView() {
       onChange={(value) => update({ period: value === '7d' ? null : value })}
     />
   )
+
   const searchField = (
     <SearchInput
       collapsible
@@ -149,6 +144,7 @@ export function HistoryView() {
       onChange={(event) => setTyped(event.target.value)}
     />
   )
+
   const filters = isTablet ? (
     <fieldset className={styles.filters}>
       <legend className="visuallyHidden">{t('history.filters')}</legend>
@@ -176,6 +172,7 @@ export function HistoryView() {
       </div>
     </fieldset>
   )
+
   const header = (
     <PageHeader
       title={t('history.title')}
@@ -183,6 +180,7 @@ export function HistoryView() {
       aside={isTablet && filters}
     />
   )
+
   const topFilters = isTablet ? null : filters
 
   if (runs.state.status === 'loading')
@@ -193,6 +191,7 @@ export function HistoryView() {
         <Skeleton rows={6} />
       </>
     )
+
   if (runs.state.status === 'error')
     return (
       <>
@@ -203,6 +202,7 @@ export function HistoryView() {
     )
 
   const { items, total } = runs.state.data
+
   if (total === 0 && !filtered)
     return (
       <>
@@ -223,6 +223,7 @@ export function HistoryView() {
   const workflowName = items[0]?.workflow_name ?? workflow
   const from = (page - 1) * RUN_PAGE_SIZE + 1
   const to = Math.min(page * RUN_PAGE_SIZE, total)
+
   return (
     <>
       {header}
@@ -270,7 +271,6 @@ export function HistoryView() {
                 <span className={styles.strong}>{run.workflow_name}</span>
                 <span className={styles.muted}>{time(run, false)}</span>
               </span>
-              <Icon name="chevron-right" size={18} />
             </Link>
           )}
           footer={
