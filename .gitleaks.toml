@@ -1,0 +1,10 @@
+title = "AREA repository"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Lock files: they list the public hash of each package, never a secret"
+paths = [
+  '''(^|/)pubspec\.lock$''',
+]
