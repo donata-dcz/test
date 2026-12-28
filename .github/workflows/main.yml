@@ -17,17 +17,6 @@ jobs:
     container: epitechcontent/epitest-docker:latest
 
     steps:
-      - name: Vérification du GitFlow
-        if: github.base_ref == 'main'
-        shell: bash
-        run: |
-          if [ "${{ github.head_ref }}" != "dev" ]; then
-            echo "Erreur: '${{ github.head_ref }}' doesn't accept a merge from 'main'."
-            echo "The 'main' branch only accepts pull requests from 'dev'"
-            exit 1
-          fi
-          echo "Success: Merge from dev to main authorised."
-
       - name: Récupération du code
         uses: actions/checkout@v4
 

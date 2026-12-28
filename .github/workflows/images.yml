@@ -1,0 +1,75 @@
+name: Images
+
+# Every merge to main builds the server and web images once, tags them with the
+# commit and publishes them to the GitHub container registry (ghcr.io).
+# A version tag later re-tags these same images, see release.yml.
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: area-server
+            context: server
+          - image: area-web
+            context: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Name the build
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "IMAGE=ghcr.io/${OWNER}/${{ matrix.image }}" >> "$GITHUB_ENV"
+          # The last version tag reachable from this commit, then the commits since, then the commit.
+          echo "APP_VERSION=$(git describe --tags --always)" >> "$GITHUB_ENV"
+
+      - name: Log in to the registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build the image once, tagged with the commit
+        run: |
+          # The web client has the address of the API built in: set the repository variable
+          # VITE_API_URL to the public address of the server (default: a local server).
+          docker build \
+            --build-arg APP_VERSION="$APP_VERSION" \
+            --build-arg APP_COMMIT="$GITHUB_SHA" \
+            --build-arg VITE_API_URL="${{ vars.VITE_API_URL || 'http://localhost:8080' }}" \
+            -t "$IMAGE:$GITHUB_SHA" \
+            "${{ matrix.context }}"
+
+      - name: Publish
+        run: docker push "$IMAGE:$GITHUB_SHA"
+
+      - name: Summary
+        run: |
+          {
+            echo "### ${{ matrix.image }}"
+            echo
+            echo '```'
+            echo "docker pull $IMAGE:$GITHUB_SHA"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,17 +1,20 @@
-name: Mobile release
+name: Release
+
+# A version tag (v1.2.3) creates a release: it points at the images already
+# published for that commit (images.yml), carries the Android APK and lists the
+# changes since the previous release. See docs/developer/Releases.md.
 
 on:
   push:
-    branches:
-      - main
-
-  workflow_dispatch:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-*"
 
 permissions:
   contents: read
 
 concurrency:
-  group: mobile-release-${{ github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,14 +22,36 @@ jobs:
     name: Build Android application
     uses: ./.github/workflows/mobile.yml
 
+  images:
+    name: Tag the published images
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Re-tag the images built for this commit
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for image in area-server area-web; do
+            source="ghcr.io/${OWNER}/${image}:${GITHUB_SHA}"
+            if ! docker buildx imagetools inspect "$source" > /dev/null 2>&1; then
+              echo "::error::No image $source: tag a commit of main whose Images workflow succeeded."
+              exit 1
+            fi
+            docker buildx imagetools create -t "ghcr.io/${OWNER}/${image}:${VERSION}" "$source"
+          done
+
   release:
     name: Publish GitHub release
     needs:
       - build
-
+      - images
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     permissions:
       contents: write
       actions: read
@@ -41,45 +66,38 @@ jobs:
       - name: Verify release assets
         run: |
           set -e
-
-          echo "Release assets:"
           ls -lh release/
-
           test -f release/area-mobile-android.apk
+
+      - name: Describe the release
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          {
+            echo "## AREA ${GITHUB_REF_NAME}"
+            echo
+            echo "Commit: \`${GITHUB_SHA}\` (the running server reports it on \`GET /version\`)."
+            echo
+            echo "### Images"
+            echo
+            echo '```'
+            echo "docker pull ghcr.io/${OWNER}/area-server:${VERSION}"
+            echo "docker pull ghcr.io/${OWNER}/area-web:${VERSION}"
+            echo '```'
+            echo
+            echo "The same images are also tagged with the commit: \`:${GITHUB_SHA}\`."
+            echo
+            echo "### Android"
+            echo
+            echo "Download \`area-mobile-android.apk\`, open it on the device and allow the installation from unknown sources if asked."
+          } > body.md
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: AREA Mobile v${{ github.run_number }}
+          name: AREA ${{ github.ref_name }}
+          body_path: body.md
           generate_release_notes: true
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
           fail_on_unmatched_files: true
-
-          body: |
-            # AREA Mobile
-
-            Automated Android release of the AREA mobile application.
-
-            **Version:** v${{ github.run_number }}
-
-            ## Downloads
-
-            - Android: `area-mobile-android.apk`
-
-            ## Installation
-
-            1. Download `area-mobile-android.apk`.
-            2. Transfer the file to your Android device.
-            3. Open the APK.
-            4. Allow installation from unknown sources if requested.
-            5. Install and launch AREA Mobile.
-
-            ## Build information
-
-            - Framework: Flutter
-            - Platform: Android
-            - Build: Release APK
-            - Source branch: `main`
-
           files: release/area-mobile-android.apk
