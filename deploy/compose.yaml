@@ -25,6 +25,8 @@ services:
       WEB_URL: ${WEB_URL:-http://localhost:8081}
       API_URL: ${API_URL:-http://localhost:8080}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in deploy/.env}
+      # The running product reports the release that was deployed (GET /version).
+      APP_VERSION: ${AREA_VERSION}
       TOKEN_ENCRYPTION_KEY:
       GOOGLE_CLIENT_ID:
       GOOGLE_CLIENT_SECRET:

@@ -27,7 +27,7 @@ running="$(cat "$FAKE/running" 2>/dev/null)"
 commit="commit-$running"
 grep -qx "$running" "$FAKE/broken" 2>/dev/null && commit="wrong-commit"
 case "$url" in
-  */version)     echo "{\"version\":\"x\",\"commit\":\"$commit\"}" ;;
+  */version)     echo "{\"version\":\"$running\",\"commit\":\"$commit\"}" ;;
   */about.json)  echo '{"server":{"services":[]}}' ;;
   *)             echo '<div id="root"></div>' ;;
 esac

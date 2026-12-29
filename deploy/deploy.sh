@@ -41,15 +41,17 @@ check() {
   [ -n "$expected" ] && [ "$expected" != "unknown" ] || { say "image $1 carries no commit"; return 1; }
   deadline=$((SECONDS + CHECK_SECONDS))
   while [ "$SECONDS" -lt "$deadline" ]; do
-    running="$(curl -fsS --max-time 3 "$SERVER_URL/version" 2>/dev/null | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')"
-    if [ "$running" = "$expected" ] \
+    body="$(curl -fsS --max-time 3 "$SERVER_URL/version" 2>/dev/null)"
+    running="$(printf '%s' "$body" | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')"
+    reported="$(printf '%s' "$body" | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')"
+    if [ "$running" = "$expected" ] && [ "$reported" = "$1" ] \
       && curl -fsS --max-time 3 "$SERVER_URL/about.json" 2>/dev/null | grep -q '"services"' \
       && curl -fsS --max-time 3 "$WEB_URL_LOCAL/" 2>/dev/null | grep -q '<div id="root">'; then
       return 0
     fi
     sleep 2
   done
-  say "check failed: the server reports '${running:-nothing}', expected $expected"
+  say "check failed: the server reports version '${reported:-nothing}' and commit '${running:-nothing}', expected $1 and $expected"
   return 1
 }
 
