@@ -43,6 +43,10 @@ services:
   client_web:
     image: ghcr.io/${OWNER}/area-web:${AREA_VERSION}
     restart: unless-stopped
+    volumes:
+      # The Android application of the release: http://<host>:8081/download/area.apk
+      # (put there by the Deploy workflow; empty folder: the page answers 404).
+      - ./apk:/usr/share/nginx/html/download:ro
     ports:
       - "${WEB_PORT:-8081}:8080"
     depends_on:
