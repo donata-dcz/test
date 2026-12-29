@@ -49,6 +49,7 @@ jobs:
       packages: read
     env:
       VERSION: ${{ github.event.inputs.version || github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
 
     steps:
       - uses: actions/checkout@v4
@@ -77,7 +78,13 @@ jobs:
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
           TARGET="${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}"
           SSH="ssh -i $HOME/.ssh/id $TARGET"
-          $SSH 'mkdir -p ~/area-deploy'
+          $SSH 'mkdir -p ~/area-deploy/apk'
           scp -i ~/.ssh/id deploy/compose.yaml deploy/deploy.sh "$TARGET:area-deploy/"
+          # The Android application of the release is served by the web client (/download/area.apk).
+          if gh release download "v$VERSION" --pattern area-mobile-android.apk --output /tmp/area.apk 2>/dev/null; then
+            scp -i ~/.ssh/id /tmp/area.apk "$TARGET:area-deploy/apk/area.apk"
+          else
+            echo "No Android application attached to v$VERSION: the download page stays empty."
+          fi
           echo "${{ secrets.GITHUB_TOKEN }}" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin"
           $SSH "cd ~/area-deploy && chmod +x deploy.sh && ./deploy.sh '$VERSION' '$OWNER'"

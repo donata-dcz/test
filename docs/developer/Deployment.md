@@ -22,6 +22,14 @@ On the target machine, in the folder that holds `compose.yaml`, `deploy.sh` and 
 From GitHub: *Actions > Deploy > Run workflow*, with the version. A published release
 deploys by itself.
 
+## The Android application
+
+The release carries `area-mobile-android.apk`. The Deploy workflow downloads it and puts it in
+`apk/` next to `compose.yaml`; the web client serves that folder, so the application can be
+installed from the running product: `http://<host>:8081/download/area.apk`.
+Deployed by hand, copy the file to `apk/area.apk` yourself. A commit sha has no release, so the
+folder stays empty.
+
 ## What the script does
 
 1. Remembers the running release (file `.release`).
