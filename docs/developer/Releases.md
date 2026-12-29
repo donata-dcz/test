@@ -52,12 +52,14 @@ The server tells which build it is:
 
 ```
 GET /version
-{ "version": "v1.0.0-3-g1a2b3c4", "commit": "1a2b3c4d5e6f..." }
+{ "version": "1.0.0", "commit": "1a2b3c4d5e6f..." }
 ```
 
 - `commit` is the full SHA the image was built from. Each release names its commit, so the
   two are matched by comparing them.
-- `version` is `git describe` at build time: the last tag, the commits since, the commit.
+- `version` is the release that was deployed (`1.0.0`): `deploy.sh` hands it to the server, and
+  its check refuses a deployment that reports anything else. An image started on its own, without
+  that, reports `git describe` of its build: the last tag, the commits since, the commit.
   The image also carries it in its labels (`org.opencontainers.image.version`,
   `org.opencontainers.image.revision`), readable with `docker inspect`.
 - Outside CI (`docker compose up --build`), the version is `0.1.0` and the commit `unknown`.

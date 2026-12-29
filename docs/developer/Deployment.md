@@ -35,8 +35,9 @@ folder stays empty.
 1. Remembers the running release (file `.release`).
 2. Pulls the images of the requested release and starts them.
 3. Runs its own check (it does not use `/healthz`):
-    - the running server answers `GET /version` with the same commit as the image that was
-      just pulled (so the new image is really the one running, not the old one);
+    - the running server answers `GET /version` with the version that was requested and the
+      same commit as the image that was just pulled (so the new image is really the one
+      running, not the old one);
     - the API answers a real request, `GET /about.json`, which reads the registry;
     - the web client serves the application page.
 4. Check passed: the release becomes the running one.
