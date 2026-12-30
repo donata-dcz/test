@@ -10,6 +10,7 @@ export interface ProfileUpdate {
 
 export const settingsApi = {
   update: (changes: ProfileUpdate) => apiRequest<User>('/users/me', { method: 'PATCH', body: changes }),
+  version: (signal?: AbortSignal) => apiRequest<{ version: string; commit: string }>('/version', { signal }),
   exportData: () => apiRequest<unknown>('/users/me/export'),
   summary: (signal?: AbortSignal) => apiRequest<DataSummary>('/users/me/summary', { signal }),
   deleteAccount: (confirmation: string) => apiRequest<void>('/users/me', { method: 'DELETE', body: { confirmation } }),

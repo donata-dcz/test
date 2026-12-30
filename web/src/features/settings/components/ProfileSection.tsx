@@ -86,7 +86,7 @@ function ProfileForm({ user }: { user: User }) {
       : t('settings.profile.notConfirmed')
 
   return (
-    <SettingsCard section="profile" title={t('settings.profile.title')} icon="user" text={t('settings.profile.text')}>
+    <SettingsCard section="profile" title={t('settings.profile.title')} text={t('settings.profile.text')}>
       <form ref={formRef} className={styles.form} noValidate onSubmit={(event) => void onSubmit(event)}>
         <div className={styles.fields}>
           <TextField

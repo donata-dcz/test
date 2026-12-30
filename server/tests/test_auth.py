@@ -77,3 +77,28 @@ def test_logout_erases_the_session_cookie(client):
 
 def test_logout_without_a_session_is_not_an_error(client):
     assert client.post("/auth/logout").status_code == 204
+
+
+def test_the_device_is_read_from_the_user_agent():
+    from app.routers.auth import describe_agent
+
+    firefox = "Mozilla/5.0 (X11; Linux x86_64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"
+    assert describe_agent(firefox) == "Firefox, Linux"
+    assert describe_agent(chrome) == "Chrome, Windows"
+    assert describe_agent("") == "Unknown device"
+
+
+def test_the_session_starts_when_its_token_was_issued():
+    from datetime import UTC, datetime, timedelta
+
+    from starlette.requests import Request
+
+    from app.auth import session_started_at
+
+    token = make_token(uuid.uuid4(), "login")
+    request = Request({"type": "http", "headers": [(b"authorization", f"Bearer {token}".encode())]})
+    started = session_started_at(request)
+    assert started is not None
+    assert abs(datetime.now(UTC) - started) < timedelta(seconds=5)
+    assert session_started_at(Request({"type": "http", "headers": []})) is None

@@ -33,6 +33,7 @@ def make_token(user_id: uuid.UUID, purpose: str, hours: int = 24) -> str:
     token_content = {
         "sub": str(user_id),
         "purpose": purpose,
+        "iat": datetime.now(UTC),
         "exp": expires_at,
     }
     secret_key = get_settings().secret_key.get_secret_value()
@@ -49,6 +50,22 @@ def read_token(token: str, purpose: str) -> uuid.UUID:
     if token_content["purpose"] != purpose:
         raise HTTPException(401, "Invalid or expired token.")
     return uuid.UUID(token_content["sub"])
+
+
+def session_started_at(request: Request) -> datetime | None:
+    """When the token of this request was issued (the start of the session), or None."""
+    token = request.cookies.get("session")
+    if token is None:
+        header = request.headers.get("authorization", "")
+        token = header.removeprefix("Bearer ") if header.startswith("Bearer ") else None
+    if token is None:
+        return None
+    try:
+        content = jwt.decode(token, get_settings().secret_key.get_secret_value(), algorithms=["HS256"])
+    except jwt.PyJWTError:
+        return None
+    issued = content.get("iat")
+    return datetime.fromtimestamp(issued, UTC) if isinstance(issued, int | float) else None
 
 
 async def get_current_user(request: Request) -> uuid.UUID:

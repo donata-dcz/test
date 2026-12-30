@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
-import { Icon } from '@/components/ui/Icon'
 import { Notice } from '@/components/ui/Notice'
 import { PasswordField } from '@/components/ui/TextField'
 import { useAuth } from '@/features/auth'
@@ -75,13 +74,8 @@ export function SecuritySection() {
   }
 
   return (
-    <SettingsCard section="security" title={t('settings.security.title')} icon="lock">
+    <SettingsCard section="security" title={t('settings.security.title')}>
       <SettingRow
-        icon={
-          <span className={styles.rowIcon}>
-            <Icon name="lock" size={20} />
-          </span>
-        }
         label={t('settings.security.password')}
         help={
           user.password_changed_at
@@ -120,11 +114,6 @@ export function SecuritySection() {
       )}
       <SettingRow
         divided
-        icon={
-          <span className={styles.rowIcon}>
-            <Icon name="brand-google" size={20} />
-          </span>
-        }
         label={
           <>
             {t('settings.security.google')}

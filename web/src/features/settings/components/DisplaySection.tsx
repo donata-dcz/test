@@ -25,7 +25,7 @@ export function DisplaySection() {
   }
 
   return (
-    <SettingsCard section="display" title={t('settings.display.title')} icon="sun">
+    <SettingsCard section="display" title={t('settings.display.title')}>
       <SettingRow
         label={t('settings.display.language')}
         help={t('settings.display.languageHelp')}

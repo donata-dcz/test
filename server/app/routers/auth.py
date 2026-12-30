@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import check_password, get_current_user, hash_password, make_token, read_token
+from app.auth import check_password, get_current_user, hash_password, make_token, read_token, session_started_at
 from app.config import get_settings
 from app.db import get_session
 from app.i18n import request_language
@@ -96,13 +96,28 @@ async def linked_google(database: AsyncSession, user_id: uuid.UUID) -> Identity 
     return await database.scalar(search)
 
 
-def user_response(user: User, credential: Credential | None, identity: Identity | None = None) -> UserOut:
+BROWSERS = (("Edg/", "Edge"), ("OPR/", "Opera"), ("Firefox/", "Firefox"), ("Chrome/", "Chrome"), ("Safari/", "Safari"))
+SYSTEMS = (("Android", "Android"), ("iPhone", "iOS"), ("iPad", "iOS"), ("Windows", "Windows"), ("Mac OS X", "macOS"), ("Linux", "Linux"))
+
+
+def describe_agent(agent: str) -> str:
+    """"Firefox, Linux" from a User-Agent header; "Unknown device" when nothing is recognised."""
+    browser = next((name for mark, name in BROWSERS if mark in agent), None)
+    system = next((name for mark, name in SYSTEMS if mark in agent), None)
+    return ", ".join(part for part in (browser, system) if part) or "Unknown device"
+
+
+def user_response(
+    user: User, credential: Credential | None, identity: Identity | None = None, request: Request | None = None
+) -> UserOut:
     password_changed_at = None
     if credential is not None:
         password_changed_at = credential.changed_at
     preferences = Preferences(language=user.language, theme=user.theme)
-    # not in the MVP
-    session_info = SessionInfo(user_agent="Not available in the MVP", started_at=datetime.now(UTC))
+    # The device of this request, and the moment the session token was issued.
+    agent = request.headers.get("user-agent", "") if request is not None else ""
+    started = (session_started_at(request) if request is not None else None) or datetime.now(UTC)
+    session_info = SessionInfo(user_agent=describe_agent(agent), started_at=started)
     return UserOut(
         id=user.id,
         username=user.username,
@@ -217,7 +232,9 @@ async def verify_email(confirmation: TokenBody, response: Response, database: As
     response_model=LoginOut,
     responses={401: {"description": "Wrong email or password"}, 403: {"description": "Email not confirmed"}},
 )
-async def login(login_form: LoginBody, response: Response, database: AsyncSession = Depends(get_session)):
+async def login(
+    login_form: LoginBody, request: Request, response: Response, database: AsyncSession = Depends(get_session)
+):
     email_search = select(User).where(func.lower(User.email) == login_form.email.lower())
     user = await database.scalar(email_search)
     if user is None:
@@ -231,7 +248,7 @@ async def login(login_form: LoginBody, response: Response, database: AsyncSessio
         raise HTTPException(403, "Confirm your email address first.")
 
     token = set_session_cookie(response, user.id)
-    user_out = user_response(user, credential, await linked_google(database, user.id))
+    user_out = user_response(user, credential, await linked_google(database, user.id), request)
     login_answer = user_out.model_dump()
     login_answer["access_token"] = token
     login_answer["token_type"] = "bearer"
@@ -258,4 +275,4 @@ async def read_session(request: Request, database: AsyncSession = Depends(get_se
     if user is None:
         return {"user": None}
     credential = await database.get(Credential, user.id)
-    return {"user": user_response(user, credential, await linked_google(database, user.id))}
+    return {"user": user_response(user, credential, await linked_google(database, user.id), request)}

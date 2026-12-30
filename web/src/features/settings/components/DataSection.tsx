@@ -29,7 +29,7 @@ export function DataSection() {
   }
 
   return (
-    <SettingsCard section="data" title={t('settings.data.title')} text={t('settings.data.text')} icon="file-text">
+    <SettingsCard section="data" title={t('settings.data.title')} text={t('settings.data.text')}>
       <SettingRow
         label={t('settings.data.kept')}
         help={

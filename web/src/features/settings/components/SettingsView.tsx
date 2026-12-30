@@ -10,6 +10,7 @@ import { MEDIA, useMediaQuery } from '@/hooks/useMediaQuery'
 import { useTheme } from '@/hooks/useTheme'
 import { cx } from '@/utils/cx'
 import { passwordAge } from '../passwordAge'
+import { useServerVersion } from '../useServerVersion'
 import { SECTIONS, type SettingsSection } from '../sections'
 import { DataSection } from './DataSection'
 import { DisplaySection } from './DisplaySection'
@@ -192,6 +193,7 @@ function IndexLink({
 function SettingsIndex() {
   const { t, i18n } = useTranslation()
   const { user, signOut } = useAuth()
+  const version = useServerVersion()
   const { preference } = useTheme()
   if (!user) return null
   const groups: { title: string; links: { to: string; label: string; value?: string; danger?: boolean }[] }[] = [
@@ -258,7 +260,7 @@ function SettingsIndex() {
       <Button variant="secondary" icon="logout" fullWidth onClick={() => void signOut()}>
         {t('settings.session.logout')}
       </Button>
-      <p className={styles.version}>{t('settings.session.version', { version: __APP_VERSION__ })}</p>
+      <p className={styles.version}>{t('settings.session.version', { version })}</p>
     </div>
   )
 }

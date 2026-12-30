@@ -129,10 +129,6 @@
   font-size: var(--font-size-h2);
 }
 
-.cardIcon {
-  color: var(--text-secondary);
-}
-
 .dangerCard {
   border-color: var(--status-danger);
 }
@@ -165,16 +161,6 @@
 .divided {
   padding-top: var(--space-md);
   border-top: var(--border-width) solid var(--border-hairline);
-}
-
-.rowIcon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--surface-avatar);
-  border-radius: var(--radius-control);
 }
 
 .rowText {
@@ -212,12 +198,10 @@
 }
 
 .badgeOn {
-  background: var(--status-success-bg);
   color: var(--status-success);
 }
 
 .badgeOff {
-  background: var(--surface-avatar);
   color: var(--text-soft);
 }
 

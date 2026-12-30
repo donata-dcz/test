@@ -1,9 +1,5 @@
 name: Release
 
-# A version tag (v1.2.3) creates a release: it points at the images already
-# published for that commit (images.yml), carries the Android APK and lists the
-# changes since the previous release. See docs/developer/Releases.md.
-
 on:
   push:
     tags:
