@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '@/testing/axe'
-import { PasswordField, TextField } from '.'
+import { PasswordField, Select, TextField } from '.'
 
 describe('TextField', () => {
   it('links its visible label and help text', async () => {
@@ -34,5 +34,38 @@ describe('TextField', () => {
     expect(toggle).toHaveAttribute('aria-pressed', 'true')
     await userEvent.click(toggle)
     expect(input).toHaveAttribute('type', 'password')
+  })
+})
+
+describe('Select', () => {
+  it('shows an option whose value is empty instead of a blank line', () => {
+    render(
+      <Select
+        label="Boîte"
+        value=""
+        placeholder=""
+        options={[
+          { value: '', label: 'Boîte de réception' },
+          { value: 'STARRED', label: 'Favoris' },
+        ]}
+        onChange={() => undefined}
+      />,
+    )
+    const select = screen.getByLabelText('Boîte') as HTMLSelectElement
+    expect(select.options).toHaveLength(2)
+    expect(select.selectedOptions[0]?.textContent).toBe('Boîte de réception')
+  })
+
+  it('keeps the blank line when no option has the empty value', () => {
+    render(
+      <Select
+        label="Choix"
+        value=""
+        placeholder=""
+        options={[{ value: 'a', label: 'A' }]}
+        onChange={() => undefined}
+      />,
+    )
+    expect((screen.getByLabelText('Choix') as HTMLSelectElement).options).toHaveLength(2)
   })
 })

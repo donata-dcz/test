@@ -2,6 +2,12 @@ name: Mobile Checks
 
 on:
   workflow_call:
+    inputs:
+      version:
+        description: "Release version (v1.2.3), used as the version of the APK"
+        type: string
+        required: false
+        default: ""
 
   pull_request:
     branches: [main, dev]
@@ -69,10 +75,14 @@ jobs:
 
       - name: Build Android APK
         env:
-          AREA_SERVER_URL: ${{ vars.AREA_SERVER_URL }}
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          flutter build apk --release \
-            --dart-define=AREA_SERVER_URL="$AREA_SERVER_URL"
+          if [ -n "$RELEASE_VERSION" ]; then
+            NUMBER="${RELEASE_VERSION#v}"
+            flutter build apk --release --build-name="${NUMBER%%-*}" --build-number="${{ github.run_number }}"
+          else
+            flutter build apk --release
+          fi
 
       - name: Prepare Android artifact
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')

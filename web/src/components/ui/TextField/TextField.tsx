@@ -57,7 +57,6 @@ function FieldFrame({
       <div className={styles.live} aria-live="polite">
         {error && (
           <p id={`${inputId}-error`} className={styles.error}>
-            <Icon name="alert-triangle" size={16} />
             {error}
           </p>
         )}
@@ -211,7 +210,9 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
         >
-          {placeholder !== undefined && <option value="">{placeholder}</option>}
+          {placeholder !== undefined && !options.some((option) => option.value === '') && (
+            <option value="">{placeholder}</option>
+          )}
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -228,7 +229,6 @@ export function Select({
       <div className={styles.live} aria-live="polite">
         {error && (
           <p id={`${inputId}-error`} className={styles.error}>
-            <Icon name="alert-triangle" size={16} />
             {error}
           </p>
         )}

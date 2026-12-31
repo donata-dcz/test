@@ -6,17 +6,29 @@ on:
       - "v[0-9]+.[0-9]+.[0-9]+"
       - "v[0-9]+.[0-9]+.[0-9]+-*"
 
+  workflow_call:
+    inputs:
+      tag:
+        description: Version tag to release (v1.2.3), already created on this commit
+        type: string
+        required: true
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     name: Build Android application
     uses: ./.github/workflows/mobile.yml
+    with:
+      version: ${{ inputs.tag || github.ref_name }}
 
   images:
     name: Tag the published images
@@ -30,7 +42,7 @@ jobs:
       - name: Re-tag the images built for this commit
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           for image in area-server area-web; do
             source="ghcr.io/${OWNER}/${image}:${GITHUB_SHA}"
@@ -68,9 +80,9 @@ jobs:
       - name: Describe the release
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           {
-            echo "## AREA ${GITHUB_REF_NAME}"
+            echo "## AREA ${TAG}"
             echo
             echo "Commit: \`${GITHUB_SHA}\` (the running server reports it on \`GET /version\`)."
             echo
@@ -91,9 +103,10 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          name: AREA ${{ github.ref_name }}
+          name: AREA ${{ env.TAG }}
+          tag_name: ${{ env.TAG }}
           body_path: body.md
           generate_release_notes: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: ${{ contains(env.TAG, '-') }}
           fail_on_unmatched_files: true
           files: release/area-mobile-android.apk

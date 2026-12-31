@@ -1,12 +1,5 @@
 name: Deploy
 
-# Deploys a published release to the target machine, or goes back to an
-# earlier one (run it by hand with the version). The machine only pulls images:
-# it never builds. deploy.sh checks the result and restores the previous
-# release by itself if the check fails.
-# Needs these repository secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY and
-# DEPLOY_KNOWN_HOSTS (output of `ssh-keyscan <host>`). See docs/developer/Deployment.md.
-
 on:
   release:
     types: [published]
@@ -20,6 +13,7 @@ on:
   pull_request:
     paths:
       - "deploy/**"
+      - ".github/scripts/**"
       - ".github/workflows/deploy.yml"
 
 permissions:
@@ -31,12 +25,14 @@ concurrency:
 
 jobs:
   script:
-    name: Rollback and redeploy tests
+    name: Rollback, redeploy and version tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Test deploy.sh with a stand-in for docker
         run: deploy/test_deploy.sh
+      - name: Test the choice of the version of a merge
+        run: .github/scripts/test_next_version.sh
 
   deploy:
     name: Deploy
