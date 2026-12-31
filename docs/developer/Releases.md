@@ -15,12 +15,9 @@ The project follows [Semantic Versioning](https://semver.org): `vMAJOR.MINOR.PAT
 
 A pre-release carries a suffix (`v1.2.0-rc.1`). The release is then published as a pre-release.
 
-A release is created in two ways, both ending in the same workflow (`release.yml`):
+A release is **tag-driven**: tagging a commit of `main` (`vX.Y.Z` or `vX.Y.Z-suffix`) starts `release.yml`.
 
-- **automatically at every merge to `main`**, with the next patch number;
-- **by hand**, by tagging a commit of `main` (`vX.Y.Z` or `vX.Y.Z-suffix`), to choose the version.
-
-## Every merge to main: images, then a version
+## Every merge to main: images
 
 `.github/workflows/images.yml` runs on each push to `main`. It builds the server and the web
 image **once**, tags them with the full commit SHA and pushes them to the GitHub container registry:
@@ -34,18 +31,9 @@ The registry is private like the repository unless the packages are made public:
 `docker login ghcr.io` with a token that can read packages, then
 `docker pull ghcr.io/<owner>/area-server:<commit sha>`. The summary of each run prints the exact command.
 
-Once both images are published, the same run gives the merge **a version**: the highest `vX.Y.Z`
-tag with its patch number raised by one (`v0.1.0` then `v0.1.1`, `v0.1.2`…), or `v0.1.0` when
-there is none. The rule is in `.github/scripts/next-version.sh`, tested by
-`.github/scripts/test_next_version.sh`. Old tags that are not `vX.Y.Z` (`v16`) and pre-releases
-are ignored. The run then calls `release.yml` for that version.
-
-To raise the minor or major number, tag a commit yourself (`v0.2.0`, `v1.0.0`): the next merges
-continue from it (`v0.2.1`…). A commit that already carries a `vX.Y.Z` tag gets no automatic version.
-
 ## A release
 
-Whether it comes from a merge or from a tag you pushed:
+To publish a release:
 
 ```
 git tag v1.0.0 <commit of main>
@@ -64,7 +52,7 @@ The server and the application of a release are built from the same commit. The 
 of the latest application is:
 
 ```
-https://github.com/donata-dcz/Area/releases/latest/download/area-mobile-android.apk
+https://github.com/EpitechPGE3-2026/G-YEP-500-PAR-5-1-area-17/releases/latest/download/area-mobile-android.apk
 ```
 
 (`latest` skips pre-releases such as `v1.0.0-rc.1`.) A deployed server also serves the APK of
